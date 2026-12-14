@@ -13,7 +13,7 @@
             "d"
           ]
         },
-        "0"
+        "thread"
       ]
     ],
     "using": [
@@ -39,7 +39,7 @@
           "notFound": [],
           "state": "state-2"
         },
-        "0"
+        "thread"
       ]
     ],
     "sessionState": "state-1"

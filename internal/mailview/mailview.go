@@ -8,20 +8,10 @@ import (
 	"unicode/utf8"
 
 	"github.com/k3a/html2text"
-	"github.com/mikluko/jmap"
-	"github.com/mikluko/jmap/mail"
-	"github.com/mikluko/jmap/mail/email"
+	lj "github.com/linyows/jmapc"
+
+	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 )
-
-// SummaryProperties are the Email properties needed by Summarize.
-var SummaryProperties = []string{"id", "threadId", "mailboxIds", "keywords", "receivedAt", "from", "to", "subject", "preview", "hasAttachment", "attachments", "size"}
-
-// FullProperties are the Email properties needed by Full.
-var FullProperties = []string{"id", "threadId", "mailboxIds", "keywords", "receivedAt", "sentAt", "from", "to", "cc", "bcc", "replyTo", "sender",
-	"subject", "messageId", "inReplyTo", "references", "textBody", "htmlBody", "attachments", "bodyValues", "size", "hasAttachment", "preview"}
-
-// BodyProperties are the body part properties fetched with FullProperties.
-var BodyProperties = []string{"partId", "blobId", "size", "name", "type", "charset", "disposition", "cid"}
 
 // Summary is the compact form of an email returned by searches.
 type Summary struct {
@@ -72,18 +62,15 @@ type Message struct {
 }
 
 // Address formats a JMAP address as "Name <addr>".
-func Address(a *mail.Address) string {
-	if a == nil {
-		return ""
-	}
-	if a.Name == "" || a.Name == a.Email {
+func Address(a lj.EmailAddress) string {
+	if a.Name == nil || *a.Name == "" || *a.Name == a.Email {
 		return a.Email
 	}
-	return a.Name + " <" + a.Email + ">"
+	return *a.Name + " <" + a.Email + ">"
 }
 
 // Addresses formats a list of JMAP addresses.
-func Addresses(as []*mail.Address) []string {
+func Addresses(as []lj.EmailAddress) []string {
 	out := make([]string, 0, len(as))
 	for _, a := range as {
 		if s := Address(a); s != "" {
@@ -112,7 +99,7 @@ func Flags(kw map[string]bool) []string {
 }
 
 // MailboxNames maps the ids of an email to mailbox names.
-func MailboxNames(ids map[jmap.ID]bool, names map[jmap.ID]string) []string {
+func MailboxNames(ids map[lj.ID]bool, names map[lj.ID]string) []string {
 	var out []string
 	for id, in := range ids {
 		if !in {
@@ -128,26 +115,34 @@ func MailboxNames(ids map[jmap.ID]bool, names map[jmap.ID]string) []string {
 	return out
 }
 
-func date(t *time.Time) string {
-	if t == nil || t.IsZero() {
+func date(t time.Time) string {
+	if t.IsZero() {
 		return ""
 	}
 	return t.UTC().Format(time.RFC3339)
 }
 
+func deref[T any](p *T) T {
+	var zero T
+	if p == nil {
+		return zero
+	}
+	return *p
+}
+
 // Summarize builds the compact form of an email.
-func Summarize(e *email.Email, mailboxes map[jmap.ID]string) Summary {
+func Summarize(e jmapgen.EmailSummary, mailboxes map[lj.ID]string) Summary {
 	s := Summary{
 		ID:          string(e.ID),
 		Thread:      string(e.ThreadID),
-		Date:        date(e.ReceivedAt),
+		Date:        date(e.ReceivedAt.Time),
 		To:          Addresses(e.To),
-		Subject:     e.Subject,
+		Subject:     deref(e.Subject),
 		Preview:     e.Preview,
 		Flags:       Flags(e.Keywords),
 		Mailboxes:   MailboxNames(e.MailboxIDs, mailboxes),
 		Attachments: len(e.Attachments),
-		Size:        e.Size,
+		Size:        uint64(e.Size),
 	}
 	if len(e.From) > 0 {
 		s.From = Address(e.From[0])
@@ -159,24 +154,26 @@ func Summarize(e *email.Email, mailboxes map[jmap.ID]string) Summary {
 }
 
 // Full builds the complete form of an email, with its body cut to maxChars runes.
-func Full(e *email.Email, mailboxes map[jmap.ID]string, maxChars int) Message {
+func Full(e jmapgen.ReadEmailsFetchEmail, mailboxes map[lj.ID]string, maxChars int) Message {
 	m := Message{
 		ID:         string(e.ID),
 		Thread:     string(e.ThreadID),
 		Mailboxes:  MailboxNames(e.MailboxIDs, mailboxes),
 		Flags:      Flags(e.Keywords),
-		ReceivedAt: date(e.ReceivedAt),
-		SentAt:     date(e.SentAt),
+		ReceivedAt: date(e.ReceivedAt.Time),
 		From:       Addresses(e.From),
 		Sender:     Addresses(e.Sender),
 		ReplyTo:    Addresses(e.ReplyTo),
 		To:         Addresses(e.To),
-		Cc:         Addresses(e.CC),
-		Bcc:        Addresses(e.BCC),
-		Subject:    e.Subject,
+		Cc:         Addresses(e.Cc),
+		Bcc:        Addresses(e.Bcc),
+		Subject:    deref(e.Subject),
 		MessageID:  e.MessageID,
 		InReplyTo:  e.InReplyTo,
 		References: e.References,
+	}
+	if e.SentAt != nil {
+		m.SentAt = date(e.SentAt.Time)
 	}
 	body, fromHTML, serverTruncated := BodyText(e)
 	m.BodyFromHTML = fromHTML
@@ -184,14 +181,14 @@ func Full(e *email.Email, mailboxes map[jmap.ID]string, maxChars int) Message {
 	m.Body, m.BodyTruncated = Truncate(body, maxChars)
 	m.BodyTruncated = m.BodyTruncated || serverTruncated
 	for _, p := range e.Attachments {
-		m.Attachments = append(m.Attachments, Attachment{ID: string(p.BlobID), Name: p.Name, Type: p.Type, Size: p.Size})
+		m.Attachments = append(m.Attachments, Attachment{ID: string(deref(p.BlobID)), Name: deref(p.Name), Type: p.Type, Size: uint64(p.Size)})
 	}
 	return m
 }
 
 // BodyText returns the plain text of an email, converting HTML when a text part is missing or blank,
 // as in a multipart/alternative whose text/plain part is empty.
-func BodyText(e *email.Email) (text string, fromHTML, truncated bool) {
+func BodyText(e jmapgen.ReadEmailsFetchEmail) (text string, fromHTML, truncated bool) {
 	parts := e.TextBody
 	if len(parts) == 0 || hasBlankPart(e, parts) {
 		parts = e.HTMLBody
@@ -199,19 +196,19 @@ func BodyText(e *email.Email) (text string, fromHTML, truncated bool) {
 	return joinParts(e, parts)
 }
 
-func hasBlankPart(e *email.Email, parts []*email.BodyPart) bool {
+func hasBlankPart(e jmapgen.ReadEmailsFetchEmail, parts []jmapgen.ReadEmailsFetchEmailBodyPart) bool {
 	for _, p := range parts {
-		if v, ok := e.BodyValues[p.PartID]; ok && strings.TrimSpace(v.Value) == "" {
+		if v, ok := e.BodyValues[deref(p.PartID)]; ok && strings.TrimSpace(v.Value) == "" {
 			return true
 		}
 	}
 	return false
 }
 
-func joinParts(e *email.Email, parts []*email.BodyPart) (text string, fromHTML, truncated bool) {
+func joinParts(e jmapgen.ReadEmailsFetchEmail, parts []jmapgen.ReadEmailsFetchEmailBodyPart) (text string, fromHTML, truncated bool) {
 	var b strings.Builder
 	for _, p := range parts {
-		v, ok := e.BodyValues[p.PartID]
+		v, ok := e.BodyValues[deref(p.PartID)]
 		if !ok {
 			continue
 		}

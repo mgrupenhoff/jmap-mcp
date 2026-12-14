@@ -1,0 +1,26 @@
+{
+  "_doc": "EmailAttachments lists the attachments of one email.",
+  "methodCalls": [
+    [
+      "Email/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": [
+          "{{emailId}}"
+        ],
+        "properties": [
+          "id",
+          "attachments"
+        ],
+        "bodyProperties": [
+          "blobId",
+          "name",
+          "type",
+          "size"
+        ]
+      },
+      "fetch"
+    ]
+  ],
+  "_returns": "fetch"
+}

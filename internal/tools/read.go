@@ -12,11 +12,8 @@ import (
 
 	lj "github.com/linyows/jmapc"
 	"github.com/mikluko/jmap"
-	"github.com/mikluko/jmap/mail/email"
-	"github.com/mikluko/jmap/mail/thread"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
 	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 	"github.com/kOlapsis/jmap-mcp/internal/mailview"
 )
@@ -70,15 +67,6 @@ func mailboxPaths(list []jmapgen.MailboxInfo) map[lj.ID]string {
 		paths[mb.ID] = strings.Join(parts, "/")
 	}
 	return paths
-}
-
-func oldMailboxPaths(list []jmapgen.MailboxInfo) map[jmap.ID]string {
-	src := mailboxPaths(list)
-	out := make(map[jmap.ID]string, len(src))
-	for id, p := range src {
-		out[jmap.ID(id)] = p
-	}
-	return out
 }
 
 // findMailbox resolves a mailbox by id, role, path or name.
@@ -201,15 +189,19 @@ func parseDate(s string) (*time.Time, error) {
 	return nil, fmt.Errorf("invalid date %q: use YYYY-MM-DD or RFC 3339", s)
 }
 
-var sorts = map[string]*email.SortComparator{
-	"":         {Property: "receivedAt"},
-	"newest":   {Property: "receivedAt"},
-	"oldest":   {Property: "receivedAt", IsAscending: true},
-	"largest":  {Property: "size"},
-	"smallest": {Property: "size", IsAscending: true},
-	"sender":   {Property: "from", IsAscending: true},
-	"subject":  {Property: "subject", IsAscending: true},
-}
+var (
+	ascending  = true
+	descending = false
+	sorts      = map[string]lj.Comparator{
+		"":         {Property: "receivedAt", IsAscending: &descending},
+		"newest":   {Property: "receivedAt", IsAscending: &descending},
+		"oldest":   {Property: "receivedAt", IsAscending: &ascending},
+		"largest":  {Property: "size", IsAscending: &descending},
+		"smallest": {Property: "size", IsAscending: &ascending},
+		"sender":   {Property: "from", IsAscending: &ascending},
+		"subject":  {Property: "subject", IsAscending: &ascending},
+	}
+)
 
 func clampLimit(l uint64) uint64 {
 	if l == 0 {
@@ -227,12 +219,12 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	if !ok {
 		return nil, fmt.Errorf("invalid sort %q", in.Sort)
 	}
-	cond := &email.FilterCondition{Text: in.Text, From: in.From, To: in.To, Subject: in.Subject,
-		HasAttachment: in.HasAttachment, MinSize: in.MinSize, MaxSize: in.MaxSize}
-	if cond.After, err = parseDate(in.After); err != nil {
+	cond := &lj.EmailFilterCondition{Text: in.Text, From: in.From, To: in.To, Subject: in.Subject,
+		HasAttachment: in.HasAttachment, MinSize: lj.UnsignedInt(in.MinSize), MaxSize: lj.UnsignedInt(in.MaxSize)}
+	if cond.After, err = parseUTCDate(in.After); err != nil {
 		return nil, err
 	}
-	if cond.Before, err = parseDate(in.Before); err != nil {
+	if cond.Before, err = parseUTCDate(in.Before); err != nil {
 		return nil, err
 	}
 	list, err := m.mailboxes(ctx)
@@ -244,60 +236,74 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 		if err != nil {
 			return nil, err
 		}
-		cond.InMailbox = jmap.ID(mb.ID)
+		cond.InMailbox = mb.ID
 	}
-	conds := []email.Filter{cond}
+	conds := []any{cond}
 	keyword := func(kw string, want *bool, invert bool) {
 		if want == nil {
 			return
 		}
 		if *want != invert {
-			conds = append(conds, &email.FilterCondition{HasKeyword: kw})
+			conds = append(conds, &lj.EmailFilterCondition{HasKeyword: kw})
 		} else {
-			conds = append(conds, &email.FilterCondition{NotKeyword: kw})
+			conds = append(conds, &lj.EmailFilterCondition{NotKeyword: kw})
 		}
 	}
 	keyword("$seen", in.Unread, true)
 	keyword("$flagged", in.Flagged, false)
-	var filter email.Filter = cond
+	filter := lj.FilterOperatorOrEmailFilterCondition{EmailFilterCondition: cond}
 	if len(conds) > 1 {
-		filter = &email.FilterOperator{Operator: jmap.OperatorAND, Conditions: conds}
+		filter = lj.FilterOperatorOrEmailFilterCondition{FilterOperator: &lj.FilterOperator{Operator: "AND", Conditions: conds}}
 	}
 
-	limit := clampLimit(in.Limit)
-	r := &jmap.Request{}
-	qid := r.Invoke(&email.Query{Account: m.id, Filter: filter, Sort: []*email.SortComparator{sortBy},
-		Position: max(in.Position, 0), Limit: limit, CalculateTotal: true})
-	gid := r.Invoke(&email.Get{Account: m.id, Properties: mailview.SummaryProperties, BodyProperties: []string{"blobId"},
-		ReferenceIDs: &jmap.ResultReference{ResultOf: qid, Name: "Email/query", Path: "/ids"}})
-	resp, err := m.c.Do(ctx, r)
+	r, err := jmapgen.SearchEmails(ctx, m.c.JMAP(), jmapgen.SearchEmailsParams{AccountID: lj.ID(m.id), Filter: filter,
+		Sort: []lj.Comparator{sortBy}, Position: lj.Int(max(in.Position, 0)), Limit: lj.UnsignedInt(clampLimit(in.Limit))})
 	if err != nil {
 		return nil, err
 	}
-	q, err := jmapc.Result[*email.QueryResponse](resp, qid)
-	if err != nil {
-		return nil, err
-	}
-	g, err := jmapc.Result[*email.GetResponse](resp, gid)
-	if err != nil {
-		return nil, err
-	}
-	paths := oldMailboxPaths(list)
-	byID := make(map[jmap.ID]*email.Email, len(g.List))
-	for _, e := range g.List {
-		byID[e.ID] = e
-	}
-	out := make([]mailview.Summary, 0, len(q.IDs))
-	for _, id := range q.IDs {
-		if e := byID[id]; e != nil {
-			out = append(out, mailview.Summarize(e, paths))
-		}
-	}
-	result := map[string]any{"account": m.acct.Email, "position": q.Position, "total": q.Total, "emails": out}
-	if next := q.Position + uint64(len(q.IDs)); next < q.Total {
+	q := r.Search
+	out := summarize(q.IDs, r.Fetch.List, mailboxPaths(list))
+	position, total := uint64(q.Position), uint64(q.Total)
+	result := map[string]any{"account": m.acct.Email, "position": position, "total": total, "emails": out}
+	if next := position + uint64(len(q.IDs)); next < total {
 		result["next_position"] = next
 	}
 	return text(result), nil
+}
+
+// summaries fetches the summaries of ids, in that order.
+func (m *mailContext) summaries(ctx context.Context, ids []lj.ID, paths map[lj.ID]string) ([]mailview.Summary, error) {
+	if len(ids) == 0 {
+		return []mailview.Summary{}, nil
+	}
+	g, err := jmapgen.EmailSummaries(ctx, m.c.JMAP(), jmapgen.EmailSummariesParams{AccountID: lj.ID(m.id), IDs: ids})
+	if err != nil {
+		return nil, err
+	}
+	return summarize(ids, g.List, paths), nil
+}
+
+// summarize returns the summaries of the emails in list, in the order of ids.
+func summarize(ids []lj.ID, list []jmapgen.EmailSummary, paths map[lj.ID]string) []mailview.Summary {
+	byID := make(map[lj.ID]jmapgen.EmailSummary, len(list))
+	for _, e := range list {
+		byID[e.ID] = e
+	}
+	out := make([]mailview.Summary, 0, len(ids))
+	for _, id := range ids {
+		if e, ok := byID[id]; ok {
+			out = append(out, mailview.Summarize(e, paths))
+		}
+	}
+	return out
+}
+
+func parseUTCDate(s string) (lj.UTCDate, error) {
+	t, err := parseDate(s)
+	if err != nil || t == nil {
+		return lj.UTCDate{}, err
+	}
+	return lj.NewUTCDate(*t), nil
 }
 
 type getEmailInput struct {
@@ -314,25 +320,19 @@ func bodyLimit(n int) int {
 }
 
 // fetchFull gets complete emails in the given order.
-func (m *mailContext) fetchFull(ctx context.Context, ids []jmap.ID, maxChars int) ([]*email.Email, error) {
-	r := &jmap.Request{}
-	gid := r.Invoke(&email.Get{Account: m.id, IDs: ids, Properties: mailview.FullProperties, BodyProperties: mailview.BodyProperties,
-		FetchTextBodyValues: true, FetchHTMLBodyValues: true, MaxBodyValueBytes: uint64(maxChars)*4 + 1024})
-	resp, err := m.c.Do(ctx, r)
+func (m *mailContext) fetchFull(ctx context.Context, ids []lj.ID, maxChars int) ([]jmapgen.ReadEmailsFetchEmail, error) {
+	g, err := jmapgen.ReadEmails(ctx, m.c.JMAP(), jmapgen.ReadEmailsParams{AccountID: lj.ID(m.id), IDs: ids,
+		MaxBodyValueBytes: lj.UnsignedInt(maxChars)*4 + 1024})
 	if err != nil {
 		return nil, err
 	}
-	g, err := jmapc.Result[*email.GetResponse](resp, gid)
-	if err != nil {
-		return nil, err
-	}
-	byID := make(map[jmap.ID]*email.Email, len(g.List))
+	byID := make(map[lj.ID]jmapgen.ReadEmailsFetchEmail, len(g.List))
 	for _, e := range g.List {
 		byID[e.ID] = e
 	}
-	out := make([]*email.Email, 0, len(ids))
+	out := make([]jmapgen.ReadEmailsFetchEmail, 0, len(ids))
 	for _, id := range ids {
-		if e := byID[id]; e != nil {
+		if e, ok := byID[id]; ok {
 			out = append(out, e)
 		}
 	}
@@ -352,11 +352,11 @@ func (s *Server) getEmail(ctx context.Context, req *mcp.CallToolRequest, in getE
 	if err != nil {
 		return nil, err
 	}
-	es, err := m.fetchFull(ctx, []jmap.ID{jmap.ID(in.ID)}, limit)
+	es, err := m.fetchFull(ctx, []lj.ID{lj.ID(in.ID)}, limit)
 	if err != nil {
 		return nil, err
 	}
-	return text(mailview.Full(es[0], oldMailboxPaths(list), limit)), nil
+	return text(mailview.Full(es[0], mailboxPaths(list), limit)), nil
 }
 
 type getThreadInput struct {
@@ -373,13 +373,7 @@ func (s *Server) getThread(ctx context.Context, req *mcp.CallToolRequest, in get
 	if err != nil || res != nil {
 		return res, err
 	}
-	r := &jmap.Request{}
-	tid := r.Invoke(&thread.Get{Account: m.id, IDs: []jmap.ID{jmap.ID(in.ThreadID)}})
-	resp, err := m.c.Do(ctx, r)
-	if err != nil {
-		return nil, err
-	}
-	t, err := jmapc.Result[*thread.GetResponse](resp, tid)
+	t, err := jmapgen.Thread(ctx, m.c.JMAP(), jmapgen.ThreadParams{AccountID: lj.ID(m.id), ThreadID: lj.ID(in.ThreadID)})
 	if err != nil {
 		return nil, err
 	}
@@ -393,49 +387,29 @@ func (s *Server) getThread(ctx context.Context, req *mcp.CallToolRequest, in get
 	if err != nil {
 		return nil, err
 	}
-	paths := oldMailboxPaths(list)
+	paths := mailboxPaths(list)
 	result := map[string]any{"thread": in.ThreadID, "total": len(all), "position": start}
 	if end := start + len(ids); end < len(all) {
 		result["next_position"] = end
 	}
-	if len(ids) == 0 {
-		result["emails"] = []any{}
+	if !in.Full {
+		if result["emails"], err = m.summaries(ctx, ids, paths); err != nil {
+			return nil, err
+		}
 		return text(result), nil
 	}
-	if in.Full {
-		limit := bodyLimit(in.MaxBodyLength)
+	limit := bodyLimit(in.MaxBodyLength)
+	msgs := make([]mailview.Message, 0, len(ids))
+	if len(ids) > 0 {
 		es, err := m.fetchFull(ctx, ids, limit)
 		if err != nil {
 			return nil, err
 		}
-		msgs := make([]mailview.Message, len(es))
-		for i, e := range es {
-			msgs[i] = mailview.Full(e, paths, limit)
-		}
-		result["emails"] = msgs
-		return text(result), nil
-	}
-	r = &jmap.Request{}
-	gid := r.Invoke(&email.Get{Account: m.id, IDs: ids, Properties: mailview.SummaryProperties, BodyProperties: []string{"blobId"}})
-	resp, err = m.c.Do(ctx, r)
-	if err != nil {
-		return nil, err
-	}
-	g, err := jmapc.Result[*email.GetResponse](resp, gid)
-	if err != nil {
-		return nil, err
-	}
-	byID := make(map[jmap.ID]*email.Email, len(g.List))
-	for _, e := range g.List {
-		byID[e.ID] = e
-	}
-	sums := make([]mailview.Summary, 0, len(ids))
-	for _, id := range ids {
-		if e := byID[id]; e != nil {
-			sums = append(sums, mailview.Summarize(e, paths))
+		for _, e := range es {
+			msgs = append(msgs, mailview.Full(e, paths, limit))
 		}
 	}
-	result["emails"] = sums
+	result["emails"] = msgs
 	return text(result), nil
 }
 
@@ -457,14 +431,7 @@ func (s *Server) getAttachment(ctx context.Context, req *mcp.CallToolRequest, in
 	if err != nil || res != nil {
 		return res, err
 	}
-	r := &jmap.Request{}
-	gid := r.Invoke(&email.Get{Account: m.id, IDs: []jmap.ID{jmap.ID(in.EmailID)}, Properties: []string{"id", "attachments"},
-		BodyProperties: []string{"blobId", "name", "type", "size"}})
-	resp, err := m.c.Do(ctx, r)
-	if err != nil {
-		return nil, err
-	}
-	g, err := jmapc.Result[*email.GetResponse](resp, gid)
+	g, err := jmapgen.EmailAttachments(ctx, m.c.JMAP(), jmapgen.EmailAttachmentsParams{AccountID: lj.ID(m.id), EmailID: lj.ID(in.EmailID)})
 	if err != nil {
 		return nil, err
 	}
@@ -473,8 +440,8 @@ func (s *Server) getAttachment(ctx context.Context, req *mcp.CallToolRequest, in
 	}
 	var att *mailview.Attachment
 	for _, p := range g.List[0].Attachments {
-		if string(p.BlobID) == in.AttachmentID {
-			att = &mailview.Attachment{ID: string(p.BlobID), Name: p.Name, Type: p.Type, Size: p.Size}
+		if p.BlobID != nil && string(*p.BlobID) == in.AttachmentID {
+			att = &mailview.Attachment{ID: in.AttachmentID, Name: deref(p.Name), Type: p.Type, Size: uint64(p.Size)}
 			break
 		}
 	}

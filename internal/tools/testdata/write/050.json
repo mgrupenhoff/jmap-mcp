@@ -9,23 +9,29 @@
         "Email/query",
         {
           "accountId": "c",
+          "calculateTotal": true,
           "filter": {
             "inMailbox": "e"
           },
+          "limit": 20,
+          "position": 0,
           "sort": [
             {
               "property": "receivedAt",
               "isAscending": false
             }
-          ],
-          "limit": 20,
-          "calculateTotal": true
+          ]
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
         {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
           "accountId": "c",
           "properties": [
             "id",
@@ -40,17 +46,9 @@
             "hasAttachment",
             "attachments",
             "size"
-          ],
-          "bodyProperties": [
-            "blobId"
-          ],
-          "#ids": {
-            "resultOf": "0",
-            "name": "Email/query",
-            "path": "/ids"
-          }
+          ]
         },
-        "1"
+        "fetch"
       ]
     ],
     "using": [
@@ -73,7 +71,7 @@
           "queryState": "state-15",
           "total": 2
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
@@ -98,7 +96,7 @@
                 "e": true
               },
               "preview": "Noon?",
-              "receivedAt": "2026-12-14T07:40:00Z",
+              "receivedAt": "2026-12-14T07:42:58Z",
               "size": 316,
               "subject": "Lunch?",
               "threadId": "i",
@@ -127,7 +125,7 @@
                 "e": true
               },
               "preview": "Hello",
-              "receivedAt": "2026-12-14T07:40:00Z",
+              "receivedAt": "2026-12-14T07:42:58Z",
               "size": 319,
               "subject": "Draft then send",
               "threadId": "j",
@@ -142,7 +140,7 @@
           "notFound": [],
           "state": "state-15"
         },
-        "1"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

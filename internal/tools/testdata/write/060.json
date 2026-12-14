@@ -12,7 +12,7 @@
           "create": {
             "new": {
               "name": "newsletters",
-              "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxa793nqbq"
+              "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaut9d3nqbq"
             }
           },
           "onSuccessActivateScript": "#new"

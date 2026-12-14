@@ -9,10 +9,23 @@
         "Email/get",
         {
           "accountId": "c",
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchHTMLBodyValues": true,
+          "fetchTextBodyValues": true,
           "ids": [
             "maaaaad",
             "maaaaae"
           ],
+          "maxBodyValueBytes": 41024,
           "properties": [
             "id",
             "threadId",
@@ -37,22 +50,9 @@
             "size",
             "hasAttachment",
             "preview"
-          ],
-          "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
-          ],
-          "fetchTextBodyValues": true,
-          "fetchHTMLBodyValues": true,
-          "maxBodyValueBytes": 41024
+          ]
         },
-        "0"
+        "fetch"
       ]
     ],
     "using": [
@@ -223,7 +223,7 @@
           "notFound": [],
           "state": "state-2"
         },
-        "0"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

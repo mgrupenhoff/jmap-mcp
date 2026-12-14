@@ -84,7 +84,7 @@
           "accountId": "c",
           "created": {
             "draft": {
-              "blobId": "cbzqqn1d1thf2vyxuuraclmnu7tc7qq9buowibtf3y0piex3pbk7iaqaba",
+              "blobId": "cdzkprf1rjw2v3oajshqobophpesqcvih7auqa0gbs7ogr13ymrdoaqaba",
               "id": "baaaaaai",
               "size": 316,
               "threadId": "i"
@@ -102,7 +102,7 @@
           "created": {
             "send": {
               "id": "b",
-              "sendAt": "2026-12-14T07:40:00Z",
+              "sendAt": "2026-12-14T07:42:58Z",
               "undoStatus": "pending"
             }
           },

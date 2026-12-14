@@ -31,3 +31,48 @@ type MailboxInfo struct {
 	// The number of emails in the mailbox without the $seen keyword.
 	UnreadEmails jmapc.UnsignedInt `json:"unreadEmails"`
 }
+
+// EmailSummary is what a list of emails shows.
+//
+// EmailSummary holds the properties of Email that a call asking for
+// @EmailSummary receives.
+type EmailSummary struct {
+	// The id of the email.
+	ID jmapc.ID `json:"id"`
+
+	// The id of the thread the email belongs to.
+	ThreadID jmapc.ID `json:"threadId"`
+
+	// The mailboxes the email is in, as a set of ids mapped to true.
+	MailboxIDs map[jmapc.ID]bool `json:"mailboxIds"`
+
+	// The keywords set on the email, such as "$seen" or "$flagged", mapped to
+	// true.
+	Keywords map[string]bool `json:"keywords"`
+
+	// When the email was received, which is what the mailbox sorts on by
+	// default.
+	ReceivedAt jmapc.UTCDate `json:"receivedAt"`
+
+	// The From header field value.
+	From []jmapc.EmailAddress `json:"from"`
+
+	// The To header field value.
+	To []jmapc.EmailAddress `json:"to"`
+
+	// The Subject header field value.
+	Subject *string `json:"subject"`
+
+	// A short plain-text excerpt of the message body.
+	Preview string `json:"preview"`
+
+	// Whether the message has at least one part the server considers an
+	// attachment.
+	HasAttachment bool `json:"hasAttachment"`
+
+	// The parts to present as attachments rather than as body content.
+	Attachments []jmapc.EmailBodyPart `json:"attachments"`
+
+	// The size of the raw message in octets.
+	Size jmapc.UnsignedInt `json:"size"`
+}

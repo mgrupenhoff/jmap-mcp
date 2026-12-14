@@ -9,9 +9,22 @@
         "Email/get",
         {
           "accountId": "c",
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchHTMLBodyValues": true,
+          "fetchTextBodyValues": true,
           "ids": [
             "beaaaaaj"
           ],
+          "maxBodyValueBytes": 81024,
           "properties": [
             "id",
             "threadId",
@@ -36,22 +49,9 @@
             "size",
             "hasAttachment",
             "preview"
-          ],
-          "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
-          ],
-          "fetchTextBodyValues": true,
-          "fetchHTMLBodyValues": true,
-          "maxBodyValueBytes": 81024
+          ]
         },
-        "0"
+        "fetch"
       ]
     ],
     "using": [
@@ -86,7 +86,7 @@
               "hasAttachment": false,
               "htmlBody": [
                 {
-                  "blobId": "cemqkxtieyzlq3otm3m7zhdxb0nglxeneq3rxinztmamdsfghuzpyaqabg0aebi",
+                  "blobId": "cfuua2hdbqvgiq0nzg3qtypuwhsdn929igneood2lxkzmicgtes3aaqabg0aebi",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,
@@ -107,10 +107,10 @@
                 "d": true
               },
               "messageId": [
-                "18f10ecd128c5c7f.8603adae4448b76f.9fb7a76af0941db5@example.test"
+                "18f10ef69bb298fe.7d6bff4ed4581fac.715791761fb53fd3@example.test"
               ],
               "preview": "Hello",
-              "receivedAt": "2026-12-14T07:40:00Z",
+              "receivedAt": "2026-12-14T07:42:58Z",
               "references": null,
               "replyTo": null,
               "sender": null,
@@ -119,7 +119,7 @@
               "subject": "Draft then send",
               "textBody": [
                 {
-                  "blobId": "cemqkxtieyzlq3otm3m7zhdxb0nglxeneq3rxinztmamdsfghuzpyaqabg0aebi",
+                  "blobId": "cfuua2hdbqvgiq0nzg3qtypuwhsdn929igneood2lxkzmicgtes3aaqabg0aebi",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,
@@ -141,7 +141,7 @@
           "notFound": [],
           "state": "state-14"
         },
-        "0"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

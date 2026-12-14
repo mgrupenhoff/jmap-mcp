@@ -9,21 +9,21 @@
         "Email/get",
         {
           "accountId": "c",
+          "bodyProperties": [
+            "blobId",
+            "name",
+            "type",
+            "size"
+          ],
           "ids": [
             "uaaaaaf"
           ],
           "properties": [
             "id",
             "attachments"
-          ],
-          "bodyProperties": [
-            "blobId",
-            "name",
-            "type",
-            "size"
           ]
         },
-        "0"
+        "fetch"
       ]
     ],
     "using": [
@@ -59,7 +59,7 @@
           "notFound": [],
           "state": "state-2"
         },
-        "0"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

@@ -21,12 +21,37 @@ func Verify(ctx context.Context, c *jmapc.Client) error {
 			Calls: 1,
 		},
 		{
+			Name:  "EmailAttachments",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "EmailSummaries",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
 			Name:  "Identities",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySubmission},
 			Calls: 1,
 		},
 		{
 			Name:  "Mailboxes",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "ReadEmails",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "SearchEmails",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 2,
+		},
+		{
+			Name:  "Thread",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 			Calls: 1,
 		},

@@ -1,0 +1,30 @@
+{
+  "_doc": "SearchEmails finds the emails matching a filter and fetches their summaries.",
+  "methodCalls": [
+    [
+      "Email/query",
+      {
+        "accountId": "{{accountId}}",
+        "filter": "{{filter}}",
+        "sort": "{{sort}}",
+        "position": "{{position}}",
+        "limit": "{{limit}}",
+        "calculateTotal": true
+      },
+      "search"
+    ],
+    [
+      "Email/get",
+      {
+        "accountId": "{{accountId}}",
+        "#ids": {
+          "resultOf": "search",
+          "name": "Email/query",
+          "path": "/ids"
+        },
+        "properties": "@EmailSummary"
+      },
+      "fetch"
+    ]
+  ]
+}

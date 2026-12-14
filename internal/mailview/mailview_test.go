@@ -5,10 +5,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mikluko/jmap"
-	"github.com/mikluko/jmap/mail"
-	"github.com/mikluko/jmap/mail/email"
+	lj "github.com/linyows/jmapc"
+
+	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 )
+
+func ptr[T any](v T) *T { return &v }
 
 func TestTruncate(t *testing.T) {
 	for _, c := range []struct {
@@ -40,17 +42,18 @@ func TestFlags(t *testing.T) {
 
 func TestFullConvertsHTMLAndTruncates(t *testing.T) {
 	now := time.Date(2026, 10, 6, 10, 0, 0, 0, time.FixedZone("x", 3600))
-	e := &email.Email{
-		ID: "e1", ThreadID: "t1", MailboxIDs: map[jmap.ID]bool{"m1": true}, ReceivedAt: &now,
-		From:        []*mail.Address{{Name: "News", Email: "news@example.org"}},
-		To:          []*mail.Address{{Email: "alice@example.test"}},
-		Subject:     "Weekly",
-		HTMLBody:    []*email.BodyPart{{PartID: "1", Type: "text/html"}},
-		TextBody:    []*email.BodyPart{{PartID: "1", Type: "text/html"}},
-		BodyValues:  map[string]*email.BodyValue{"1": {Value: `<style>p{}</style><script>alert(1)</script><p>Hello &amp; <b>welcome</b></p><a href="javascript:x()">x</a>`}},
-		Attachments: []*email.BodyPart{{BlobID: "b1", Name: "a.pdf", Type: "application/pdf", Size: 42}},
+	part := jmapgen.ReadEmailsFetchEmailBodyPart{PartID: ptr("1"), Type: "text/html"}
+	e := jmapgen.ReadEmailsFetchEmail{
+		ID: "e1", ThreadID: "t1", MailboxIDs: map[lj.ID]bool{"m1": true}, ReceivedAt: lj.NewUTCDate(now),
+		From:        []lj.EmailAddress{{Name: ptr("News"), Email: "news@example.org"}},
+		To:          []lj.EmailAddress{{Email: "alice@example.test"}},
+		Subject:     ptr("Weekly"),
+		HTMLBody:    []jmapgen.ReadEmailsFetchEmailBodyPart{part},
+		TextBody:    []jmapgen.ReadEmailsFetchEmailBodyPart{part},
+		BodyValues:  map[string]lj.EmailBodyValue{"1": {Value: `<style>p{}</style><script>alert(1)</script><p>Hello &amp; <b>welcome</b></p><a href="javascript:x()">x</a>`}},
+		Attachments: []jmapgen.ReadEmailsFetchEmailBodyPart{{BlobID: ptr(lj.ID("b1")), Name: ptr("a.pdf"), Type: "application/pdf", Size: 42}},
 	}
-	m := Full(e, map[jmap.ID]string{"m1": "Inbox"}, 9)
+	m := Full(e, map[lj.ID]string{"m1": "Inbox"}, 9)
 	if !m.BodyFromHTML || m.Body != "Hello & w" || !m.BodyTruncated || m.BodyLength < 15 {
 		t.Fatalf("body: %+v", m)
 	}
@@ -63,19 +66,19 @@ func TestFullConvertsHTMLAndTruncates(t *testing.T) {
 }
 
 func TestSummarize(t *testing.T) {
-	e := &email.Email{ID: "e1", ThreadID: "t1", Subject: "s", Keywords: map[string]bool{"$seen": true}, HasAttachment: true,
-		MailboxIDs: map[jmap.ID]bool{"m1": true, "m2": false}}
-	s := Summarize(e, map[jmap.ID]string{"m1": "Inbox", "m2": "Trash"})
+	e := jmapgen.EmailSummary{ID: "e1", ThreadID: "t1", Subject: ptr("s"), Keywords: map[string]bool{"$seen": true}, HasAttachment: true,
+		MailboxIDs: map[lj.ID]bool{"m1": true, "m2": false}}
+	s := Summarize(e, map[lj.ID]string{"m1": "Inbox", "m2": "Trash"})
 	if s.Attachments != 1 || len(s.Flags) != 0 || len(s.Mailboxes) != 1 || s.Mailboxes[0] != "Inbox" {
 		t.Fatalf("summary: %+v", s)
 	}
 }
 
 func TestBodyTextFallsBackToHTMLWhenTextPartIsEmpty(t *testing.T) {
-	e := &email.Email{
-		TextBody:   []*email.BodyPart{{PartID: "1", Type: "text/plain"}},
-		HTMLBody:   []*email.BodyPart{{PartID: "2", Type: "text/html"}},
-		BodyValues: map[string]*email.BodyValue{"1": {Value: " \r\n", IsTruncated: true}, "2": {Value: "<p>Hello <b>there</b></p>"}},
+	e := jmapgen.ReadEmailsFetchEmail{
+		TextBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("1"), Type: "text/plain"}},
+		HTMLBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("2"), Type: "text/html"}},
+		BodyValues: map[string]lj.EmailBodyValue{"1": {Value: " \r\n", IsTruncated: true}, "2": {Value: "<p>Hello <b>there</b></p>"}},
 	}
 	text, fromHTML, truncated := BodyText(e)
 	if text != "Hello there" || !fromHTML || truncated {
@@ -85,10 +88,10 @@ func TestBodyTextFallsBackToHTMLWhenTextPartIsEmpty(t *testing.T) {
 
 func TestBodyTextFallsBackToHTMLWithAListFooter(t *testing.T) {
 	// multipart/mixed[multipart/alternative[empty text, html], text footer]
-	e := &email.Email{
-		TextBody:   []*email.BodyPart{{PartID: "1", Type: "text/plain"}, {PartID: "3", Type: "text/plain"}},
-		HTMLBody:   []*email.BodyPart{{PartID: "2", Type: "text/html"}, {PartID: "3", Type: "text/plain"}},
-		BodyValues: map[string]*email.BodyValue{"1": {Value: ""}, "2": {Value: "<p>News</p>", IsTruncated: true}, "3": {Value: "-- footer"}},
+	e := jmapgen.ReadEmailsFetchEmail{
+		TextBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("1"), Type: "text/plain"}, {PartID: ptr("3"), Type: "text/plain"}},
+		HTMLBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("2"), Type: "text/html"}, {PartID: ptr("3"), Type: "text/plain"}},
+		BodyValues: map[string]lj.EmailBodyValue{"1": {Value: ""}, "2": {Value: "<p>News</p>", IsTruncated: true}, "3": {Value: "-- footer"}},
 	}
 	text, fromHTML, truncated := BodyText(e)
 	if text != "News\n\n-- footer" || !fromHTML || !truncated {
@@ -97,11 +100,11 @@ func TestBodyTextFallsBackToHTMLWithAListFooter(t *testing.T) {
 }
 
 func TestBodyTextSkipsBlankPartsOfAPlainMessage(t *testing.T) {
-	parts := []*email.BodyPart{{PartID: "1", Type: "text/plain"}, {PartID: "2", Type: "text/plain"}, {PartID: "3", Type: "text/plain"}}
-	e := &email.Email{
+	parts := []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("1"), Type: "text/plain"}, {PartID: ptr("2"), Type: "text/plain"}, {PartID: ptr("3"), Type: "text/plain"}}
+	e := jmapgen.ReadEmailsFetchEmail{
 		TextBody:   parts,
 		HTMLBody:   parts,
-		BodyValues: map[string]*email.BodyValue{"1": {Value: "a"}, "2": {Value: " "}, "3": {Value: "b"}},
+		BodyValues: map[string]lj.EmailBodyValue{"1": {Value: "a"}, "2": {Value: " "}, "3": {Value: "b"}},
 	}
 	if text, fromHTML, _ := BodyText(e); text != "a\n\nb" || fromHTML {
 		t.Fatalf("BodyText = %q, fromHTML %v", text, fromHTML)
@@ -109,10 +112,10 @@ func TestBodyTextSkipsBlankPartsOfAPlainMessage(t *testing.T) {
 }
 
 func TestBodyTextPrefersNonEmptyTextPart(t *testing.T) {
-	e := &email.Email{
-		TextBody:   []*email.BodyPart{{PartID: "1", Type: "text/plain"}},
-		HTMLBody:   []*email.BodyPart{{PartID: "2", Type: "text/html"}},
-		BodyValues: map[string]*email.BodyValue{"1": {Value: "plain"}, "2": {Value: "<p>html</p>"}},
+	e := jmapgen.ReadEmailsFetchEmail{
+		TextBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("1"), Type: "text/plain"}},
+		HTMLBody:   []jmapgen.ReadEmailsFetchEmailBodyPart{{PartID: ptr("2"), Type: "text/html"}},
+		BodyValues: map[string]lj.EmailBodyValue{"1": {Value: "plain"}, "2": {Value: "<p>html</p>"}},
 	}
 	if text, fromHTML, _ := BodyText(e); text != "plain" || fromHTML {
 		t.Fatalf("BodyText = %q, fromHTML %v", text, fromHTML)

@@ -10,5 +10,23 @@
       "totalEmails",
       "unreadEmails"
     ]
+  },
+  "EmailSummary": {
+    "doc": "EmailSummary is what a list of emails shows.",
+    "type": "Email",
+    "properties": [
+      "id",
+      "threadId",
+      "mailboxIds",
+      "keywords",
+      "receivedAt",
+      "from",
+      "to",
+      "subject",
+      "preview",
+      "hasAttachment",
+      "attachments",
+      "size"
+    ]
   }
 }

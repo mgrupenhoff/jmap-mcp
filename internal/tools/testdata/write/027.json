@@ -9,23 +9,29 @@
         "Email/query",
         {
           "accountId": "c",
+          "calculateTotal": true,
           "filter": {
             "subject": "Project kickoff"
           },
+          "limit": 20,
+          "position": 0,
           "sort": [
             {
               "property": "receivedAt",
               "isAscending": true
             }
-          ],
-          "limit": 20,
-          "calculateTotal": true
+          ]
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
         {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
           "accountId": "c",
           "properties": [
             "id",
@@ -40,17 +46,9 @@
             "hasAttachment",
             "attachments",
             "size"
-          ],
-          "bodyProperties": [
-            "blobId"
-          ],
-          "#ids": {
-            "resultOf": "0",
-            "name": "Email/query",
-            "path": "/ids"
-          }
+          ]
         },
-        "1"
+        "fetch"
       ]
     ],
     "using": [
@@ -73,7 +71,7 @@
           "queryState": "state-9",
           "total": 2
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
@@ -140,7 +138,7 @@
           "notFound": [],
           "state": "state-9"
         },
-        "1"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

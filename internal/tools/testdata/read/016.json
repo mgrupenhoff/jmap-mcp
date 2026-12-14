@@ -9,23 +9,29 @@
         "Email/query",
         {
           "accountId": "c",
+          "calculateTotal": true,
           "filter": {
             "hasAttachment": true
           },
+          "limit": 20,
+          "position": 0,
           "sort": [
             {
               "property": "receivedAt",
               "isAscending": false
             }
-          ],
-          "limit": 20,
-          "calculateTotal": true
+          ]
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
         {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
           "accountId": "c",
           "properties": [
             "id",
@@ -40,17 +46,9 @@
             "hasAttachment",
             "attachments",
             "size"
-          ],
-          "bodyProperties": [
-            "blobId"
-          ],
-          "#ids": {
-            "resultOf": "0",
-            "name": "Email/query",
-            "path": "/ids"
-          }
+          ]
         },
-        "1"
+        "fetch"
       ]
     ],
     "using": [
@@ -72,7 +70,7 @@
           "queryState": "state-2",
           "total": 1
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
@@ -82,10 +80,28 @@
             {
               "attachments": [
                 {
-                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq"
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": "attachment",
+                  "language": null,
+                  "location": null,
+                  "name": "notes.txt",
+                  "partId": "2",
+                  "size": 46,
+                  "type": "text/plain"
                 },
                 {
-                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya"
+                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya",
+                  "charset": null,
+                  "cid": null,
+                  "disposition": "attachment",
+                  "language": null,
+                  "location": null,
+                  "name": "dot.png",
+                  "partId": "3",
+                  "size": 70,
+                  "type": "image/png"
                 }
               ],
               "from": [
@@ -118,7 +134,7 @@
           "notFound": [],
           "state": "state-2"
         },
-        "1"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

@@ -1,0 +1,15 @@
+{
+  "_doc": "EmailSummaries fetches the summaries of the given emails.",
+  "methodCalls": [
+    [
+      "Email/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": "{{ids}}",
+        "properties": "@EmailSummary"
+      },
+      "fetch"
+    ]
+  ],
+  "_returns": "fetch"
+}

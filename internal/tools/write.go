@@ -272,7 +272,7 @@ func (s *Server) deleteEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	for _, e := range g.List {
 		from := ""
 		if len(e.From) > 0 {
-			from = mailview.Address(e.From[0])
+			from = mailview.Address(toNewAddress(e.From[0]))
 		}
 		lines = append(lines, fmt.Sprintf("- %q from %s", e.Subject, from))
 	}
@@ -332,6 +332,32 @@ func parseAddresses(list []string) ([]*jmail.Address, error) {
 	return out, nil
 }
 
+// address builds a JMAP address; an empty name is left out.
+func address(name, email string) lj.EmailAddress {
+	a := lj.EmailAddress{Email: email}
+	if name != "" {
+		a.Name = &name
+	}
+	return a
+}
+
+func toNewAddress(a *jmail.Address) lj.EmailAddress {
+	if a == nil {
+		return lj.EmailAddress{}
+	}
+	return address(a.Name, a.Email)
+}
+
+func toNewAddresses(as []*jmail.Address) []lj.EmailAddress {
+	out := make([]lj.EmailAddress, 0, len(as))
+	for _, a := range as {
+		if a != nil {
+			out = append(out, address(a.Name, a.Email))
+		}
+	}
+	return out
+}
+
 func toOldAddresses(as []lj.EmailAddress) []*jmail.Address {
 	if len(as) == 0 {
 		return nil
@@ -360,7 +386,7 @@ func (m *mailContext) pickIdentity(ctx context.Context, d *dialog, want string, 
 	}
 	labels := make([]string, len(ids))
 	for i, id := range ids {
-		labels[i] = mailview.Address(&jmail.Address{Name: id.Name, Email: id.Email})
+		labels[i] = mailview.Address(address(id.Name, id.Email))
 	}
 	if want != "" {
 		for i, id := range ids {
@@ -413,13 +439,13 @@ func dedupe(list []*jmail.Address, exclude ...[]*jmail.Address) []*jmail.Address
 	return out
 }
 
-func quote(orig *email.Email) string {
+func quote(orig jmapgen.ReadEmailsFetchEmail) string {
 	body, _, _ := mailview.BodyText(orig)
 	body, _ = mailview.Truncate(body, 20000)
 	when := ""
 	if orig.SentAt != nil {
 		when = orig.SentAt.UTC().Format("Mon, 2 Jan 2006 15:04 MST")
-	} else if orig.ReceivedAt != nil {
+	} else if !orig.ReceivedAt.IsZero() {
 		when = orig.ReceivedAt.UTC().Format("Mon, 2 Jan 2006 15:04 MST")
 	}
 	from := "someone"
@@ -499,17 +525,17 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 	}
 	subject, body := in.Subject, in.Body
 	e := &email.Email{Keywords: map[string]bool{"$draft": true, "$seen": true}}
-	var orig *email.Email
+	var orig *jmapgen.ReadEmailsFetchEmail
 	if in.ReplyTo != "" {
-		es, err := m.fetchFull(ctx, []jmap.ID{jmap.ID(in.ReplyTo)}, 20000)
+		es, err := m.fetchFull(ctx, []lj.ID{lj.ID(in.ReplyTo)}, 20000)
 		if err != nil {
 			return nil, nil, err
 		}
-		orig = es[0]
+		orig = &es[0]
 		e.InReplyTo = orig.MessageID
 		e.References = append(slices.Clone(orig.References), orig.MessageID...)
 		if subject == "" {
-			subject = orig.Subject
+			subject = deref(orig.Subject)
 			if !strings.HasPrefix(strings.ToLower(subject), "re:") {
 				subject = "Re: " + subject
 			}
@@ -518,7 +544,7 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 
 	var origRecipients []*jmail.Address
 	if orig != nil {
-		origRecipients = append(append(slices.Clone(orig.To), orig.CC...), orig.BCC...)
+		origRecipients = toOldAddresses(append(append(slices.Clone(orig.To), orig.Cc...), orig.Bcc...))
 	}
 	id, res, err := m.pickIdentity(ctx, d, in.Identity, origRecipients)
 	if err != nil || res != nil {
@@ -527,23 +553,23 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 	own := []string{id.Email, m.acct.Email}
 	if orig != nil {
 		if len(to) == 0 {
-			to = orig.ReplyTo
+			to = toOldAddresses(orig.ReplyTo)
 			if len(to) == 0 {
-				to = orig.From
+				to = toOldAddresses(orig.From)
 			}
 			if len(to) > 0 && ownAddress(to[0], own) {
-				to = orig.To
+				to = toOldAddresses(orig.To)
 			}
 		}
 		if in.ReplyAll {
-			for _, a := range append(slices.Clone(orig.To), orig.CC...) {
+			for _, a := range toOldAddresses(append(slices.Clone(orig.To), orig.Cc...)) {
 				if !ownAddress(a, own) {
 					cc = append(cc, a)
 				}
 			}
 		}
 		if !in.NoQuote {
-			body = strings.TrimRight(body, "\n") + "\n\n" + quote(orig)
+			body = strings.TrimRight(body, "\n") + "\n\n" + quote(*orig)
 		}
 	}
 	to = dedupe(to)
@@ -642,8 +668,8 @@ func (s *Server) createDraft(ctx context.Context, req *mcp.CallToolRequest, in d
 		return nil, errors.New("the server did not create the draft")
 	}
 	return text(map[string]any{
-		"id": created.ID, "thread": created.ThreadID, "from": mailview.Addresses(c.email.From), "to": mailview.Addresses(c.email.To),
-		"cc": mailview.Addresses(c.email.CC), "bcc": mailview.Addresses(c.email.BCC), "subject": c.email.Subject, "attachments": c.nAttached,
+		"id": created.ID, "thread": created.ThreadID, "from": mailview.Addresses(toNewAddresses(c.email.From)), "to": mailview.Addresses(toNewAddresses(c.email.To)),
+		"cc": mailview.Addresses(toNewAddresses(c.email.CC)), "bcc": mailview.Addresses(toNewAddresses(c.email.BCC)), "subject": c.email.Subject, "attachments": c.nAttached,
 	}), nil
 }
 
@@ -704,8 +730,8 @@ func (s *Server) sendEmail(ctx context.Context, req *mcp.CallToolRequest, in sen
 		body += fmt.Sprintf("\n[… %d more characters]", utf8.RuneCountInString(c.body)-confirmBodyMax)
 	}
 	msg := fmt.Sprintf("Send this email from %s?\nTo: %s\nCc: %s\nBcc: %s\nSubject: %s\nAttachments: %s\n\n%s",
-		mailview.Address(c.email.From[0]), strings.Join(mailview.Addresses(c.email.To), ", "), strings.Join(mailview.Addresses(c.email.CC), ", "),
-		strings.Join(mailview.Addresses(c.email.BCC), ", "), c.email.Subject, c.attachmentList(), body)
+		mailview.Address(toNewAddress(c.email.From[0])), strings.Join(mailview.Addresses(toNewAddresses(c.email.To)), ", "), strings.Join(mailview.Addresses(toNewAddresses(c.email.CC)), ", "),
+		strings.Join(mailview.Addresses(toNewAddresses(c.email.BCC)), ", "), c.email.Subject, c.attachmentList(), body)
 	if res, err := confirmOrArg(ctx, d, "confirm_send", msg, in.Confirm, "Sending"); err != nil || res != nil {
 		return res, err
 	}
@@ -750,12 +776,12 @@ func (s *Server) sendEmail(ctx context.Context, req *mcp.CallToolRequest, in sen
 		return nil, fmt.Errorf("not sent: %w", err)
 	}
 	return text(map[string]any{"sent": true, "email_id": emailID, "submission_id": sub.Created["send"].ID,
-		"to": mailview.Addresses(c.email.To), "subject": c.email.Subject}), nil
+		"to": mailview.Addresses(toNewAddresses(c.email.To)), "subject": c.email.Subject}), nil
 }
 
 // loadDraft reads an existing draft and finds the identity matching its From address.
 func (s *Server) loadDraft(ctx context.Context, d *dialog, m *mailContext, id, want string) (*composed, *mcp.CallToolResult, error) {
-	es, err := m.fetchFull(ctx, []jmap.ID{jmap.ID(id)}, 20000)
+	es, err := m.fetchFull(ctx, []lj.ID{lj.ID(id)}, 20000)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -783,5 +809,9 @@ func (s *Server) loadDraft(ctx context.Context, d *dialog, m *mailContext, id, w
 	}
 	sent, _ := findMailbox(list, "sent")
 	body, _, _ := mailview.BodyText(e)
-	return &composed{email: e, identity: ident, drafts: drafts, sent: sent, body: body, nAttached: len(e.Attachments)}, nil, nil
+	shown := &email.Email{From: toOldAddresses(e.From), To: toOldAddresses(e.To), CC: toOldAddresses(e.Cc), BCC: toOldAddresses(e.Bcc), Subject: deref(e.Subject)}
+	for _, p := range e.Attachments {
+		shown.Attachments = append(shown.Attachments, &email.BodyPart{Name: deref(p.Name), Size: uint64(p.Size)})
+	}
+	return &composed{email: shown, identity: ident, drafts: drafts, sent: sent, body: body, nAttached: len(e.Attachments)}, nil, nil
 }

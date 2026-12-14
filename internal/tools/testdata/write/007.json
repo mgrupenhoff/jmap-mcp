@@ -9,6 +9,7 @@
         "Email/query",
         {
           "accountId": "c",
+          "calculateTotal": true,
           "filter": {
             "operator": "AND",
             "conditions": [
@@ -21,20 +22,25 @@
               }
             ]
           },
+          "limit": 20,
+          "position": 0,
           "sort": [
             {
               "property": "receivedAt",
               "isAscending": false
             }
-          ],
-          "limit": 20,
-          "calculateTotal": true
+          ]
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
         {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
           "accountId": "c",
           "properties": [
             "id",
@@ -49,17 +55,9 @@
             "hasAttachment",
             "attachments",
             "size"
-          ],
-          "bodyProperties": [
-            "blobId"
-          ],
-          "#ids": {
-            "resultOf": "0",
-            "name": "Email/query",
-            "path": "/ids"
-          }
+          ]
         },
-        "1"
+        "fetch"
       ]
     ],
     "using": [
@@ -81,7 +79,7 @@
           "queryState": "state-3",
           "total": 1
         },
-        "0"
+        "search"
       ],
       [
         "Email/get",
@@ -122,7 +120,7 @@
           "notFound": [],
           "state": "state-3"
         },
-        "1"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

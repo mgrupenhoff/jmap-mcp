@@ -178,7 +178,7 @@ func (s *Server) listIdentities(ctx context.Context, req *mcp.CallToolRequest, i
 	}
 	out := make([]view, 0, len(ids))
 	for _, i := range ids {
-		out = append(out, view{ID: string(i.ID), Name: i.Name, Email: i.Email, ReplyTo: mailview.Addresses(toOldAddresses(i.ReplyTo))})
+		out = append(out, view{ID: string(i.ID), Name: i.Name, Email: i.Email, ReplyTo: mailview.Addresses(i.ReplyTo)})
 	}
 	return text(map[string]any{"account": m.acct.Email, "identities": out}), nil
 }
