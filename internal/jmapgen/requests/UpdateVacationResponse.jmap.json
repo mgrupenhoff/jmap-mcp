@@ -1,0 +1,25 @@
+{
+  "_doc": "UpdateVacationResponse changes the automatic reply and reads it back.",
+  "methodCalls": [
+    [
+      "VacationResponse/set",
+      {
+        "accountId": "{{accountId}}",
+        "update": {
+          "singleton": "{{patch}}"
+        }
+      },
+      "update"
+    ],
+    [
+      "VacationResponse/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": [
+          "singleton"
+        ]
+      },
+      "vacation"
+    ]
+  ]
+}

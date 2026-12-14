@@ -1,0 +1,18 @@
+{
+  "_doc": "SetSieveScripts creates, replaces, destroys, activates or deactivates Sieve scripts; each argument may be left out.",
+  "methodCalls": [
+    [
+      "SieveScript/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": "{{create?}}",
+        "update": "{{update?}}",
+        "destroy": "{{destroy?}}",
+        "onSuccessActivateScript": "{{activate?}}",
+        "onSuccessDeactivateScript": "{{deactivate?}}"
+      },
+      "set"
+    ]
+  ],
+  "_returns": "set"
+}

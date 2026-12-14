@@ -1,0 +1,14 @@
+{
+  "_doc": "SieveScripts lists the Sieve scripts of an account.",
+  "methodCalls": [
+    [
+      "SieveScript/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": null
+      },
+      "scripts"
+    ]
+  ],
+  "_returns": "scripts"
+}

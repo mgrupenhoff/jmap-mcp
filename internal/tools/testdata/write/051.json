@@ -18,7 +18,7 @@
             }
           }
         },
-        "0"
+        "update"
       ],
       [
         "VacationResponse/get",
@@ -28,12 +28,11 @@
             "singleton"
           ]
         },
-        "1"
+        "vacation"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail",
       "urn:ietf:params:jmap:vacationresponse"
     ]
   },
@@ -49,7 +48,7 @@
             "singleton": null
           }
         },
-        "0"
+        "update"
       ],
       [
         "VacationResponse/get",
@@ -69,7 +68,7 @@
           "notFound": [],
           "state": "state-10"
         },
-        "1"
+        "vacation"
       ]
     ],
     "sessionState": "state-1"

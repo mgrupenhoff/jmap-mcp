@@ -76,6 +76,16 @@ func Verify(ctx context.Context, c *jmapc.Client) error {
 			Calls: 1,
 		},
 		{
+			Name:  "SetSieveScripts",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySieve},
+			Calls: 1,
+		},
+		{
+			Name:  "SieveScripts",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySieve},
+			Calls: 1,
+		},
+		{
 			Name:  "Thread",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 			Calls: 1,
@@ -83,6 +93,21 @@ func Verify(ctx context.Context, c *jmapc.Client) error {
 		{
 			Name:  "UpdateEmails",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "UpdateVacationResponse",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityVacation},
+			Calls: 2,
+		},
+		{
+			Name:  "VacationResponse",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityVacation},
+			Calls: 1,
+		},
+		{
+			Name:  "ValidateSieveScript",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySieve},
 			Calls: 1,
 		},
 	}...)

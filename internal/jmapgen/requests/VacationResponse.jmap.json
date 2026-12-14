@@ -1,0 +1,16 @@
+{
+  "_doc": "VacationResponse reads the automatic reply.",
+  "methodCalls": [
+    [
+      "VacationResponse/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": [
+          "singleton"
+        ]
+      },
+      "vacation"
+    ]
+  ],
+  "_returns": "vacation"
+}

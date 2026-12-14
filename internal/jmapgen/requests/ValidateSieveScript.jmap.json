@@ -1,0 +1,14 @@
+{
+  "_doc": "ValidateSieveScript checks an uploaded Sieve script without saving it.",
+  "methodCalls": [
+    [
+      "SieveScript/validate",
+      {
+        "accountId": "{{accountId}}",
+        "blobId": "{{blobId}}"
+      },
+      "validate"
+    ]
+  ],
+  "_returns": "validate"
+}

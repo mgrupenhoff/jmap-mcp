@@ -11,7 +11,7 @@
           "accountId": "c",
           "onSuccessDeactivateScript": true
         },
-        "0"
+        "set"
       ]
     ],
     "using": [
@@ -28,7 +28,7 @@
           "newState": "state-2",
           "oldState": "state-2"
         },
-        "0"
+        "set"
       ]
     ],
     "sessionState": "state-1"

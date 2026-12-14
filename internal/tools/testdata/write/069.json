@@ -13,7 +13,7 @@
             "c"
           ]
         },
-        "0"
+        "set"
       ]
     ],
     "using": [
@@ -33,7 +33,7 @@
           "newState": "state-3",
           "oldState": "state-2"
         },
-        "0"
+        "set"
       ]
     ],
     "sessionState": "state-1"

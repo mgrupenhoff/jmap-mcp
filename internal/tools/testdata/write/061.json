@@ -8,9 +8,10 @@
       [
         "SieveScript/get",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "ids": null
         },
-        "0"
+        "scripts"
       ]
     ],
     "using": [
@@ -41,7 +42,7 @@
           "notFound": [],
           "state": "state-2"
         },
-        "0"
+        "scripts"
       ]
     ],
     "sessionState": "state-1"

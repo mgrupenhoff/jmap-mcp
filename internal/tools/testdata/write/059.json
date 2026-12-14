@@ -9,9 +9,9 @@
         "SieveScript/validate",
         {
           "accountId": "c",
-          "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuawc9h3nqbq"
+          "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxg9l3nqbq"
         },
-        "0"
+        "validate"
       ]
     ],
     "using": [
@@ -27,7 +27,7 @@
           "accountId": "c",
           "error": null
         },
-        "0"
+        "validate"
       ]
     ],
     "sessionState": "state-1"
