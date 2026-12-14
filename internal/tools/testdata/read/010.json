@@ -6,9 +6,51 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "ids": [
+            "maaaaad",
+            "maaaaae"
+          ],
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "sentAt",
+            "from",
+            "to",
+            "cc",
+            "bcc",
+            "replyTo",
+            "sender",
+            "subject",
+            "messageId",
+            "inReplyTo",
+            "references",
+            "textBody",
+            "htmlBody",
+            "attachments",
+            "bodyValues",
+            "size",
+            "hasAttachment",
+            "preview"
+          ],
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchTextBodyValues": true,
+          "fetchHTMLBodyValues": true,
+          "maxBodyValueBytes": 41024
         },
         "0"
       ]
@@ -21,134 +63,161 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
+              "attachments": [],
+              "bcc": null,
+              "bodyValues": {
+                "0": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "Can we meet on Friday to start the project?\n"
+                }
               },
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "sortOrder": 0,
-              "totalEmails": 6,
-              "totalThreads": 5,
-              "unreadEmails": 6,
-              "unreadThreads": 5
+              "cc": [
+                {
+                  "email": "dave@example.org",
+                  "name": "Dave"
+                }
+              ],
+              "from": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ],
+              "hasAttachment": false,
+              "htmlBody": [
+                {
+                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 45,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "maaaaad",
+              "inReplyTo": null,
+              "keywords": {
+                "$hasnoattachment": true
+              },
+              "mailboxIds": {
+                "a": true
+              },
+              "messageId": [
+                "kickoff-1@example.org"
+              ],
+              "preview": "Can we meet on Friday to start the project?\n",
+              "receivedAt": "2026-10-07T08:00:00Z",
+              "references": null,
+              "replyTo": null,
+              "sender": null,
+              "sentAt": "2026-10-07T08:00:00Z",
+              "size": 284,
+              "subject": "Project kickoff",
+              "textBody": [
+                {
+                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 45,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "alice@example.test",
+                  "name": "Alice"
+                }
+              ]
             },
             {
-              "id": "b",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
+              "attachments": [],
+              "bcc": null,
+              "bodyValues": {
+                "0": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "Friday works for me.\n"
+                }
               },
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "c",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
+              "cc": [
+                {
+                  "email": "dave@example.org",
+                  "name": "Dave"
+                }
+              ],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "Alice"
+                }
+              ],
+              "hasAttachment": false,
+              "htmlBody": [
+                {
+                  "blobId": "cez7zbs707iwxwykrse9zudoqkrsramqy2es9iettj0a0mhfu3ebiaqaas3qefq",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 22,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "maaaaae",
+              "inReplyTo": [
+                "kickoff-1@example.org"
+              ],
+              "keywords": {
+                "$hasnoattachment": true
               },
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "d",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
+              "mailboxIds": {
+                "a": true
               },
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "e",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
+              "messageId": [
+                "kickoff-2@example.test"
+              ],
+              "preview": "Friday works for me.\n",
+              "receivedAt": "2026-10-07T09:30:00Z",
+              "references": [
+                "kickoff-1@example.org"
+              ],
+              "replyTo": null,
+              "sender": null,
+              "sentAt": "2026-10-07T09:30:00Z",
+              "size": 341,
+              "subject": "Re: Project kickoff",
+              "textBody": [
+                {
+                  "blobId": "cez7zbs707iwxwykrse9zudoqkrsramqy2es9iettj0a0mhfu3ebiaqaas3qefq",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 22,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ]
             }
           ],
           "notFound": [],

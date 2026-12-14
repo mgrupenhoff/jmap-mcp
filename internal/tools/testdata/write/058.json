@@ -1,35 +1,13 @@
 {
   "method": "POST",
-  "path": "/jmap/",
+  "path": "/jmap/upload/c/",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "request": {
-    "methodCalls": [
-      [
-        "SieveScript/validate",
-        {
-          "accountId": "c",
-          "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxhvp30qbq"
-        },
-        "0"
-      ]
-    ],
-    "using": [
-      "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:sieve"
-    ]
-  },
+  "request_body": "cmVxdWlyZSAiZmlsZWludG8iOwppZiBoZWFkZXIgOmNvbnRhaW5zICJzdWJqZWN0IiAibmV3c2xldHRlciIgeyBmaWxlaW50byAiQXJjaGl2ZSI7IH0K",
   "response": {
-    "methodResponses": [
-      [
-        "SieveScript/validate",
-        {
-          "accountId": "c",
-          "error": null
-        },
-        "0"
-      ]
-    ],
-    "sessionState": "state-1"
+    "accountId": "c",
+    "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxa793nqbq",
+    "size": 87,
+    "type": "application/sieve"
   }
 }

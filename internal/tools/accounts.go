@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	"github.com/google/jsonschema-go/jsonschema"
-	"github.com/mikluko/jmap"
-	"github.com/mikluko/jmap/mail/identity"
+	lj "github.com/linyows/jmapc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
+	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 	"github.com/kOlapsis/jmap-mcp/internal/mailview"
 )
 
@@ -150,17 +150,11 @@ type listIdentitiesInput struct {
 	Account string `json:"account,omitempty" jsonschema:"email address of the connected account to use; defaults to the default account"`
 }
 
-func (m *mailContext) identities(ctx context.Context) ([]*identity.Identity, error) {
+func (m *mailContext) identities(ctx context.Context) ([]identity, error) {
 	if !m.c.HasCapability(ctx, jmapc.CapSubmission) {
 		return nil, nil
 	}
-	r := &jmap.Request{}
-	id := r.Invoke(&identity.Get{Account: m.id})
-	resp, err := m.c.Do(ctx, r)
-	if err != nil {
-		return nil, err
-	}
-	g, err := jmapc.Result[*identity.GetResponse](resp, id)
+	g, err := jmapgen.Identities(ctx, m.c.JMAP(), jmapgen.IdentitiesParams{AccountID: lj.ID(m.id)})
 	if err != nil {
 		return nil, err
 	}
@@ -184,7 +178,7 @@ func (s *Server) listIdentities(ctx context.Context, req *mcp.CallToolRequest, i
 	}
 	out := make([]view, 0, len(ids))
 	for _, i := range ids {
-		out = append(out, view{ID: string(i.ID), Name: i.Name, Email: i.Email, ReplyTo: mailview.Addresses(i.ReplyTo)})
+		out = append(out, view{ID: string(i.ID), Name: i.Name, Email: i.Email, ReplyTo: mailview.Addresses(toOldAddresses(i.ReplyTo))})
 	}
 	return text(map[string]any{"account": m.acct.Email, "identities": out}), nil
 }

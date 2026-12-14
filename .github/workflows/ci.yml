@@ -18,6 +18,8 @@ jobs:
           go-version-file: go.mod
           check-latest: true
       - run: go mod tidy -diff
+      - run: go tool jmapc generate -check
+        working-directory: internal/jmapgen
       - uses: golangci/golangci-lint-action@v9
         with:
           version: v2.15

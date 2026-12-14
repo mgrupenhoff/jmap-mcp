@@ -7,6 +7,7 @@ require (
 	github.com/go-chi/httprate v0.16.1
 	github.com/google/jsonschema-go v0.4.4
 	github.com/k3a/html2text v1.5.2
+	github.com/linyows/jmapc v0.22.0
 	github.com/mikluko/jmap v0.26.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/zalando/go-keyring v0.2.8
@@ -35,3 +36,5 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.12.1 // indirect
 )
+
+tool github.com/linyows/jmapc/cmd/jmapc

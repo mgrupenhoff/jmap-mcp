@@ -6,9 +6,12 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Thread/get",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "ids": [
+            "d"
+          ]
         },
         "0"
       ]
@@ -21,134 +24,16 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Thread/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "sortOrder": 0,
-              "totalEmails": 6,
-              "totalThreads": 5,
-              "unreadEmails": 6,
-              "unreadThreads": 5
-            },
-            {
-              "id": "b",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "c",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "d",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "e",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
+              "emailIds": [
+                "maaaaad",
+                "maaaaae"
+              ],
+              "id": "d"
             }
           ],
           "notFound": [],

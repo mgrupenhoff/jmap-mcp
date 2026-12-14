@@ -6,11 +6,16 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Email/get",
         {
           "accountId": "c",
-          "destroy": [
+          "ids": [
             "eaaaaab"
+          ],
+          "properties": [
+            "id",
+            "subject",
+            "from"
           ]
         },
         "0"
@@ -24,14 +29,23 @@
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Email/get",
         {
           "accountId": "c",
-          "destroyed": [
-            "eaaaaab"
+          "list": [
+            {
+              "from": [
+                {
+                  "email": "bob@example.org",
+                  "name": "Bob Martin"
+                }
+              ],
+              "id": "eaaaaab",
+              "subject": "Quarterly report"
+            }
           ],
-          "newState": "state-9",
-          "oldState": "state-8"
+          "notFound": [],
+          "state": "state-8"
         },
         "0"
       ]

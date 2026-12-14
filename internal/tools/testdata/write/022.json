@@ -6,17 +6,16 @@
   "request": {
     "methodCalls": [
       [
-        "Email/get",
+        "Email/set",
         {
           "accountId": "c",
-          "ids": [
-            "eaaaaab"
-          ],
-          "properties": [
-            "id",
-            "subject",
-            "from"
-          ]
+          "update": {
+            "eaaaaab": {
+              "mailboxIds": {
+                "b": true
+              }
+            }
+          }
         },
         "0"
       ]
@@ -29,23 +28,14 @@
   "response": {
     "methodResponses": [
       [
-        "Email/get",
+        "Email/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "from": [
-                {
-                  "email": "bob@example.org",
-                  "name": "Bob Martin"
-                }
-              ],
-              "id": "eaaaaab",
-              "subject": "Quarterly report"
-            }
-          ],
-          "notFound": [],
-          "state": "state-8"
+          "newState": "state-8",
+          "oldState": "state-7",
+          "updated": {
+            "eaaaaab": null
+          }
         },
         "0"
       ]

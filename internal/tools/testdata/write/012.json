@@ -6,17 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "create": {
-            "new": {
-              "name": "Projects",
-              "isSubscribed": true
-            }
-          }
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
+          ]
         },
-        "0"
+        "boxes"
       ]
     ],
     "using": [
@@ -27,38 +30,55 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "created": {
-            "new": {
-              "id": "h",
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
+          "list": [
+            {
+              "id": "a",
+              "name": "Inbox",
               "parentId": null,
-              "role": null,
-              "sortOrder": 0,
+              "role": "inbox",
+              "totalEmails": 5,
+              "unreadEmails": 5
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
               "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 1,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
             }
-          },
-          "newState": "state-5",
-          "oldState": "state-4"
+          ],
+          "notFound": [],
+          "state": "state-4"
         },
-        "0"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

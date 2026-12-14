@@ -6,38 +6,143 @@
   "request": {
     "methodCalls": [
       [
-        "Identity/get",
+        "Email/get",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "ids": [
+            "maaaaad"
+          ],
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "sentAt",
+            "from",
+            "to",
+            "cc",
+            "bcc",
+            "replyTo",
+            "sender",
+            "subject",
+            "messageId",
+            "inReplyTo",
+            "references",
+            "textBody",
+            "htmlBody",
+            "attachments",
+            "bodyValues",
+            "size",
+            "hasAttachment",
+            "preview"
+          ],
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchTextBodyValues": true,
+          "fetchHTMLBodyValues": true,
+          "maxBodyValueBytes": 81024
         },
         "0"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:submission"
+      "urn:ietf:params:jmap:mail"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Identity/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
+              "attachments": [],
               "bcc": null,
-              "email": "alice@example.test",
-              "htmlSignature": "",
-              "id": "b",
-              "mayDelete": true,
-              "name": "alice@example.test",
+              "bodyValues": {
+                "0": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "Can we meet on Friday to start the project?\n"
+                }
+              },
+              "cc": [
+                {
+                  "email": "dave@example.org",
+                  "name": "Dave"
+                }
+              ],
+              "from": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ],
+              "hasAttachment": false,
+              "htmlBody": [
+                {
+                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 45,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "maaaaad",
+              "inReplyTo": null,
+              "keywords": {
+                "$hasnoattachment": true
+              },
+              "mailboxIds": {
+                "a": true
+              },
+              "messageId": [
+                "kickoff-1@example.org"
+              ],
+              "preview": "Can we meet on Friday to start the project?\n",
+              "receivedAt": "2026-10-07T08:00:00Z",
+              "references": null,
               "replyTo": null,
-              "textSignature": ""
+              "sender": null,
+              "sentAt": "2026-10-07T08:00:00Z",
+              "size": 284,
+              "subject": "Project kickoff",
+              "textBody": [
+                {
+                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "0",
+                  "size": 45,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "alice@example.test",
+                  "name": "Alice"
+                }
+              ]
             }
           ],
           "notFound": [],
-          "state": "state-10"
+          "state": "state-9"
         },
         "0"
       ]

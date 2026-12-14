@@ -1,7 +1,49 @@
 {
-  "method": "GET",
-  "path": "/jmap/download/c/chknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaqfaiafo/newsletters.sieve",
+  "method": "POST",
+  "path": "/jmap/",
   "status": 200,
-  "content_type": "application/sieve",
-  "body": "cmVxdWlyZSAiZmlsZWludG8iOwppZiBoZWFkZXIgOmNvbnRhaW5zICJzdWJqZWN0IiAibmV3c2xldHRlciIgeyBmaWxlaW50byAiQXJjaGl2ZSI7IH0K"
+  "content_type": "application/json; charset=utf-8",
+  "request": {
+    "methodCalls": [
+      [
+        "SieveScript/get",
+        {
+          "accountId": "c"
+        },
+        "0"
+      ]
+    ],
+    "using": [
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:sieve"
+    ]
+  },
+  "response": {
+    "methodResponses": [
+      [
+        "SieveScript/get",
+        {
+          "accountId": "c",
+          "list": [
+            {
+              "blobId": "cg7hinba7njedujki22tkykg7bw2pxwpwq2ah9ktzowffeztge7dmaqfaeapgai",
+              "id": "b",
+              "isActive": false,
+              "name": "vacation"
+            },
+            {
+              "blobId": "chknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaqfaiafo",
+              "id": "c",
+              "isActive": true,
+              "name": "newsletters"
+            }
+          ],
+          "notFound": [],
+          "state": "state-2"
+        },
+        "0"
+      ]
+    ],
+    "sessionState": "state-1"
+  }
 }

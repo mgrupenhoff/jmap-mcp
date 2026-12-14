@@ -6,52 +6,51 @@
   "request": {
     "methodCalls": [
       [
+        "Email/query",
+        {
+          "accountId": "c",
+          "filter": {
+            "subject": "Project kickoff"
+          },
+          "sort": [
+            {
+              "property": "receivedAt",
+              "isAscending": true
+            }
+          ],
+          "limit": 20,
+          "calculateTotal": true
+        },
+        "0"
+      ],
+      [
         "Email/get",
         {
           "accountId": "c",
-          "ids": [
-            "maaaaad"
-          ],
           "properties": [
             "id",
             "threadId",
             "mailboxIds",
             "keywords",
             "receivedAt",
-            "sentAt",
             "from",
             "to",
-            "cc",
-            "bcc",
-            "replyTo",
-            "sender",
             "subject",
-            "messageId",
-            "inReplyTo",
-            "references",
-            "textBody",
-            "htmlBody",
-            "attachments",
-            "bodyValues",
-            "size",
+            "preview",
             "hasAttachment",
-            "preview"
+            "attachments",
+            "size"
           ],
           "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
+            "blobId"
           ],
-          "fetchTextBodyValues": true,
-          "fetchHTMLBodyValues": true,
-          "maxBodyValueBytes": 81024
+          "#ids": {
+            "resultOf": "0",
+            "name": "Email/query",
+            "path": "/ids"
+          }
         },
-        "0"
+        "1"
       ]
     ],
     "using": [
@@ -62,26 +61,27 @@
   "response": {
     "methodResponses": [
       [
+        "Email/query",
+        {
+          "accountId": "c",
+          "canCalculateChanges": true,
+          "ids": [
+            "maaaaad",
+            "maaaaae"
+          ],
+          "position": 0,
+          "queryState": "state-9",
+          "total": 2
+        },
+        "0"
+      ],
+      [
         "Email/get",
         {
           "accountId": "c",
           "list": [
             {
               "attachments": [],
-              "bcc": null,
-              "bodyValues": {
-                "0": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "Can we meet on Friday to start the project?\n"
-                }
-              },
-              "cc": [
-                {
-                  "email": "dave@example.org",
-                  "name": "Dave"
-                }
-              ],
               "from": [
                 {
                   "email": "carol@example.org",
@@ -89,49 +89,17 @@
                 }
               ],
               "hasAttachment": false,
-              "htmlBody": [
-                {
-                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 45,
-                  "type": "text/plain"
-                }
-              ],
               "id": "maaaaad",
-              "inReplyTo": null,
               "keywords": {
                 "$hasnoattachment": true
               },
               "mailboxIds": {
                 "a": true
               },
-              "messageId": [
-                "kickoff-1@example.org"
-              ],
               "preview": "Can we meet on Friday to start the project?\n",
               "receivedAt": "2026-10-07T08:00:00Z",
-              "references": null,
-              "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-07T08:00:00Z",
               "size": 284,
               "subject": "Project kickoff",
-              "textBody": [
-                {
-                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 45,
-                  "type": "text/plain"
-                }
-              ],
               "threadId": "d",
               "to": [
                 {
@@ -139,12 +107,40 @@
                   "name": "Alice"
                 }
               ]
+            },
+            {
+              "attachments": [],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "Alice"
+                }
+              ],
+              "hasAttachment": false,
+              "id": "maaaaae",
+              "keywords": {
+                "$hasnoattachment": true
+              },
+              "mailboxIds": {
+                "a": true
+              },
+              "preview": "Friday works for me.\n",
+              "receivedAt": "2026-10-07T09:30:00Z",
+              "size": 341,
+              "subject": "Re: Project kickoff",
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ]
             }
           ],
           "notFound": [],
           "state": "state-9"
         },
-        "0"
+        "1"
       ]
     ],
     "sessionState": "state-1"

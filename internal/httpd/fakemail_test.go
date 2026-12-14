@@ -119,8 +119,16 @@ func newFakeMail(t *testing.T) *fakeMail {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
+		// Answer the Mailbox/get under the call id the client gave it.
+		var req struct {
+			MethodCalls [][]json.RawMessage `json:"methodCalls"`
+		}
+		callID := []byte(`"0"`)
+		if json.NewDecoder(r.Body).Decode(&req) == nil && len(req.MethodCalls) > 0 && len(req.MethodCalls[0]) == 3 {
+			callID = req.MethodCalls[0][2]
+		}
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprint(w, `{"methodResponses":[["Mailbox/get",{"accountId":"A","state":"1","list":[{"id":"inbox","name":"Inbox","role":"inbox","totalEmails":3,"unreadEmails":1}]},"0"]],"sessionState":"s"}`)
+		fmt.Fprintf(w, `{"methodResponses":[["Mailbox/get",{"accountId":"A","state":"1","list":[{"id":"inbox","name":"Inbox","role":"inbox","totalEmails":3,"unreadEmails":1}]},%s]],"sessionState":"s"}`, callID)
 	})
 	mux.HandleFunc("/jmap/download/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer mail-access" || !strings.HasPrefix(r.URL.Path, "/jmap/download/A/blob1/") {

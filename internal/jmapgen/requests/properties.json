@@ -1,0 +1,14 @@
+{
+  "MailboxInfo": {
+    "doc": "MailboxInfo is what listing and resolving mailboxes needs.",
+    "type": "Mailbox",
+    "properties": [
+      "id",
+      "name",
+      "parentId",
+      "role",
+      "totalEmails",
+      "unreadEmails"
+    ]
+  }
+}

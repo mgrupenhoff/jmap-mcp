@@ -14,15 +14,15 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	lj "github.com/linyows/jmapc"
 	"github.com/mikluko/jmap"
 	jmail "github.com/mikluko/jmap/mail"
 	"github.com/mikluko/jmap/mail/email"
 	"github.com/mikluko/jmap/mail/emailsubmission"
-	"github.com/mikluko/jmap/mail/identity"
-	"github.com/mikluko/jmap/mail/mailbox"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
+	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 	"github.com/kOlapsis/jmap-mcp/internal/mailview"
 )
 
@@ -156,7 +156,7 @@ func (s *Server) moveEmails(ctx context.Context, req *mcp.CallToolRequest, in mo
 	if err != nil {
 		return nil, err
 	}
-	out, err := m.patchEmails(ctx, in.IDs, jmap.Patch{"mailboxIds": map[jmap.ID]bool{target.ID: true}})
+	out, err := m.patchEmails(ctx, in.IDs, jmap.Patch{"mailboxIds": map[jmap.ID]bool{jmap.ID(target.ID): true}})
 	if err != nil {
 		return nil, err
 	}
@@ -183,34 +183,23 @@ func (s *Server) createFolder(ctx context.Context, req *mcp.CallToolRequest, in 
 	if err != nil {
 		return nil, err
 	}
-	mb := &mailbox.Mailbox{Name: name, IsSubscribed: true}
+	mb := lj.Mailbox{Name: name, IsSubscribed: true}
+	path := name
 	if in.Parent != "" {
 		parent, err := findMailbox(list, in.Parent)
 		if err != nil {
 			return nil, err
 		}
-		mb.ParentID = parent.ID
+		mb.ParentID = &parent.ID
+		path = mailboxPaths(list)[parent.ID] + "/" + name
 	}
-	r := &jmap.Request{}
-	sid := r.Invoke(&mailbox.Set{Account: m.id, Create: map[jmap.ID]*mailbox.Mailbox{"new": mb}})
-	resp, err := m.c.Do(ctx, r)
+	out, err := jmapgen.CreateMailbox(ctx, m.c.JMAP(), jmapgen.CreateMailboxParams{AccountID: lj.ID(m.id), Mailbox: mb})
 	if err != nil {
 		return nil, err
 	}
-	out, err := jmapc.Result[*mailbox.SetResponse](resp, sid)
-	if err != nil {
-		return nil, err
-	}
-	if err := jmapc.SetErrors(out.NotCreated); err != nil {
-		return nil, err
-	}
-	created := out.Created["new"]
+	created := out.Created[jmapgen.CreateMailboxNew]
 	if created == nil {
 		return nil, errors.New("the server did not create the folder")
-	}
-	path := name
-	if mb.ParentID != "" {
-		path = mailboxPaths(list)[mb.ParentID] + "/" + name
 	}
 	return text(map[string]any{"id": created.ID, "path": path}), nil
 }
@@ -250,11 +239,11 @@ func (s *Server) deleteEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 		if err != nil {
 			return nil, err
 		}
-		trash, err := findMailbox(list, string(mailbox.RoleTrash))
+		trash, err := findMailbox(list, "trash")
 		if err != nil {
 			return nil, errors.New("this account has no trash mailbox; use permanent=true to destroy the emails")
 		}
-		out, err := m.patchEmails(ctx, in.IDs, jmap.Patch{"mailboxIds": map[jmap.ID]bool{trash.ID: true}})
+		out, err := m.patchEmails(ctx, in.IDs, jmap.Patch{"mailboxIds": map[jmap.ID]bool{jmap.ID(trash.ID): true}})
 		if err != nil {
 			return nil, err
 		}
@@ -343,8 +332,22 @@ func parseAddresses(list []string) ([]*jmail.Address, error) {
 	return out, nil
 }
 
+func toOldAddresses(as []lj.EmailAddress) []*jmail.Address {
+	if len(as) == 0 {
+		return nil
+	}
+	out := make([]*jmail.Address, len(as))
+	for i, a := range as {
+		out[i] = &jmail.Address{Name: deref(a.Name), Email: a.Email}
+	}
+	return out
+}
+
+// identity is a sender identity, as the tools use it.
+type identity = jmapgen.IdentitiesFetchIdentity
+
 // pickIdentity resolves the sender identity: explicit, single, matching the original recipients, or asked.
-func (m *mailContext) pickIdentity(ctx context.Context, d *dialog, want string, recipients []*jmail.Address) (*identity.Identity, *mcp.CallToolResult, error) {
+func (m *mailContext) pickIdentity(ctx context.Context, d *dialog, want string, recipients []*jmail.Address) (*identity, *mcp.CallToolResult, error) {
 	ids, err := m.identities(ctx)
 	if err != nil {
 		return nil, nil, err
@@ -353,30 +356,27 @@ func (m *mailContext) pickIdentity(ctx context.Context, d *dialog, want string, 
 		if want != "" {
 			return nil, nil, errors.New("this account has no sender identities")
 		}
-		return &identity.Identity{Email: m.acct.Email}, nil, nil
+		return &identity{Email: m.acct.Email}, nil, nil
 	}
 	labels := make([]string, len(ids))
 	for i, id := range ids {
 		labels[i] = mailview.Address(&jmail.Address{Name: id.Name, Email: id.Email})
 	}
 	if want != "" {
-		for _, id := range ids {
+		for i, id := range ids {
 			if string(id.ID) == want || strings.EqualFold(id.Email, want) {
-				return id, nil, nil
+				return &ids[i], nil, nil
 			}
 		}
 		return nil, nil, fmt.Errorf("unknown identity %q; available: %s", want, strings.Join(labels, ", "))
 	}
 	if len(ids) == 1 {
-		return ids[0], nil, nil
+		return &ids[0], nil, nil
 	}
-	var matching []*identity.Identity
-	for _, id := range ids {
-		for _, r := range recipients {
-			if strings.EqualFold(id.Email, r.Email) {
-				matching = append(matching, id)
-				break
-			}
+	var matching []*identity
+	for i, id := range ids {
+		if slices.ContainsFunc(recipients, func(r *jmail.Address) bool { return strings.EqualFold(id.Email, r.Email) }) {
+			matching = append(matching, &ids[i])
 		}
 	}
 	if len(matching) == 1 {
@@ -389,7 +389,7 @@ func (m *mailContext) pickIdentity(ctx context.Context, d *dialog, want string, 
 	if err != nil || res != nil {
 		return nil, res, err
 	}
-	return ids[slices.Index(labels, choice)], nil, nil
+	return &ids[slices.Index(labels, choice)], nil, nil
 }
 
 func ownAddress(a *jmail.Address, own []string) bool {
@@ -441,9 +441,9 @@ func quote(orig *email.Email) string {
 // composed is a message ready to be created, with what the confirmation shows.
 type composed struct {
 	email     *email.Email
-	identity  *identity.Identity
-	drafts    *mailbox.Mailbox
-	sent      *mailbox.Mailbox
+	identity  *identity
+	drafts    *jmapgen.MailboxInfo
+	sent      *jmapgen.MailboxInfo
 	body      string
 	nAttached int
 	pending   []attachmentInput
@@ -548,7 +548,7 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 	}
 	to = dedupe(to)
 	cc = dedupe(cc, to)
-	bcc = dedupe(append(bcc, id.Bcc...), to, cc)
+	bcc = dedupe(append(bcc, toOldAddresses(id.Bcc)...), to, cc)
 	if len(to)+len(cc)+len(bcc) == 0 && orig == nil && in.Subject == "" && in.Body == "" {
 		return nil, nil, errors.New("the message is empty: give at least recipients, a subject or a body")
 	}
@@ -560,16 +560,16 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 	if err != nil {
 		return nil, nil, err
 	}
-	drafts, err := findMailbox(list, string(mailbox.RoleDrafts))
+	drafts, err := findMailbox(list, "drafts")
 	if err != nil {
 		return nil, nil, errors.New("this account has no drafts mailbox")
 	}
-	sent, _ := findMailbox(list, string(mailbox.RoleSent))
+	sent, _ := findMailbox(list, "sent")
 
 	now := s.opts.Now()
-	e.MailboxIDs = map[jmap.ID]bool{drafts.ID: true}
+	e.MailboxIDs = map[jmap.ID]bool{jmap.ID(drafts.ID): true}
 	e.From = []*jmail.Address{{Name: id.Name, Email: id.Email}}
-	e.ReplyTo = id.ReplyTo
+	e.ReplyTo = toOldAddresses(id.ReplyTo)
 	e.To, e.CC, e.BCC, e.Subject, e.SentAt = to, cc, bcc, subject, &now
 	e.TextBody = []*email.BodyPart{{PartID: "body", Type: "text/plain"}}
 	e.BodyValues = map[string]*email.BodyValue{"body": {Value: body}}
@@ -725,7 +725,7 @@ func (s *Server) sendEmail(ctx context.Context, req *mcp.CallToolRequest, in sen
 	}
 	sid := r.Invoke(&emailsubmission.Set{
 		Account:              m.id,
-		Create:               map[jmap.ID]*emailsubmission.EmailSubmission{"send": {IdentityID: c.identity.ID, EmailID: emailID}},
+		Create:               map[jmap.ID]*emailsubmission.EmailSubmission{"send": {IdentityID: jmap.ID(c.identity.ID), EmailID: emailID}},
 		OnSuccessUpdateEmail: map[jmap.ID]jmap.Patch{"#send": after},
 	})
 	resp, err := m.c.Do(ctx, r)
@@ -777,11 +777,11 @@ func (s *Server) loadDraft(ctx context.Context, d *dialog, m *mailContext, id, w
 	if err != nil {
 		return nil, nil, err
 	}
-	drafts, err := findMailbox(list, string(mailbox.RoleDrafts))
+	drafts, err := findMailbox(list, "drafts")
 	if err != nil {
 		return nil, nil, errors.New("this account has no drafts mailbox")
 	}
-	sent, _ := findMailbox(list, string(mailbox.RoleSent))
+	sent, _ := findMailbox(list, "sent")
 	body, _, _ := mailview.BodyText(e)
 	return &composed{email: e, identity: ident, drafts: drafts, sent: sent, body: body, nAttached: len(e.Attachments)}, nil, nil
 }

@@ -1,0 +1,16 @@
+{
+  "_doc": "CreateMailbox creates a mailbox.",
+  "methodCalls": [
+    [
+      "Mailbox/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": {
+          "new": "{{mailbox}}"
+        }
+      },
+      "create"
+    ]
+  ],
+  "_returns": "create"
+}

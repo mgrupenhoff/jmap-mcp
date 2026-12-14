@@ -6,36 +6,70 @@
   "request": {
     "methodCalls": [
       [
-        "SieveScript/get",
+        "VacationResponse/set",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "update": {
+            "singleton": {
+              "isEnabled": true,
+              "subject": "Away",
+              "textBody": "Back on Monday",
+              "toDate": "2026-12-01T00:00:00Z"
+            }
+          }
         },
         "0"
+      ],
+      [
+        "VacationResponse/get",
+        {
+          "accountId": "c",
+          "ids": [
+            "singleton"
+          ]
+        },
+        "1"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:sieve"
+      "urn:ietf:params:jmap:mail",
+      "urn:ietf:params:jmap:vacationresponse"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "SieveScript/get",
+        "VacationResponse/set",
+        {
+          "accountId": "c",
+          "newState": "state-10",
+          "oldState": "state-16",
+          "updated": {
+            "singleton": null
+          }
+        },
+        "0"
+      ],
+      [
+        "VacationResponse/get",
         {
           "accountId": "c",
           "list": [
             {
-              "blobId": "cg7hinba7njedujki22tkykg7bw2pxwpwq2ah9ktzowffeztge7dmaqfaeapgai",
-              "id": "b",
-              "isActive": true,
-              "name": "vacation"
+              "fromDate": null,
+              "htmlBody": null,
+              "id": "singleton",
+              "isEnabled": true,
+              "subject": "Away",
+              "textBody": "Back on Monday",
+              "toDate": "2026-12-01T00:00:00Z"
             }
           ],
           "notFound": [],
           "state": "state-10"
         },
-        "0"
+        "1"
       ]
     ],
     "sessionState": "state-1"

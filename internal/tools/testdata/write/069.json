@@ -1,0 +1,41 @@
+{
+  "method": "POST",
+  "path": "/jmap/",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "request": {
+    "methodCalls": [
+      [
+        "SieveScript/set",
+        {
+          "accountId": "c",
+          "destroy": [
+            "c"
+          ]
+        },
+        "0"
+      ]
+    ],
+    "using": [
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:sieve"
+    ]
+  },
+  "response": {
+    "methodResponses": [
+      [
+        "SieveScript/set",
+        {
+          "accountId": "c",
+          "destroyed": [
+            "c"
+          ],
+          "newState": "state-3",
+          "oldState": "state-2"
+        },
+        "0"
+      ]
+    ],
+    "sessionState": "state-1"
+  }
+}

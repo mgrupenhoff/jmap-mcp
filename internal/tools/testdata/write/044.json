@@ -6,50 +6,45 @@
   "request": {
     "methodCalls": [
       [
-        "Email/get",
+        "Email/set",
         {
           "accountId": "c",
-          "ids": [
-            "beaaaaaj"
-          ],
-          "properties": [
-            "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "sentAt",
-            "from",
-            "to",
-            "cc",
-            "bcc",
-            "replyTo",
-            "sender",
-            "subject",
-            "messageId",
-            "inReplyTo",
-            "references",
-            "textBody",
-            "htmlBody",
-            "attachments",
-            "bodyValues",
-            "size",
-            "hasAttachment",
-            "preview"
-          ],
-          "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
-          ],
-          "fetchTextBodyValues": true,
-          "fetchHTMLBodyValues": true,
-          "maxBodyValueBytes": 81024
+          "create": {
+            "draft": {
+              "mailboxIds": {
+                "d": true
+              },
+              "keywords": {
+                "$draft": true,
+                "$seen": true
+              },
+              "from": [
+                {
+                  "name": "alice@example.test",
+                  "email": "alice@example.test"
+                }
+              ],
+              "to": [
+                {
+                  "email": "bob@example.test"
+                }
+              ],
+              "subject": "Draft then send",
+              "sentAt": "2026-10-20T12:00:00Z",
+              "bodyValues": {
+                "body": {
+                  "value": "Hello",
+                  "isTruncated": false
+                }
+              },
+              "textBody": [
+                {
+                  "partId": "body",
+                  "type": "text/plain"
+                }
+              ]
+            }
+          }
         },
         "0"
       ]
@@ -62,84 +57,19 @@
   "response": {
     "methodResponses": [
       [
-        "Email/get",
+        "Email/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "attachments": [],
-              "bcc": null,
-              "bodyValues": {
-                "0": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "Hello"
-                }
-              },
-              "cc": null,
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "alice@example.test"
-                }
-              ],
-              "hasAttachment": false,
-              "htmlBody": [
-                {
-                  "blobId": "cg3oqpzkg9e21zhoo2iiylnhsrlb1n19mfqflq2wcawna2m2evfluaqabg0aebi",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 5,
-                  "type": "text/plain"
-                }
-              ],
+          "created": {
+            "draft": {
+              "blobId": "camqkxtieyzlq3otm3m7zhdxb0nglxeneq3rxinztmamdsfghuzpyaqabe",
               "id": "beaaaaaj",
-              "inReplyTo": null,
-              "keywords": {
-                "$draft": true,
-                "$hasnoattachment": true,
-                "$seen": true
-              },
-              "mailboxIds": {
-                "d": true
-              },
-              "messageId": [
-                "18f118b3c4cd2445.2a469f96aaf0c2d7.a25080a832bb59c4@example.test"
-              ],
-              "preview": "Hello",
-              "receivedAt": "2026-12-14T10:41:26Z",
-              "references": null,
-              "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-20T12:00:00Z",
               "size": 319,
-              "subject": "Draft then send",
-              "textBody": [
-                {
-                  "blobId": "cg3oqpzkg9e21zhoo2iiylnhsrlb1n19mfqflq2wcawna2m2evfluaqabg0aebi",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 5,
-                  "type": "text/plain"
-                }
-              ],
-              "threadId": "j",
-              "to": [
-                {
-                  "email": "bob@example.test",
-                  "name": null
-                }
-              ]
+              "threadId": "j"
             }
-          ],
-          "notFound": [],
-          "state": "state-14"
+          },
+          "newState": "state-14",
+          "oldState": "state-13"
         },
         "0"
       ]

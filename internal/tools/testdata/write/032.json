@@ -6,9 +6,66 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/set",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "create": {
+            "draft": {
+              "mailboxIds": {
+                "d": true
+              },
+              "keywords": {
+                "$draft": true,
+                "$seen": true
+              },
+              "inReplyTo": [
+                "kickoff-1@example.org"
+              ],
+              "references": [
+                "kickoff-1@example.org"
+              ],
+              "from": [
+                {
+                  "name": "alice@example.test",
+                  "email": "alice@example.test"
+                }
+              ],
+              "to": [
+                {
+                  "name": "Carol",
+                  "email": "carol@example.org"
+                }
+              ],
+              "cc": [
+                {
+                  "name": "Dave",
+                  "email": "dave@example.org"
+                }
+              ],
+              "subject": "Re: Project kickoff",
+              "sentAt": "2026-10-20T12:00:00Z",
+              "bodyValues": {
+                "body": {
+                  "value": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n",
+                  "isTruncated": false
+                }
+              },
+              "textBody": [
+                {
+                  "partId": "body",
+                  "type": "text/plain"
+                }
+              ],
+              "attachments": [
+                {
+                  "blobId": "ed3eazvl0knf0fcockeihpvgucularrlciappke97lmpahza2rqd7axa793nqbq",
+                  "name": "agenda.txt",
+                  "type": "text/plain",
+                  "disposition": "attachment"
+                }
+              ]
+            }
+          }
         },
         "0"
       ]
@@ -21,188 +78,19 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "id": "a",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "sortOrder": 0,
-              "totalEmails": 5,
-              "totalThreads": 4,
-              "unreadEmails": 5,
-              "unreadThreads": 4
-            },
-            {
-              "id": "b",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "c",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "d",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "sortOrder": 0,
-              "totalEmails": 1,
-              "totalThreads": 1,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "e",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "h",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "Projects",
-              "parentId": null,
-              "role": null,
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
-            },
-            {
-              "id": "i",
-              "isSubscribed": true,
-              "myRights": {
-                "mayAddItems": true,
-                "mayCreateChild": true,
-                "mayDelete": true,
-                "mayReadItems": true,
-                "mayRemoveItems": true,
-                "mayRename": true,
-                "maySetKeywords": true,
-                "maySetMetadata": true,
-                "maySetSeen": true,
-                "mayShare": true,
-                "maySubmit": true
-              },
-              "name": "2026",
-              "parentId": "h",
-              "role": null,
-              "sortOrder": 0,
-              "totalEmails": 0,
-              "totalThreads": 0,
-              "unreadEmails": 0,
-              "unreadThreads": 0
+          "created": {
+            "draft": {
+              "blobId": "cd7ykr0ujhygsbaedkdaoiqtmjnrqljq1b2nsclniobc1fdvvw0nwaqaa2",
+              "id": "maaaaah",
+              "size": 983,
+              "threadId": "d"
             }
-          ],
-          "notFound": [],
-          "state": "state-11"
+          },
+          "newState": "state-11",
+          "oldState": "state-9"
         },
         "0"
       ]

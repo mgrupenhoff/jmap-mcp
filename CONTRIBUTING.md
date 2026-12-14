@@ -23,6 +23,16 @@ golangci-lint run ./...
 Integration tests start a disposable Stalwart 1.1 container, configure it through its API and run the
 real OAuth flows. Set `JMAP_MCP_KEEP_CONTAINER=1` to keep the container for inspection.
 
+The JMAP requests are files under `internal/jmapgen/requests/`, from which
+[jmapc](https://github.com/linyows/jmapc) generates a typed client. After changing one, check it
+and generate the client again; the generated files are committed:
+
+```sh
+cd internal/jmapgen
+go tool jmapc validate
+go generate ./...
+```
+
 When a change alters the JMAP requests of the read or write scenarios, refresh the recorded
 exchanges used by the unit tests:
 

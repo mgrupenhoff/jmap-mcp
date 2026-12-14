@@ -6,16 +6,10 @@
   "request": {
     "methodCalls": [
       [
-        "SieveScript/set",
+        "SieveScript/validate",
         {
           "accountId": "c",
-          "create": {
-            "new": {
-              "name": "newsletters",
-              "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxhvp30qbq"
-            }
-          },
-          "onSuccessActivateScript": "#new"
+          "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxa793nqbq"
         },
         "0"
       ]
@@ -28,18 +22,10 @@
   "response": {
     "methodResponses": [
       [
-        "SieveScript/set",
+        "SieveScript/validate",
         {
           "accountId": "c",
-          "created": {
-            "new": {
-              "blobId": "chknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaqfaiafo",
-              "id": "c",
-              "isActive": true
-            }
-          },
-          "newState": "state-2",
-          "oldState": "state-10"
+          "error": null
         },
         "0"
       ]

@@ -6,51 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Email/query",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "filter": {
-            "from": "news@example.org"
-          },
-          "sort": [
-            {
-              "property": "receivedAt",
-              "isAscending": false
-            }
-          ],
-          "limit": 20,
-          "calculateTotal": true
-        },
-        "0"
-      ],
-      [
-        "Email/get",
-        {
-          "accountId": "c",
+          "ids": null,
           "properties": [
             "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "from",
-            "to",
-            "subject",
-            "preview",
-            "hasAttachment",
-            "attachments",
-            "size"
-          ],
-          "bodyProperties": [
-            "blobId"
-          ],
-          "#ids": {
-            "resultOf": "0",
-            "name": "Email/query",
-            "path": "/ids"
-          }
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
+          ]
         },
-        "1"
+        "boxes"
       ]
     ],
     "using": [
@@ -61,57 +30,55 @@
   "response": {
     "methodResponses": [
       [
-        "Email/query",
-        {
-          "accountId": "c",
-          "canCalculateChanges": true,
-          "ids": [
-            "iaaaaac"
-          ],
-          "position": 0,
-          "queryState": "state-2",
-          "total": 1
-        },
-        "0"
-      ],
-      [
-        "Email/get",
+        "Mailbox/get",
         {
           "accountId": "c",
           "list": [
             {
-              "attachments": [],
-              "from": [
-                {
-                  "email": "news@example.org",
-                  "name": "News"
-                }
-              ],
-              "hasAttachment": false,
-              "id": "iaaaaac",
-              "keywords": {
-                "$hasnoattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "preview": " NewsletterHello \u0026 welcome to this week.\nFirst itemSecond item Read more",
-              "receivedAt": "2026-10-06T10:00:00Z",
-              "size": 457,
-              "subject": "Weekly newsletter",
-              "threadId": "c",
-              "to": [
-                {
-                  "email": "alice@example.test",
-                  "name": null
-                }
-              ]
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 6,
+              "unreadEmails": 6
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "1"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

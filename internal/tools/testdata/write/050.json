@@ -6,68 +6,141 @@
   "request": {
     "methodCalls": [
       [
-        "VacationResponse/set",
+        "Email/query",
         {
           "accountId": "c",
-          "update": {
-            "singleton": {
-              "isEnabled": true,
-              "subject": "Away",
-              "textBody": "Back on Monday",
-              "toDate": "2026-12-01T00:00:00Z"
+          "filter": {
+            "inMailbox": "e"
+          },
+          "sort": [
+            {
+              "property": "receivedAt",
+              "isAscending": false
             }
-          }
+          ],
+          "limit": 20,
+          "calculateTotal": true
         },
         "0"
       ],
       [
-        "VacationResponse/get",
+        "Email/get",
         {
           "accountId": "c",
-          "ids": [
-            "singleton"
-          ]
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "from",
+            "to",
+            "subject",
+            "preview",
+            "hasAttachment",
+            "attachments",
+            "size"
+          ],
+          "bodyProperties": [
+            "blobId"
+          ],
+          "#ids": {
+            "resultOf": "0",
+            "name": "Email/query",
+            "path": "/ids"
+          }
         },
         "1"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail",
-      "urn:ietf:params:jmap:vacationresponse"
+      "urn:ietf:params:jmap:mail"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "VacationResponse/set",
+        "Email/query",
         {
           "accountId": "c",
-          "newState": "state-10",
-          "oldState": "state-16",
-          "updated": {
-            "singleton": null
-          }
+          "canCalculateChanges": true,
+          "ids": [
+            "beaaaaaj",
+            "baaaaaai"
+          ],
+          "position": 0,
+          "queryState": "state-15",
+          "total": 2
         },
         "0"
       ],
       [
-        "VacationResponse/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "fromDate": null,
-              "htmlBody": null,
-              "id": "singleton",
-              "isEnabled": true,
-              "subject": "Away",
-              "textBody": "Back on Monday",
-              "toDate": "2026-12-01T00:00:00Z"
+              "attachments": [],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": false,
+              "id": "baaaaaai",
+              "keywords": {
+                "$hasnoattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "e": true
+              },
+              "preview": "Noon?",
+              "receivedAt": "2026-12-14T07:40:00Z",
+              "size": 316,
+              "subject": "Lunch?",
+              "threadId": "i",
+              "to": [
+                {
+                  "email": "bob@example.test",
+                  "name": "Bob"
+                }
+              ]
+            },
+            {
+              "attachments": [],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": false,
+              "id": "beaaaaaj",
+              "keywords": {
+                "$hasnoattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "e": true
+              },
+              "preview": "Hello",
+              "receivedAt": "2026-12-14T07:40:00Z",
+              "size": 319,
+              "subject": "Draft then send",
+              "threadId": "j",
+              "to": [
+                {
+                  "email": "bob@example.test",
+                  "name": null
+                }
+              ]
             }
           ],
           "notFound": [],
-          "state": "state-10"
+          "state": "state-15"
         },
         "1"
       ]

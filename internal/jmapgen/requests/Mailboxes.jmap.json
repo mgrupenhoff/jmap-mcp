@@ -1,0 +1,7 @@
+{
+  "_doc": "Mailboxes lists every mailbox of an account.",
+  "methodCalls": [
+    ["Mailbox/get", {"accountId": "{{accountId}}", "ids": null, "properties": "@MailboxInfo"}, "boxes"]
+  ],
+  "_returns": "boxes"
+}

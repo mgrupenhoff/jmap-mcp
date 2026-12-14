@@ -161,7 +161,7 @@ func handler[In any](f func(context.Context, *mcp.CallToolRequest, In) (*mcp.Cal
 	return func(ctx context.Context, req *mcp.CallToolRequest, in In) (*mcp.CallToolResult, any, error) {
 		res, err := f(ctx, req, in)
 		if err != nil {
-			return nil, nil, err
+			return nil, nil, jmapc.Err(err)
 		}
 		return res, nil, nil
 	}

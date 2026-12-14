@@ -6,38 +6,160 @@
   "request": {
     "methodCalls": [
       [
-        "Identity/get",
+        "Email/get",
         {
-          "accountId": "c"
+          "accountId": "c",
+          "ids": [
+            "maaaaah"
+          ],
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "sentAt",
+            "from",
+            "to",
+            "cc",
+            "bcc",
+            "replyTo",
+            "sender",
+            "subject",
+            "messageId",
+            "inReplyTo",
+            "references",
+            "textBody",
+            "htmlBody",
+            "attachments",
+            "bodyValues",
+            "size",
+            "hasAttachment",
+            "preview"
+          ],
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchTextBodyValues": true,
+          "fetchHTMLBodyValues": true,
+          "maxBodyValueBytes": 41024
         },
         "0"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:submission"
+      "urn:ietf:params:jmap:mail"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Identity/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
+              "attachments": [
+                {
+                  "blobId": "cl7ykr0ujhygsbaedkdaoiqtmjnrqljq1b2nsclniobc1fdvvw0nwaqaa1caogi",
+                  "charset": "us-ascii",
+                  "cid": null,
+                  "disposition": "attachment",
+                  "name": "agenda.txt",
+                  "partId": "2",
+                  "size": 21,
+                  "type": "text/plain"
+                }
+              ],
               "bcc": null,
-              "email": "alice@example.test",
-              "htmlSignature": "",
-              "id": "b",
-              "mayDelete": true,
-              "name": "alice@example.test",
+              "bodyValues": {
+                "1": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n"
+                }
+              },
+              "cc": [
+                {
+                  "email": "dave@example.org",
+                  "name": "Dave"
+                }
+              ],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": true,
+              "htmlBody": [
+                {
+                  "blobId": "ch7ykr0ujhygsbaedkdaoiqtmjnrqljq1b2nsclniobc1fdvvw0nwaqaa3eqjaqb",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 130,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "maaaaah",
+              "inReplyTo": [
+                "kickoff-1@example.org"
+              ],
+              "keywords": {
+                "$draft": true,
+                "$hasattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "d": true
+              },
+              "messageId": [
+                "18f10ecd11bd8335.a64e5ab3738a6c72.44659ffdcabf093f@example.test"
+              ],
+              "preview": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n",
+              "receivedAt": "2026-12-14T07:40:00Z",
+              "references": [
+                "kickoff-1@example.org"
+              ],
               "replyTo": null,
-              "textSignature": ""
+              "sender": null,
+              "sentAt": "2026-10-20T12:00:00Z",
+              "size": 983,
+              "subject": "Re: Project kickoff",
+              "textBody": [
+                {
+                  "blobId": "ch7ykr0ujhygsbaedkdaoiqtmjnrqljq1b2nsclniobc1fdvvw0nwaqaa3eqjaqb",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 130,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ]
             }
           ],
           "notFound": [],
-          "state": "state-10"
+          "state": "state-11"
         },
         "0"
       ]

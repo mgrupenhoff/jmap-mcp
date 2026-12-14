@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 
+	lj "github.com/linyows/jmapc"
 	"github.com/mikluko/jmap"
 
 	// Register the method responses decoded by Do.
@@ -42,6 +43,21 @@ type Client struct {
 
 	mu      sync.Mutex
 	session *Session
+	lj      *lj.Client
+}
+
+// JMAP returns the client the generated requests are sent through. It shares the
+// authenticated, network-guarded HTTP client, so the API, upload and download URLs the
+// session names go through the same guard, and JSON responses are capped at maxResponseBytes.
+func (c *Client) JMAP() *lj.Client {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.lj == nil {
+		hc := *c.HTTP
+		hc.Transport = capped{base: transport(c.HTTP)}
+		c.lj = lj.New(c.SessionURL, lj.WithHTTPClient(&hc))
+	}
+	return c.lj
 }
 
 // Session is the subset of the JMAP session resource this project reads.
@@ -106,6 +122,7 @@ func (c *Client) Session(ctx context.Context) (*Session, error) {
 func (c *Client) Invalidate() {
 	c.mu.Lock()
 	c.session = nil
+	c.lj = nil
 	c.mu.Unlock()
 }
 
@@ -271,4 +288,27 @@ func deref(s *string) string {
 		return ""
 	}
 	return *s
+}
+
+func transport(hc *http.Client) http.RoundTripper {
+	if hc.Transport != nil {
+		return hc.Transport
+	}
+	return http.DefaultTransport
+}
+
+// capped limits the JSON responses (session, API calls, uploads), which jmapc reads whole.
+// Downloads are streamed by the caller and keep their full length.
+type capped struct{ base http.RoundTripper }
+
+func (t capped) RoundTrip(req *http.Request) (*http.Response, error) {
+	resp, err := t.base.RoundTrip(req)
+	if err != nil || req.Header.Get("Accept") != "application/json" {
+		return resp, err
+	}
+	resp.Body = struct {
+		io.Reader
+		io.Closer
+	}{io.LimitReader(resp.Body, maxResponseBytes), resp.Body}
+	return resp, nil
 }

@@ -1,0 +1,22 @@
+{
+  "_doc": "Identities lists the sender identities of an account.",
+  "methodCalls": [
+    [
+      "Identity/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": null,
+        "properties": [
+          "id",
+          "name",
+          "email",
+          "replyTo",
+          "bcc",
+          "textSignature"
+        ]
+      },
+      "fetch"
+    ]
+  ],
+  "_returns": "fetch"
+}

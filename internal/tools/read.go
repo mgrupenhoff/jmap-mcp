@@ -10,13 +10,14 @@ import (
 	"time"
 	"unicode/utf8"
 
+	lj "github.com/linyows/jmapc"
 	"github.com/mikluko/jmap"
 	"github.com/mikluko/jmap/mail/email"
-	"github.com/mikluko/jmap/mail/mailbox"
 	"github.com/mikluko/jmap/mail/thread"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
+	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 	"github.com/kOlapsis/jmap-mcp/internal/mailview"
 )
 
@@ -30,31 +31,39 @@ const (
 )
 
 // mailboxes fetches all mailboxes of the account.
-func (m *mailContext) mailboxes(ctx context.Context) ([]*mailbox.Mailbox, error) {
-	req := &jmap.Request{}
-	id := req.Invoke(&mailbox.Get{Account: m.id})
-	resp, err := m.c.Do(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	r, err := jmapc.Result[*mailbox.GetResponse](resp, id)
+func (m *mailContext) mailboxes(ctx context.Context) ([]jmapgen.MailboxInfo, error) {
+	r, err := jmapgen.Mailboxes(ctx, m.c.JMAP(), jmapgen.MailboxesParams{AccountID: lj.ID(m.id)})
 	if err != nil {
 		return nil, err
 	}
 	return r.List, nil
 }
 
-// mailboxPaths maps mailbox ids to "Parent/Child" paths.
-func mailboxPaths(list []*mailbox.Mailbox) map[jmap.ID]string {
-	byID := make(map[jmap.ID]*mailbox.Mailbox, len(list))
-	for _, mb := range list {
-		byID[mb.ID] = mb
+func parentID(mb jmapgen.MailboxInfo) lj.ID {
+	if mb.ParentID == nil {
+		return ""
 	}
-	paths := make(map[jmap.ID]string, len(list))
+	return *mb.ParentID
+}
+
+func role(mb jmapgen.MailboxInfo) string {
+	if mb.Role == nil {
+		return ""
+	}
+	return *mb.Role
+}
+
+// mailboxPaths maps mailbox ids to "Parent/Child" paths.
+func mailboxPaths(list []jmapgen.MailboxInfo) map[lj.ID]string {
+	byID := make(map[lj.ID]*jmapgen.MailboxInfo, len(list))
+	for i := range list {
+		byID[list[i].ID] = &list[i]
+	}
+	paths := make(map[lj.ID]string, len(list))
 	for _, mb := range list {
 		parts := []string{mb.Name}
-		seen := map[jmap.ID]bool{mb.ID: true}
-		for p := byID[mb.ParentID]; p != nil && !seen[p.ID]; p = byID[p.ParentID] {
+		seen := map[lj.ID]bool{mb.ID: true}
+		for p := byID[parentID(mb)]; p != nil && !seen[p.ID]; p = byID[parentID(*p)] {
 			seen[p.ID] = true
 			parts = append([]string{p.Name}, parts...)
 		}
@@ -63,19 +72,28 @@ func mailboxPaths(list []*mailbox.Mailbox) map[jmap.ID]string {
 	return paths
 }
 
+func oldMailboxPaths(list []jmapgen.MailboxInfo) map[jmap.ID]string {
+	src := mailboxPaths(list)
+	out := make(map[jmap.ID]string, len(src))
+	for id, p := range src {
+		out[jmap.ID(id)] = p
+	}
+	return out
+}
+
 // findMailbox resolves a mailbox by id, role, path or name.
-func findMailbox(list []*mailbox.Mailbox, ref string) (*mailbox.Mailbox, error) {
+func findMailbox(list []jmapgen.MailboxInfo, ref string) (*jmapgen.MailboxInfo, error) {
 	ref = strings.TrimSpace(ref)
 	paths := mailboxPaths(list)
-	for _, match := range []func(*mailbox.Mailbox) bool{
-		func(mb *mailbox.Mailbox) bool { return string(mb.ID) == ref },
-		func(mb *mailbox.Mailbox) bool { return strings.EqualFold(string(mb.Role), ref) },
-		func(mb *mailbox.Mailbox) bool { return strings.EqualFold(paths[mb.ID], ref) },
-		func(mb *mailbox.Mailbox) bool { return strings.EqualFold(mb.Name, ref) },
+	for _, match := range []func(jmapgen.MailboxInfo) bool{
+		func(mb jmapgen.MailboxInfo) bool { return string(mb.ID) == ref },
+		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(role(mb), ref) },
+		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(paths[mb.ID], ref) },
+		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(mb.Name, ref) },
 	} {
-		for _, mb := range list {
-			if match(mb) {
-				return mb, nil
+		for i := range list {
+			if match(list[i]) {
+				return &list[i], nil
 			}
 		}
 	}
@@ -146,7 +164,7 @@ func (s *Server) listMailboxes(ctx context.Context, req *mcp.CallToolRequest, in
 	paths := mailboxPaths(list)
 	out := make([]mailboxView, 0, len(list))
 	for _, mb := range list {
-		out = append(out, mailboxView{ID: string(mb.ID), Path: paths[mb.ID], Role: string(mb.Role), Total: mb.TotalEmails, Unread: mb.UnreadEmails})
+		out = append(out, mailboxView{ID: string(mb.ID), Path: paths[mb.ID], Role: role(mb), Total: uint64(mb.TotalEmails), Unread: uint64(mb.UnreadEmails)})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Path < out[j].Path })
 	return text(map[string]any{"account": m.acct.Email, "mailboxes": out}), nil
@@ -226,7 +244,7 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 		if err != nil {
 			return nil, err
 		}
-		cond.InMailbox = mb.ID
+		cond.InMailbox = jmap.ID(mb.ID)
 	}
 	conds := []email.Filter{cond}
 	keyword := func(kw string, want *bool, invert bool) {
@@ -264,7 +282,7 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	if err != nil {
 		return nil, err
 	}
-	paths := mailboxPaths(list)
+	paths := oldMailboxPaths(list)
 	byID := make(map[jmap.ID]*email.Email, len(g.List))
 	for _, e := range g.List {
 		byID[e.ID] = e
@@ -338,7 +356,7 @@ func (s *Server) getEmail(ctx context.Context, req *mcp.CallToolRequest, in getE
 	if err != nil {
 		return nil, err
 	}
-	return text(mailview.Full(es[0], mailboxPaths(list), limit)), nil
+	return text(mailview.Full(es[0], oldMailboxPaths(list), limit)), nil
 }
 
 type getThreadInput struct {
@@ -375,7 +393,7 @@ func (s *Server) getThread(ctx context.Context, req *mcp.CallToolRequest, in get
 	if err != nil {
 		return nil, err
 	}
-	paths := mailboxPaths(list)
+	paths := oldMailboxPaths(list)
 	result := map[string]any{"thread": in.ThreadID, "total": len(all), "position": start}
 	if end := start + len(ids); end < len(all) {
 		result["next_position"] = end

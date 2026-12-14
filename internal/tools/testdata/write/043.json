@@ -6,47 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "create": {
-            "draft": {
-              "mailboxIds": {
-                "d": true
-              },
-              "keywords": {
-                "$draft": true,
-                "$seen": true
-              },
-              "from": [
-                {
-                  "name": "alice@example.test",
-                  "email": "alice@example.test"
-                }
-              ],
-              "to": [
-                {
-                  "email": "bob@example.test"
-                }
-              ],
-              "subject": "Draft then send",
-              "sentAt": "2026-10-20T12:00:00Z",
-              "bodyValues": {
-                "body": {
-                  "value": "Hello",
-                  "isTruncated": false
-                }
-              },
-              "textBody": [
-                {
-                  "partId": "body",
-                  "type": "text/plain"
-                }
-              ]
-            }
-          }
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
+          ]
         },
-        "0"
+        "boxes"
       ]
     ],
     "using": [
@@ -57,21 +30,71 @@
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "created": {
-            "draft": {
-              "blobId": "cc3oqpzkg9e21zhoo2iiylnhsrlb1n19mfqflq2wcawna2m2evfluaqabe",
-              "id": "beaaaaaj",
-              "size": 319,
-              "threadId": "j"
+          "list": [
+            {
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 5,
+              "unreadEmails": 5
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 1,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 1,
+              "unreadEmails": 0
+            },
+            {
+              "id": "h",
+              "name": "Projects",
+              "parentId": null,
+              "role": null,
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "i",
+              "name": "2026",
+              "parentId": "h",
+              "role": null,
+              "totalEmails": 0,
+              "unreadEmails": 0
             }
-          },
-          "newState": "state-14",
-          "oldState": "state-13"
+          ],
+          "notFound": [],
+          "state": "state-13"
         },
-        "0"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"
