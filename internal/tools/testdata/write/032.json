@@ -46,8 +46,7 @@
               "sentAt": "2026-10-20T12:00:00Z",
               "bodyValues": {
                 "body": {
-                  "value": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n",
-                  "isTruncated": false
+                  "value": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n"
                 }
               },
               "textBody": [
@@ -58,7 +57,7 @@
               ],
               "attachments": [
                 {
-                  "blobId": "ed3eazvl0knf0fcockeihpvgucularrlciappke97lmpahza2rqd7aus9d3nqbq",
+                  "blobId": "ed3eazvl0knf0fcockeihpvgucularrlciappke97lmpahza2rqd7awc9h3nqbq",
                   "name": "agenda.txt",
                   "type": "text/plain",
                   "disposition": "attachment"
@@ -67,7 +66,7 @@
             }
           }
         },
-        "0"
+        "create"
       ]
     ],
     "using": [
@@ -83,7 +82,7 @@
           "accountId": "c",
           "created": {
             "draft": {
-              "blobId": "cb2y2ypvq1yx1chqfacfjemgljccrkvxqjyqqwblno2wu7c033ibsaqaa2",
+              "blobId": "cdombd7hvcvm0wukiuycxcorcb9ujutqwj7she7pi2neapthv2yjsaqaa2",
               "id": "maaaaah",
               "size": 983,
               "threadId": "d"
@@ -92,7 +91,7 @@
           "newState": "state-11",
           "oldState": "state-9"
         },
-        "0"
+        "create"
       ]
     ],
     "sessionState": "state-1"

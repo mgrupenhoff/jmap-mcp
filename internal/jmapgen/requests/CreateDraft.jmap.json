@@ -1,0 +1,16 @@
+{
+  "_doc": "CreateDraft creates an email, a draft to be sent later.",
+  "methodCalls": [
+    [
+      "Email/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": {
+          "draft": "{{draft}}"
+        }
+      },
+      "create"
+    ]
+  ],
+  "_returns": "create"
+}

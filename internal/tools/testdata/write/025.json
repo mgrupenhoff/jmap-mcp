@@ -13,7 +13,7 @@
             "eaaaaab"
           ]
         },
-        "0"
+        "destroy"
       ]
     ],
     "using": [
@@ -33,7 +33,7 @@
           "newState": "state-9",
           "oldState": "state-8"
         },
-        "0"
+        "destroy"
       ]
     ],
     "sessionState": "state-1"

@@ -1,0 +1,19 @@
+{
+  "_doc": "EmailHeadlines fetches the subject and sender of emails, to show what an action applies to.",
+  "methodCalls": [
+    [
+      "Email/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": "{{ids}}",
+        "properties": [
+          "id",
+          "subject",
+          "from"
+        ]
+      },
+      "fetch"
+    ]
+  ],
+  "_returns": "fetch"
+}

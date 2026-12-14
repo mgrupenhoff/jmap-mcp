@@ -1,0 +1,7 @@
+{
+  "_doc": "UpdateEmails applies a patch to each email named in updates.",
+  "methodCalls": [
+    ["Email/set", {"accountId": "{{accountId}}", "update": "{{updates}}"}, "update"]
+  ],
+  "_returns": "update"
+}

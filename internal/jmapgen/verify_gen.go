@@ -16,12 +16,32 @@ import (
 func Verify(ctx context.Context, c *jmapc.Client) error {
 	return c.Verify(ctx, []jmapc.RequestNeeds{
 		{
+			Name:  "ComposeAndSend",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail, jmapc.CapabilitySubmission},
+			Calls: 2,
+		},
+		{
+			Name:  "CreateDraft",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
 			Name:  "CreateMailbox",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 			Calls: 1,
 		},
 		{
+			Name:  "DestroyEmails",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
 			Name:  "EmailAttachments",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "EmailHeadlines",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 			Calls: 1,
 		},
@@ -51,7 +71,17 @@ func Verify(ctx context.Context, c *jmapc.Client) error {
 			Calls: 2,
 		},
 		{
+			Name:  "SendDraft",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySubmission},
+			Calls: 1,
+		},
+		{
 			Name:  "Thread",
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
+			Calls: 1,
+		},
+		{
+			Name:  "UpdateEmails",
 			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 			Calls: 1,
 		},

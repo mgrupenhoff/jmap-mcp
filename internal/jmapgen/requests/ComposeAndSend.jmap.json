@@ -1,0 +1,31 @@
+{
+  "_doc": "ComposeAndSend creates a draft and submits it in the same request; afterSend is applied to the draft once it is sent.",
+  "methodCalls": [
+    [
+      "Email/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": {
+          "draft": "{{draft}}"
+        }
+      },
+      "create"
+    ],
+    [
+      "EmailSubmission/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": {
+          "send": {
+            "identityId": "{{identityId}}",
+            "emailId": "#draft"
+          }
+        },
+        "onSuccessUpdateEmail": {
+          "#send": "{{afterSend}}"
+        }
+      },
+      "submit"
+    ]
+  ]
+}

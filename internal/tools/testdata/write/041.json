@@ -34,8 +34,7 @@
               "sentAt": "2026-10-20T12:00:00Z",
               "bodyValues": {
                 "body": {
-                  "value": "Noon?",
-                  "isTruncated": false
+                  "value": "Noon?"
                 }
               },
               "textBody": [
@@ -47,7 +46,7 @@
             }
           }
         },
-        "0"
+        "create"
       ],
       [
         "EmailSubmission/set",
@@ -55,8 +54,8 @@
           "accountId": "c",
           "create": {
             "send": {
-              "identityId": "b",
-              "emailId": "#draft"
+              "emailId": "#draft",
+              "identityId": "b"
             }
           },
           "onSuccessUpdateEmail": {
@@ -67,7 +66,7 @@
             }
           }
         },
-        "1"
+        "submit"
       ]
     ],
     "using": [
@@ -84,7 +83,7 @@
           "accountId": "c",
           "created": {
             "draft": {
-              "blobId": "cdzkprf1rjw2v3oajshqobophpesqcvih7auqa0gbs7ogr13ymrdoaqaba",
+              "blobId": "cc3k3wfjyj7wbf1udpbb1krgstjpauvvga9vfmizls2id007c0bl7aqaba",
               "id": "baaaaaai",
               "size": 316,
               "threadId": "i"
@@ -93,7 +92,7 @@
           "newState": "state-12",
           "oldState": "state-11"
         },
-        "0"
+        "create"
       ],
       [
         "EmailSubmission/set",
@@ -102,13 +101,13 @@
           "created": {
             "send": {
               "id": "b",
-              "sendAt": "2026-12-14T07:42:58Z",
+              "sendAt": "2026-12-14T07:45:54Z",
               "undoStatus": "pending"
             }
           },
           "newState": "state-10"
         },
-        "1"
+        "submit"
       ],
       [
         "Email/set",
@@ -120,7 +119,7 @@
             "baaaaaai": null
           }
         },
-        "1"
+        "submit"
       ]
     ],
     "sessionState": "state-1"

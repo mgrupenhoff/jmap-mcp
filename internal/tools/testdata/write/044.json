@@ -33,8 +33,7 @@
               "sentAt": "2026-10-20T12:00:00Z",
               "bodyValues": {
                 "body": {
-                  "value": "Hello",
-                  "isTruncated": false
+                  "value": "Hello"
                 }
               },
               "textBody": [
@@ -46,7 +45,7 @@
             }
           }
         },
-        "0"
+        "create"
       ]
     ],
     "using": [
@@ -62,7 +61,7 @@
           "accountId": "c",
           "created": {
             "draft": {
-              "blobId": "cbuua2hdbqvgiq0nzg3qtypuwhsdn929igneood2lxkzmicgtes3aaqabe",
+              "blobId": "cdbpe9ov1ea9f33dz177nucegfuc91plpcdzahkpa1leundvdff0yaqabe",
               "id": "beaaaaaj",
               "size": 319,
               "threadId": "j"
@@ -71,7 +70,7 @@
           "newState": "state-14",
           "oldState": "state-13"
         },
-        "0"
+        "create"
       ]
     ],
     "sessionState": "state-1"

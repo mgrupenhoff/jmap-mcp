@@ -1,0 +1,14 @@
+{
+  "_doc": "DestroyEmails deletes emails permanently.",
+  "methodCalls": [
+    [
+      "Email/set",
+      {
+        "accountId": "{{accountId}}",
+        "destroy": "{{ids}}"
+      },
+      "destroy"
+    ]
+  ],
+  "_returns": "destroy"
+}

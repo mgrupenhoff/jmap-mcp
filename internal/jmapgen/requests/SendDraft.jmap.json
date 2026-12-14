@@ -1,0 +1,22 @@
+{
+  "_doc": "SendDraft submits an existing draft and, once it is sent, applies afterSend to it (out of Drafts, into Sent).",
+  "methodCalls": [
+    [
+      "EmailSubmission/set",
+      {
+        "accountId": "{{accountId}}",
+        "create": {
+          "send": {
+            "identityId": "{{identityId}}",
+            "emailId": "{{emailId}}"
+          }
+        },
+        "onSuccessUpdateEmail": {
+          "#send": "{{afterSend}}"
+        }
+      },
+      "submit"
+    ]
+  ],
+  "_returns": "submit"
+}
