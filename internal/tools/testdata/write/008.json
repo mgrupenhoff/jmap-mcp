@@ -6,20 +6,18 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/set",
         {
           "accountId": "c",
-          "ids": null,
-          "properties": [
-            "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
-          ]
+          "update": {
+            "eaaaaab": {
+              "mailboxIds": {
+                "c": true
+              }
+            }
+          }
         },
-        "boxes"
+        "update"
       ]
     ],
     "using": [
@@ -30,55 +28,16 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 6,
-              "unreadEmails": 5
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            }
-          ],
-          "notFound": [],
-          "state": "state-3"
+          "newState": "state-4",
+          "oldState": "state-3",
+          "updated": {
+            "eaaaaab": null
+          }
         },
-        "boxes"
+        "update"
       ]
     ],
     "sessionState": "state-1"

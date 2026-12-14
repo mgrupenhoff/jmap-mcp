@@ -6,49 +6,14 @@
   "request": {
     "methodCalls": [
       [
-        "Email/query",
+        "Thread/get",
         {
           "accountId": "c",
-          "calculateTotal": true,
-          "filter": {
-            "subject": "kickoff"
-          },
-          "limit": 20,
-          "position": 0,
-          "sort": [
-            {
-              "property": "receivedAt",
-              "isAscending": true
-            }
+          "ids": [
+            "d"
           ]
         },
-        "search"
-      ],
-      [
-        "Email/get",
-        {
-          "#ids": {
-            "resultOf": "search",
-            "name": "Email/query",
-            "path": "/ids"
-          },
-          "accountId": "c",
-          "properties": [
-            "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "from",
-            "to",
-            "subject",
-            "preview",
-            "hasAttachment",
-            "attachments",
-            "size"
-          ]
-        },
-        "fetch"
+        "thread"
       ]
     ],
     "using": [
@@ -59,86 +24,22 @@
   "response": {
     "methodResponses": [
       [
-        "Email/query",
-        {
-          "accountId": "c",
-          "canCalculateChanges": true,
-          "ids": [
-            "maaaaad",
-            "maaaaae"
-          ],
-          "position": 0,
-          "queryState": "state-2",
-          "total": 2
-        },
-        "search"
-      ],
-      [
-        "Email/get",
+        "Thread/get",
         {
           "accountId": "c",
           "list": [
             {
-              "attachments": [],
-              "from": [
-                {
-                  "email": "carol@example.org",
-                  "name": "Carol"
-                }
+              "emailIds": [
+                "maaaaad",
+                "maaaaae"
               ],
-              "hasAttachment": false,
-              "id": "maaaaad",
-              "keywords": {
-                "$hasnoattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "preview": "Can we meet on Friday to start the project?\n",
-              "receivedAt": "2026-10-07T08:00:00Z",
-              "size": 284,
-              "subject": "Project kickoff",
-              "threadId": "d",
-              "to": [
-                {
-                  "email": "alice@example.test",
-                  "name": "Alice"
-                }
-              ]
-            },
-            {
-              "attachments": [],
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "Alice"
-                }
-              ],
-              "hasAttachment": false,
-              "id": "maaaaae",
-              "keywords": {
-                "$hasnoattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "preview": "Friday works for me.\n",
-              "receivedAt": "2026-10-07T09:30:00Z",
-              "size": 341,
-              "subject": "Re: Project kickoff",
-              "threadId": "d",
-              "to": [
-                {
-                  "email": "carol@example.org",
-                  "name": "Carol"
-                }
-              ]
+              "id": "d"
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "fetch"
+        "thread"
       ]
     ],
     "sessionState": "state-1"

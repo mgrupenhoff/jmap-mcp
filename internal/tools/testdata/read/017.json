@@ -6,20 +6,52 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
           "accountId": "c",
-          "ids": null,
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchHTMLBodyValues": true,
+          "fetchTextBodyValues": true,
+          "ids": [
+            "uaaaaaf"
+          ],
+          "maxBodyValueBytes": 1044,
           "properties": [
             "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "sentAt",
+            "from",
+            "to",
+            "cc",
+            "bcc",
+            "replyTo",
+            "sender",
+            "subject",
+            "messageId",
+            "inReplyTo",
+            "references",
+            "textBody",
+            "htmlBody",
+            "attachments",
+            "bodyValues",
+            "size",
+            "hasAttachment",
+            "preview"
           ]
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "using": [
@@ -30,55 +62,105 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 6,
-              "unreadEmails": 6
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "attachments": [
+                {
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": "attachment",
+                  "name": "notes.txt",
+                  "partId": "2",
+                  "size": 46,
+                  "type": "text/plain"
+                },
+                {
+                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya",
+                  "charset": null,
+                  "cid": null,
+                  "disposition": "attachment",
+                  "name": "dot.png",
+                  "partId": "3",
+                  "size": 70,
+                  "type": "image/png"
+                }
+              ],
+              "bcc": null,
+              "bodyValues": {
+                "1": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "See the attached notes."
+                }
+              },
+              "cc": null,
+              "from": [
+                {
+                  "email": "erin@example.org",
+                  "name": "Erin"
+                }
+              ],
+              "hasAttachment": true,
+              "htmlBody": [
+                {
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawiqefy",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 23,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "uaaaaaf",
+              "inReplyTo": null,
+              "keywords": {
+                "$hasattachment": true
+              },
+              "mailboxIds": {
+                "a": true
+              },
+              "messageId": [
+                "notes-1@example.org"
+              ],
+              "preview": "See the attached notes.",
+              "receivedAt": "2026-10-08T12:00:00Z",
+              "references": null,
+              "replyTo": null,
+              "sender": null,
+              "sentAt": "2026-10-08T12:00:00Z",
+              "size": 711,
+              "subject": "Notes and picture",
+              "textBody": [
+                {
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawiqefy",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 23,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "f",
+              "to": [
+                {
+                  "email": "alice@example.test",
+                  "name": null
+                }
+              ]
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

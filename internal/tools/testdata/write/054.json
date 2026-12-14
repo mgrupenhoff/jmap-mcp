@@ -1,13 +1,38 @@
 {
   "method": "POST",
-  "path": "/jmap/upload/c/",
+  "path": "/jmap/",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "request_body": "aWYgYnJva2VuIHs=",
+  "request": {
+    "methodCalls": [
+      [
+        "SieveScript/validate",
+        {
+          "accountId": "c",
+          "blobId": "edx9utwusjxu7yxdvtowy2wtrplbbq2ro2ey0zgowhgjscpt1kpicauc9t3nqbq"
+        },
+        "validate"
+      ]
+    ],
+    "using": [
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:sieve"
+    ]
+  },
   "response": {
-    "accountId": "c",
-    "blobId": "edx9utwusjxu7yxdvtowy2wtrplbbq2ro2ey0zgowhgjscpt1kpicaxg9l3nqbq",
-    "size": 11,
-    "type": "application/sieve"
+    "methodResponses": [
+      [
+        "SieveScript/validate",
+        {
+          "accountId": "c",
+          "error": {
+            "description": "Unterminated block at line 1, column 11.",
+            "type": "invalidScript"
+          }
+        },
+        "validate"
+      ]
+    ],
+    "sessionState": "state-1"
   }
 }

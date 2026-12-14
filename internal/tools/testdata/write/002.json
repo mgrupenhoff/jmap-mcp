@@ -1,209 +1,86 @@
 {
-  "method": "GET",
-  "path": "/jmap/session",
+  "method": "POST",
+  "path": "/jmap/",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "response": {
-    "accounts": {
-      "c": {
-        "accountCapabilities": {
-          "urn:ietf:params:jmap:blob": {
-            "maxDataSources": 16,
-            "maxSizeBlobSet": 7499488,
-            "supportedDigestAlgorithms": [
-              "sha",
-              "sha-256",
-              "sha-512"
-            ],
-            "supportedTypeNames": [
-              "Email",
-              "Thread",
-              "SieveScript",
-              "CalendarEvent",
-              "ContactCard"
-            ]
-          },
-          "urn:ietf:params:jmap:emailpush": {},
-          "urn:ietf:params:jmap:mail": {
-            "emailQuerySortOptions": [
-              "receivedAt",
-              "size",
-              "from",
-              "to",
-              "subject",
-              "sentAt",
-              "hasKeyword",
-              "allInThreadHaveKeyword",
-              "someInThreadHaveKeyword"
-            ],
-            "maxMailboxDepth": 10,
-            "maxMailboxesPerEmail": 100,
-            "maxSizeAttachmentsPerEmail": 50000000,
-            "maxSizeMailboxName": 255,
-            "mayCreateTopLevelMailbox": true
-          },
-          "urn:ietf:params:jmap:mail:share": {},
-          "urn:ietf:params:jmap:metadata": {
-            "dataTypes": {
-              "Email": {
-                "maxDepth": 8,
-                "namespaces": [],
-                "supportsPrivate": true,
-                "supportsVendorNamespaces": true
-              },
-              "Mailbox": {
-                "maxDepth": 8,
-                "namespaces": [],
-                "supportsPrivate": true,
-                "supportsVendorNamespaces": true
-              },
-              "SieveScript": {
-                "maxDepth": 8,
-                "namespaces": [],
-                "supportsPrivate": true,
-                "supportsVendorNamespaces": true
-              }
-            }
-          },
-          "urn:ietf:params:jmap:principals": {
-            "currentUserPrincipalId": "c"
-          },
-          "urn:ietf:params:jmap:principals:owner": {
-            "accountIdForPrincipal": "c",
-            "principalId": "c"
-          },
-          "urn:ietf:params:jmap:quota": {},
-          "urn:ietf:params:jmap:sieve": {
-            "externalLists": null,
-            "maxNumberRedirects": 1,
-            "maxNumberScripts": 100,
-            "maxSizeScript": 102400,
-            "maxSizeScriptName": 512,
-            "notificationMethods": [
-              "mailto"
-            ],
-            "sieveExtensions": [
-              "body",
-              "comparator-elbonia",
-              "comparator-i;ascii-casemap",
-              "comparator-i;ascii-numeric",
-              "comparator-i;octet",
-              "convert",
-              "copy",
-              "date",
-              "duplicate",
-              "editheader",
-              "enclose",
-              "encoded-character",
-              "enotify",
-              "envelope",
-              "envelope-deliverby",
-              "envelope-dsn",
-              "environment",
-              "ereject",
-              "extlists",
-              "extracttext",
-              "fcc",
-              "fileinto",
-              "foreverypart",
-              "ihave",
-              "imap4flags",
-              "include",
-              "index",
-              "mailbox",
-              "mailboxid",
-              "mboxmetadata",
-              "mime",
-              "redirect-deliverby",
-              "redirect-dsn",
-              "regex",
-              "reject",
-              "relational",
-              "replace",
-              "servermetadata",
-              "spamtest",
-              "spamtestplus",
-              "special-use",
-              "subaddress",
-              "vacation",
-              "vacation-seconds",
-              "variables",
-              "virustest"
-            ]
-          },
-          "urn:ietf:params:jmap:submission": {
-            "maxDelayedSend": 2592000,
-            "submissionExtensions": {
-              "DELIVERYBY": [],
-              "DSN": [],
-              "FUTURERELEASE": [],
-              "MT-PRIORITY": [
-                "MIXER"
-              ],
-              "REQUIRETLS": [],
-              "SIZE": []
-            }
-          },
-          "urn:ietf:params:jmap:vacationresponse": {},
-          "urn:ietf:params:jmap:websocket": {}
+  "request": {
+    "methodCalls": [
+      [
+        "Mailbox/get",
+        {
+          "accountId": "c",
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
+          ]
         },
-        "isPersonal": true,
-        "isReadOnly": false,
-        "name": "alice@example.test"
-      }
-    },
-    "apiUrl": "https://example.test/jmap/",
-    "capabilities": {
-      "urn:ietf:params:jmap:blob": {},
-      "urn:ietf:params:jmap:core": {
-        "collationAlgorithms": [
-          "i;ascii-numeric",
-          "i;ascii-casemap",
-          "i;unicode-casemap"
-        ],
-        "maxCallsInRequest": 16,
-        "maxConcurrentRequests": 4,
-        "maxConcurrentUpload": 4,
-        "maxObjectsInGet": 500,
-        "maxObjectsInSet": 500,
-        "maxSizeRequest": 10000000,
-        "maxSizeUpload": 50000000
-      },
-      "urn:ietf:params:jmap:emailpush": {},
-      "urn:ietf:params:jmap:mail": {},
-      "urn:ietf:params:jmap:metadata": {},
-      "urn:ietf:params:jmap:principals": {},
-      "urn:ietf:params:jmap:quota": {},
-      "urn:ietf:params:jmap:sieve": {
-        "implementation": "Stalwart v1.0.0"
-      },
-      "urn:ietf:params:jmap:submission": {},
-      "urn:ietf:params:jmap:vacationresponse": {},
-      "urn:ietf:params:jmap:webpush-vapid": {
-        "applicationServerKey": "BJ2DL2ispoloOBBwqITntM4UClCal_Fel8MAuYPcxJtB_32x0oZwJS5-Y_8teDUD_QVEu0q-yy9yamhJ2HrEkNM"
-      },
-      "urn:ietf:params:jmap:websocket": {
-        "supportsPush": true,
-        "url": "wss://example.test/jmap/ws"
-      }
-    },
-    "downloadUrl": "https://example.test/jmap/download/{accountId}/{blobId}/{name}?accept={type}",
-    "eventSourceUrl": "https://example.test/jmap/eventsource/?types={types}\u0026closeafter={closeafter}\u0026ping={ping}",
-    "primaryAccounts": {
-      "urn:ietf:params:jmap:blob": "c",
-      "urn:ietf:params:jmap:emailpush": "c",
-      "urn:ietf:params:jmap:mail": "c",
-      "urn:ietf:params:jmap:mail:share": "c",
-      "urn:ietf:params:jmap:metadata": "c",
-      "urn:ietf:params:jmap:principals": "c",
-      "urn:ietf:params:jmap:quota": "c",
-      "urn:ietf:params:jmap:sieve": "c",
-      "urn:ietf:params:jmap:submission": "c",
-      "urn:ietf:params:jmap:vacationresponse": "c",
-      "urn:ietf:params:jmap:websocket": "c"
-    },
-    "state": "state-1",
-    "uploadUrl": "https://example.test/jmap/upload/{accountId}/",
-    "username": "alice@example.test"
+        "boxes"
+      ]
+    ],
+    "using": [
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:mail"
+    ]
+  },
+  "response": {
+    "methodResponses": [
+      [
+        "Mailbox/get",
+        {
+          "accountId": "c",
+          "list": [
+            {
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 6,
+              "unreadEmails": 6
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            }
+          ],
+          "notFound": [],
+          "state": "state-2"
+        },
+        "boxes"
+      ]
+    ],
+    "sessionState": "state-1"
   }
 }

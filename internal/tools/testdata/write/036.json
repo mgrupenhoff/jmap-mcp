@@ -6,95 +6,47 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Identity/get",
         {
           "accountId": "c",
           "ids": null,
           "properties": [
             "id",
             "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
+            "email",
+            "replyTo",
+            "bcc",
+            "textSignature"
           ]
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail"
+      "urn:ietf:params:jmap:submission"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Identity/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 5,
-              "unreadEmails": 5
-            },
-            {
+              "bcc": null,
+              "email": "alice@example.test",
               "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 1,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "h",
-              "name": "Projects",
-              "parentId": null,
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "i",
-              "name": "2026",
-              "parentId": "h",
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "name": "alice@example.test",
+              "replyTo": null,
+              "textSignature": ""
             }
           ],
           "notFound": [],
-          "state": "state-11"
+          "state": "state-10"
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

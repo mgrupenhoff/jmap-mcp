@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mikluko/jmap"
+	lj "github.com/linyows/jmapc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/config"
@@ -156,7 +156,7 @@ func (b *backend) SetDefault(ctx context.Context, email string) error {
 }
 
 // AttachmentLink saves the attachment in a private temporary directory and returns its path.
-func (b *backend) AttachmentLink(ctx context.Context, _ *mcp.CallToolRequest, acct *tools.Account, accountID jmap.ID, att mailview.Attachment) (string, error) {
+func (b *backend) AttachmentLink(ctx context.Context, _ *mcp.CallToolRequest, acct *tools.Account, accountID lj.ID, att mailview.Attachment) (string, error) {
 	b.mu.Lock()
 	if b.tmpDir == "" {
 		dir, err := os.MkdirTemp("", "jmap-mcp-")
@@ -171,7 +171,7 @@ func (b *backend) AttachmentLink(ctx context.Context, _ *mcp.CallToolRequest, ac
 
 	sum := sha256.Sum256([]byte(acct.Email + "\x00" + att.ID))
 	path := filepath.Join(dir, hex.EncodeToString(sum[:6])+"-"+safeName(att.Name))
-	body, err := acct.Client.Download(ctx, accountID, jmap.ID(att.ID), att.Name, att.Type)
+	body, err := acct.Client.Download(ctx, accountID, lj.ID(att.ID), att.Name, att.Type)
 	if err != nil {
 		return "", err
 	}

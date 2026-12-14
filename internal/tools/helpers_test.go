@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mikluko/jmap"
+	lj "github.com/linyows/jmapc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/mailview"
@@ -26,7 +26,7 @@ func (b *staticBackend) SetDefault(_ context.Context, email string) error {
 	return nil
 }
 
-func (b *staticBackend) AttachmentLink(_ context.Context, _ *mcp.CallToolRequest, _ *Account, _ jmap.ID, att mailview.Attachment) (string, error) {
+func (b *staticBackend) AttachmentLink(_ context.Context, _ *mcp.CallToolRequest, _ *Account, _ lj.ID, att mailview.Attachment) (string, error) {
 	b.links = append(b.links, att)
 	return "https://bridge.example/attachments/" + att.ID, nil
 }

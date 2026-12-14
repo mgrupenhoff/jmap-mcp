@@ -6,20 +6,49 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/query",
         {
           "accountId": "c",
-          "ids": null,
-          "properties": [
-            "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
+          "calculateTotal": true,
+          "filter": {
+            "hasAttachment": true
+          },
+          "limit": 20,
+          "position": 0,
+          "sort": [
+            {
+              "property": "receivedAt",
+              "isAscending": false
+            }
           ]
         },
-        "boxes"
+        "search"
+      ],
+      [
+        "Email/get",
+        {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
+          "accountId": "c",
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "from",
+            "to",
+            "subject",
+            "preview",
+            "hasAttachment",
+            "attachments",
+            "size"
+          ]
+        },
+        "fetch"
       ]
     ],
     "using": [
@@ -30,55 +59,82 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/query",
+        {
+          "accountId": "c",
+          "canCalculateChanges": true,
+          "ids": [
+            "uaaaaaf"
+          ],
+          "position": 0,
+          "queryState": "state-2",
+          "total": 1
+        },
+        "search"
+      ],
+      [
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 6,
-              "unreadEmails": 6
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "attachments": [
+                {
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": "attachment",
+                  "language": null,
+                  "location": null,
+                  "name": "notes.txt",
+                  "partId": "2",
+                  "size": 46,
+                  "type": "text/plain"
+                },
+                {
+                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya",
+                  "charset": null,
+                  "cid": null,
+                  "disposition": "attachment",
+                  "language": null,
+                  "location": null,
+                  "name": "dot.png",
+                  "partId": "3",
+                  "size": 70,
+                  "type": "image/png"
+                }
+              ],
+              "from": [
+                {
+                  "email": "erin@example.org",
+                  "name": "Erin"
+                }
+              ],
+              "hasAttachment": true,
+              "id": "uaaaaaf",
+              "keywords": {
+                "$hasattachment": true
+              },
+              "mailboxIds": {
+                "a": true
+              },
+              "preview": "See the attached notes.",
+              "receivedAt": "2026-10-08T12:00:00Z",
+              "size": 711,
+              "subject": "Notes and picture",
+              "threadId": "f",
+              "to": [
+                {
+                  "email": "alice@example.test",
+                  "name": null
+                }
+              ]
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

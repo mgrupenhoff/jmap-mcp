@@ -6,14 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "destroy": [
-            "eaaaaab"
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
           ]
         },
-        "destroy"
+        "boxes"
       ]
     ],
     "using": [
@@ -24,16 +30,71 @@
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "destroyed": [
-            "eaaaaab"
+          "list": [
+            {
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 5,
+              "unreadEmails": 5
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "h",
+              "name": "Projects",
+              "parentId": null,
+              "role": null,
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "i",
+              "name": "2026",
+              "parentId": "h",
+              "role": null,
+              "totalEmails": 0,
+              "unreadEmails": 0
+            }
           ],
-          "newState": "state-9",
-          "oldState": "state-8"
+          "notFound": [],
+          "state": "state-9"
         },
-        "destroy"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

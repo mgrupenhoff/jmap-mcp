@@ -6,141 +6,69 @@
   "request": {
     "methodCalls": [
       [
-        "Email/query",
+        "VacationResponse/set",
         {
           "accountId": "c",
-          "calculateTotal": true,
-          "filter": {
-            "inMailbox": "e"
-          },
-          "limit": 20,
-          "position": 0,
-          "sort": [
-            {
-              "property": "receivedAt",
-              "isAscending": false
+          "update": {
+            "singleton": {
+              "isEnabled": true,
+              "subject": "Away",
+              "textBody": "Back on Monday",
+              "toDate": "2026-12-01T00:00:00Z"
             }
-          ]
+          }
         },
-        "search"
+        "update"
       ],
       [
-        "Email/get",
+        "VacationResponse/get",
         {
-          "#ids": {
-            "resultOf": "search",
-            "name": "Email/query",
-            "path": "/ids"
-          },
           "accountId": "c",
-          "properties": [
-            "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "from",
-            "to",
-            "subject",
-            "preview",
-            "hasAttachment",
-            "attachments",
-            "size"
+          "ids": [
+            "singleton"
           ]
         },
-        "fetch"
+        "vacation"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail"
+      "urn:ietf:params:jmap:vacationresponse"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Email/query",
+        "VacationResponse/set",
         {
           "accountId": "c",
-          "canCalculateChanges": true,
-          "ids": [
-            "beaaaaaj",
-            "baaaaaai"
-          ],
-          "position": 0,
-          "queryState": "state-15",
-          "total": 2
+          "newState": "state-10",
+          "oldState": "state-16",
+          "updated": {
+            "singleton": null
+          }
         },
-        "search"
+        "update"
       ],
       [
-        "Email/get",
+        "VacationResponse/get",
         {
           "accountId": "c",
           "list": [
             {
-              "attachments": [],
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "alice@example.test"
-                }
-              ],
-              "hasAttachment": false,
-              "id": "baaaaaai",
-              "keywords": {
-                "$hasnoattachment": true,
-                "$seen": true
-              },
-              "mailboxIds": {
-                "e": true
-              },
-              "preview": "Noon?",
-              "receivedAt": "2026-12-14T07:48:38Z",
-              "size": 316,
-              "subject": "Lunch?",
-              "threadId": "i",
-              "to": [
-                {
-                  "email": "bob@example.test",
-                  "name": "Bob"
-                }
-              ]
-            },
-            {
-              "attachments": [],
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "alice@example.test"
-                }
-              ],
-              "hasAttachment": false,
-              "id": "beaaaaaj",
-              "keywords": {
-                "$hasnoattachment": true,
-                "$seen": true
-              },
-              "mailboxIds": {
-                "e": true
-              },
-              "preview": "Hello",
-              "receivedAt": "2026-12-14T07:48:38Z",
-              "size": 319,
-              "subject": "Draft then send",
-              "threadId": "j",
-              "to": [
-                {
-                  "email": "bob@example.test",
-                  "name": null
-                }
-              ]
+              "fromDate": null,
+              "htmlBody": null,
+              "id": "singleton",
+              "isEnabled": true,
+              "subject": "Away",
+              "textBody": "Back on Monday",
+              "toDate": "2026-12-01T00:00:00Z"
             }
           ],
           "notFound": [],
-          "state": "state-15"
+          "state": "state-10"
         },
-        "fetch"
+        "vacation"
       ]
     ],
     "sessionState": "state-1"

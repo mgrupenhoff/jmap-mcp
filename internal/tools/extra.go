@@ -9,10 +9,8 @@ import (
 	"strings"
 
 	lj "github.com/linyows/jmapc"
-	"github.com/mikluko/jmap"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
 	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
 )
 
@@ -41,7 +39,7 @@ func (s *Server) vacation(ctx context.Context, req *mcp.CallToolRequest, in vaca
 	if err != nil || res != nil {
 		return res, err
 	}
-	if !m.c.HasCapability(ctx, jmapc.CapVacation) {
+	if !m.c.HasCapability(ctx, lj.CapabilityVacation) {
 		return nil, errors.New("this account does not support automatic replies")
 	}
 	patch := lj.PatchObject{}
@@ -85,13 +83,13 @@ func (s *Server) vacation(ctx context.Context, req *mcp.CallToolRequest, in vaca
 	}
 	var g *lj.VacationResponseGetResponse
 	if len(patch) > 0 {
-		r, err := jmapgen.UpdateVacationResponse(ctx, m.c.JMAP(), jmapgen.UpdateVacationResponseParams{AccountID: lj.ID(m.id), Patch: patch})
+		r, err := jmapgen.UpdateVacationResponse(ctx, m.c.JMAP(), jmapgen.UpdateVacationResponseParams{AccountID: m.id, Patch: patch})
 		if err != nil {
 			return nil, err
 		}
 		g = &r.Vacation
 	} else {
-		if g, err = jmapgen.VacationResponse(ctx, m.c.JMAP(), jmapgen.VacationResponseParams{AccountID: lj.ID(m.id)}); err != nil {
+		if g, err = jmapgen.VacationResponse(ctx, m.c.JMAP(), jmapgen.VacationResponseParams{AccountID: m.id}); err != nil {
 			return nil, err
 		}
 	}
@@ -140,7 +138,7 @@ func (s *Server) sieve(ctx context.Context, req *mcp.CallToolRequest, in sieveIn
 	if err != nil || res != nil {
 		return res, err
 	}
-	if !m.c.HasCapability(ctx, jmapc.CapSieve) {
+	if !m.c.HasCapability(ctx, lj.CapabilitySieve) {
 		return nil, errors.New("this account does not support Sieve scripts")
 	}
 	scripts, err := m.sieveScripts(ctx)
@@ -168,7 +166,7 @@ func (s *Server) sieve(ctx context.Context, req *mcp.CallToolRequest, in sieveIn
 		if err != nil {
 			return nil, err
 		}
-		body, err := m.c.Download(ctx, m.id, jmap.ID(sc.BlobID), deref(sc.Name)+".sieve", "application/sieve")
+		body, err := m.c.Download(ctx, m.id, sc.BlobID, deref(sc.Name)+".sieve", "application/sieve")
 		if err != nil {
 			return nil, err
 		}
@@ -183,7 +181,7 @@ func (s *Server) sieve(ctx context.Context, req *mcp.CallToolRequest, in sieveIn
 		return nil, fmt.Errorf("unknown action %q", in.Action)
 	}
 
-	set := jmapgen.SetSieveScriptsParams{AccountID: lj.ID(m.id)}
+	set := jmapgen.SetSieveScriptsParams{AccountID: m.id}
 	var msg string
 	switch action {
 	case "put":
@@ -213,12 +211,11 @@ func (s *Server) sieve(ctx context.Context, req *mcp.CallToolRequest, in sieveIn
 		return res, err
 	}
 	if action == "put" {
-		up, err := m.c.Upload(ctx, m.id, "application/sieve", strings.NewReader(in.Content))
+		blob, err := m.c.Upload(ctx, m.id, "application/sieve", strings.NewReader(in.Content))
 		if err != nil {
 			return nil, err
 		}
-		blob := lj.ID(up.ID)
-		v, err := jmapgen.ValidateSieveScript(ctx, m.c.JMAP(), jmapgen.ValidateSieveScriptParams{AccountID: lj.ID(m.id), BlobID: blob})
+		v, err := jmapgen.ValidateSieveScript(ctx, m.c.JMAP(), jmapgen.ValidateSieveScriptParams{AccountID: m.id, BlobID: blob})
 		if err != nil {
 			return nil, err
 		}
@@ -255,7 +252,7 @@ func (s *Server) sieve(ctx context.Context, req *mcp.CallToolRequest, in sieveIn
 }
 
 func (m *mailContext) sieveScripts(ctx context.Context) ([]lj.SieveScript, error) {
-	g, err := jmapgen.SieveScripts(ctx, m.c.JMAP(), jmapgen.SieveScriptsParams{AccountID: lj.ID(m.id)})
+	g, err := jmapgen.SieveScripts(ctx, m.c.JMAP(), jmapgen.SieveScriptsParams{AccountID: m.id})
 	if err != nil {
 		return nil, err
 	}

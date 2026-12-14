@@ -6,120 +6,47 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Identity/get",
         {
           "accountId": "c",
-          "create": {
-            "draft": {
-              "mailboxIds": {
-                "d": true
-              },
-              "keywords": {
-                "$draft": true,
-                "$seen": true
-              },
-              "from": [
-                {
-                  "name": "alice@example.test",
-                  "email": "alice@example.test"
-                }
-              ],
-              "to": [
-                {
-                  "name": "Bob",
-                  "email": "bob@example.test"
-                }
-              ],
-              "subject": "Lunch?",
-              "sentAt": "2026-10-20T12:00:00Z",
-              "bodyValues": {
-                "body": {
-                  "value": "Noon?"
-                }
-              },
-              "textBody": [
-                {
-                  "partId": "body",
-                  "type": "text/plain"
-                }
-              ]
-            }
-          }
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "email",
+            "replyTo",
+            "bcc",
+            "textSignature"
+          ]
         },
-        "create"
-      ],
-      [
-        "EmailSubmission/set",
-        {
-          "accountId": "c",
-          "create": {
-            "send": {
-              "emailId": "#draft",
-              "identityId": "b"
-            }
-          },
-          "onSuccessUpdateEmail": {
-            "#send": {
-              "keywords/$draft": null,
-              "mailboxIds/d": null,
-              "mailboxIds/e": true
-            }
-          }
-        },
-        "submit"
+        "fetch"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail",
       "urn:ietf:params:jmap:submission"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Identity/get",
         {
           "accountId": "c",
-          "created": {
-            "draft": {
-              "blobId": "cdxyfckdjsjtedwuegkfpuflu1rsy2h3b1naqktzvqm7dq9lpr03waqaba",
-              "id": "baaaaaai",
-              "size": 316,
-              "threadId": "i"
-            }
-          },
-          "newState": "state-12",
-          "oldState": "state-11"
-        },
-        "create"
-      ],
-      [
-        "EmailSubmission/set",
-        {
-          "accountId": "c",
-          "created": {
-            "send": {
+          "list": [
+            {
+              "bcc": null,
+              "email": "alice@example.test",
               "id": "b",
-              "sendAt": "2026-12-14T07:48:38Z",
-              "undoStatus": "pending"
+              "name": "alice@example.test",
+              "replyTo": null,
+              "textSignature": ""
             }
-          },
-          "newState": "state-10"
+          ],
+          "notFound": [],
+          "state": "state-10"
         },
-        "submit"
-      ],
-      [
-        "Email/set",
-        {
-          "accountId": "c",
-          "newState": "state-13",
-          "oldState": "state-12",
-          "updated": {
-            "baaaaaai": null
-          }
-        },
-        "submit"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

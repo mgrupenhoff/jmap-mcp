@@ -6,14 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Thread/get",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "ids": [
-            "d"
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
           ]
         },
-        "thread"
+        "boxes"
       ]
     ],
     "using": [
@@ -24,22 +30,55 @@
   "response": {
     "methodResponses": [
       [
-        "Thread/get",
+        "Mailbox/get",
         {
           "accountId": "c",
           "list": [
             {
-              "emailIds": [
-                "maaaaad",
-                "maaaaae"
-              ],
-              "id": "d"
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 6,
+              "unreadEmails": 6
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "thread"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

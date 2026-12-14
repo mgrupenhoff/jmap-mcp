@@ -6,53 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Email/get",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
-          ],
-          "fetchHTMLBodyValues": true,
-          "fetchTextBodyValues": true,
-          "ids": [
-            "maaaaad",
-            "maaaaae"
-          ],
-          "maxBodyValueBytes": 41024,
+          "ids": null,
           "properties": [
             "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "sentAt",
-            "from",
-            "to",
-            "cc",
-            "bcc",
-            "replyTo",
-            "sender",
-            "subject",
-            "messageId",
-            "inReplyTo",
-            "references",
-            "textBody",
-            "htmlBody",
-            "attachments",
-            "bodyValues",
-            "size",
-            "hasAttachment",
-            "preview"
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
           ]
         },
-        "fetch"
+        "boxes"
       ]
     ],
     "using": [
@@ -63,167 +30,55 @@
   "response": {
     "methodResponses": [
       [
-        "Email/get",
+        "Mailbox/get",
         {
           "accountId": "c",
           "list": [
             {
-              "attachments": [],
-              "bcc": null,
-              "bodyValues": {
-                "0": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "Can we meet on Friday to start the project?\n"
-                }
-              },
-              "cc": [
-                {
-                  "email": "dave@example.org",
-                  "name": "Dave"
-                }
-              ],
-              "from": [
-                {
-                  "email": "carol@example.org",
-                  "name": "Carol"
-                }
-              ],
-              "hasAttachment": false,
-              "htmlBody": [
-                {
-                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 45,
-                  "type": "text/plain"
-                }
-              ],
-              "id": "maaaaad",
-              "inReplyTo": null,
-              "keywords": {
-                "$hasnoattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "messageId": [
-                "kickoff-1@example.org"
-              ],
-              "preview": "Can we meet on Friday to start the project?\n",
-              "receivedAt": "2026-10-07T08:00:00Z",
-              "references": null,
-              "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-07T08:00:00Z",
-              "size": 284,
-              "subject": "Project kickoff",
-              "textBody": [
-                {
-                  "blobId": "cemolkyexux021zvar9ipsbywkowq3rxisdrepg3tuaoismggzz7iaqaapxqcli",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 45,
-                  "type": "text/plain"
-                }
-              ],
-              "threadId": "d",
-              "to": [
-                {
-                  "email": "alice@example.test",
-                  "name": "Alice"
-                }
-              ]
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 6,
+              "unreadEmails": 6
             },
             {
-              "attachments": [],
-              "bcc": null,
-              "bodyValues": {
-                "0": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "Friday works for me.\n"
-                }
-              },
-              "cc": [
-                {
-                  "email": "dave@example.org",
-                  "name": "Dave"
-                }
-              ],
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "Alice"
-                }
-              ],
-              "hasAttachment": false,
-              "htmlBody": [
-                {
-                  "blobId": "cez7zbs707iwxwykrse9zudoqkrsramqy2es9iettj0a0mhfu3ebiaqaas3qefq",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 22,
-                  "type": "text/plain"
-                }
-              ],
-              "id": "maaaaae",
-              "inReplyTo": [
-                "kickoff-1@example.org"
-              ],
-              "keywords": {
-                "$hasnoattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "messageId": [
-                "kickoff-2@example.test"
-              ],
-              "preview": "Friday works for me.\n",
-              "receivedAt": "2026-10-07T09:30:00Z",
-              "references": [
-                "kickoff-1@example.org"
-              ],
-              "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-07T09:30:00Z",
-              "size": 341,
-              "subject": "Re: Project kickoff",
-              "textBody": [
-                {
-                  "blobId": "cez7zbs707iwxwykrse9zudoqkrsramqy2es9iettj0a0mhfu3ebiaqaas3qefq",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 22,
-                  "type": "text/plain"
-                }
-              ],
-              "threadId": "d",
-              "to": [
-                {
-                  "email": "carol@example.org",
-                  "name": "Carol"
-                }
-              ]
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
             }
           ],
           "notFound": [],
           "state": "state-2"
         },
-        "fetch"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

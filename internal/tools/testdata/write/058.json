@@ -1,13 +1,35 @@
 {
   "method": "POST",
-  "path": "/jmap/upload/c/",
+  "path": "/jmap/",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "request_body": "cmVxdWlyZSAiZmlsZWludG8iOwppZiBoZWFkZXIgOmNvbnRhaW5zICJzdWJqZWN0IiAibmV3c2xldHRlciIgeyBmaWxlaW50byAiQXJjaGl2ZSI7IH0K",
+  "request": {
+    "methodCalls": [
+      [
+        "SieveScript/validate",
+        {
+          "accountId": "c",
+          "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuauc9t3nqbq"
+        },
+        "validate"
+      ]
+    ],
+    "using": [
+      "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:sieve"
+    ]
+  },
   "response": {
-    "accountId": "c",
-    "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaxg9l3nqbq",
-    "size": 87,
-    "type": "application/sieve"
+    "methodResponses": [
+      [
+        "SieveScript/validate",
+        {
+          "accountId": "c",
+          "error": null
+        },
+        "validate"
+      ]
+    ],
+    "sessionState": "state-1"
   }
 }

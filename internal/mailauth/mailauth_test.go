@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mikluko/jmap"
+	lj "github.com/linyows/jmapc"
 	"golang.org/x/oauth2"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
@@ -436,7 +436,7 @@ func TestPinnedClientTalksOnlyToThePinnedHost(t *testing.T) {
 	} {
 		seen = nil
 		c := NewEnv(n, mustURL(tc.pin)).Client(cfg, tok, "https://mail.example.com/session", nil)
-		_, err := c.Do(context.Background(), &jmap.Request{})
+		_, err := c.JMAP().Do(context.Background(), &lj.Request{Using: []string{lj.CapabilityCore}})
 		if tc.blocked != errors.Is(err, netguard.ErrBlocked) || (err != nil) != tc.blocked {
 			t.Fatalf("pin %q: Do = %v", tc.pin, err)
 		}

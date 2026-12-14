@@ -6,18 +6,19 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Email/get",
         {
           "accountId": "c",
-          "update": {
-            "eaaaaab": {
-              "mailboxIds": {
-                "b": true
-              }
-            }
-          }
+          "ids": [
+            "eaaaaab"
+          ],
+          "properties": [
+            "id",
+            "subject",
+            "from"
+          ]
         },
-        "update"
+        "fetch"
       ]
     ],
     "using": [
@@ -28,16 +29,25 @@
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Email/get",
         {
           "accountId": "c",
-          "newState": "state-8",
-          "oldState": "state-7",
-          "updated": {
-            "eaaaaab": null
-          }
+          "list": [
+            {
+              "from": [
+                {
+                  "email": "bob@example.org",
+                  "name": "Bob Martin"
+                }
+              ],
+              "id": "eaaaaab",
+              "subject": "Quarterly report"
+            }
+          ],
+          "notFound": [],
+          "state": "state-8"
         },
-        "update"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

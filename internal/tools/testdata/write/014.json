@@ -6,20 +6,18 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Mailbox/set",
         {
           "accountId": "c",
-          "ids": null,
-          "properties": [
-            "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
-          ]
+          "create": {
+            "new": {
+              "name": "2026",
+              "parentId": "h",
+              "isSubscribed": true
+            }
+          }
         },
-        "boxes"
+        "create"
       ]
     ],
     "using": [
@@ -30,63 +28,37 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Mailbox/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 5,
-              "unreadEmails": 5
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 1,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "h",
-              "name": "Projects",
-              "parentId": null,
+          "created": {
+            "new": {
+              "id": "i",
+              "myRights": {
+                "mayAddItems": true,
+                "mayCreateChild": true,
+                "mayDelete": true,
+                "mayReadItems": true,
+                "mayRemoveItems": true,
+                "mayRename": true,
+                "maySetKeywords": true,
+                "maySetMetadata": true,
+                "maySetSeen": true,
+                "mayShare": true,
+                "maySubmit": true
+              },
               "role": null,
+              "sortOrder": 0,
               "totalEmails": 0,
-              "unreadEmails": 0
+              "totalThreads": 0,
+              "unreadEmails": 0,
+              "unreadThreads": 0
             }
-          ],
-          "notFound": [],
-          "state": "state-5"
+          },
+          "newState": "state-6",
+          "oldState": "state-5"
         },
-        "boxes"
+        "create"
       ]
     ],
     "sessionState": "state-1"

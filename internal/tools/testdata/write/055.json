@@ -6,12 +6,12 @@
   "request": {
     "methodCalls": [
       [
-        "SieveScript/validate",
+        "SieveScript/get",
         {
           "accountId": "c",
-          "blobId": "edx9utwusjxu7yxdvtowy2wtrplbbq2ro2ey0zgowhgjscpt1kpicaxg9l3nqbq"
+          "ids": null
         },
-        "validate"
+        "scripts"
       ]
     ],
     "using": [
@@ -22,15 +22,21 @@
   "response": {
     "methodResponses": [
       [
-        "SieveScript/validate",
+        "SieveScript/get",
         {
           "accountId": "c",
-          "error": {
-            "description": "Unterminated block at line 1, column 11.",
-            "type": "invalidScript"
-          }
+          "list": [
+            {
+              "blobId": "cg7hinba7njedujki22tkykg7bw2pxwpwq2ah9ktzowffeztge7dmaqfaeapgai",
+              "id": "b",
+              "isActive": true,
+              "name": "vacation"
+            }
+          ],
+          "notFound": [],
+          "state": "state-10"
         },
-        "validate"
+        "scripts"
       ]
     ],
     "sessionState": "state-1"

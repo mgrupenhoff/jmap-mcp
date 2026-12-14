@@ -6,18 +6,20 @@
   "request": {
     "methodCalls": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "update": {
-            "eaaaaab": {
-              "mailboxIds": {
-                "c": true
-              }
-            }
-          }
+          "ids": null,
+          "properties": [
+            "id",
+            "name",
+            "parentId",
+            "role",
+            "totalEmails",
+            "unreadEmails"
+          ]
         },
-        "update"
+        "boxes"
       ]
     ],
     "using": [
@@ -28,16 +30,55 @@
   "response": {
     "methodResponses": [
       [
-        "Email/set",
+        "Mailbox/get",
         {
           "accountId": "c",
-          "newState": "state-4",
-          "oldState": "state-3",
-          "updated": {
-            "eaaaaab": null
-          }
+          "list": [
+            {
+              "id": "a",
+              "name": "Inbox",
+              "parentId": null,
+              "role": "inbox",
+              "totalEmails": 5,
+              "unreadEmails": 5
+            },
+            {
+              "id": "b",
+              "name": "Deleted Items",
+              "parentId": null,
+              "role": "trash",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "c",
+              "name": "Junk Mail",
+              "parentId": null,
+              "role": "junk",
+              "totalEmails": 1,
+              "unreadEmails": 0
+            },
+            {
+              "id": "d",
+              "name": "Drafts",
+              "parentId": null,
+              "role": "drafts",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            },
+            {
+              "id": "e",
+              "name": "Sent Items",
+              "parentId": null,
+              "role": "sent",
+              "totalEmails": 0,
+              "unreadEmails": 0
+            }
+          ],
+          "notFound": [],
+          "state": "state-4"
         },
-        "update"
+        "boxes"
       ]
     ],
     "sessionState": "state-1"

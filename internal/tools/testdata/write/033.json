@@ -6,20 +6,52 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
           "accountId": "c",
-          "ids": null,
+          "bodyProperties": [
+            "partId",
+            "blobId",
+            "size",
+            "name",
+            "type",
+            "charset",
+            "disposition",
+            "cid"
+          ],
+          "fetchHTMLBodyValues": true,
+          "fetchTextBodyValues": true,
+          "ids": [
+            "maaaaah"
+          ],
+          "maxBodyValueBytes": 41024,
           "properties": [
             "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "sentAt",
+            "from",
+            "to",
+            "cc",
+            "bcc",
+            "replyTo",
+            "sender",
+            "subject",
+            "messageId",
+            "inReplyTo",
+            "references",
+            "textBody",
+            "htmlBody",
+            "attachments",
+            "bodyValues",
+            "size",
+            "hasAttachment",
+            "preview"
           ]
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "using": [
@@ -30,71 +62,106 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 5,
-              "unreadEmails": 5
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 1,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "h",
-              "name": "Projects",
-              "parentId": null,
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "i",
-              "name": "2026",
-              "parentId": "h",
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "attachments": [
+                {
+                  "blobId": "cjkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa1caogi",
+                  "charset": "us-ascii",
+                  "cid": null,
+                  "disposition": "attachment",
+                  "name": "agenda.txt",
+                  "partId": "2",
+                  "size": 21,
+                  "type": "text/plain"
+                }
+              ],
+              "bcc": null,
+              "bodyValues": {
+                "1": {
+                  "isEncodingProblem": false,
+                  "isTruncated": false,
+                  "value": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n"
+                }
+              },
+              "cc": [
+                {
+                  "email": "dave@example.org",
+                  "name": "Dave"
+                }
+              ],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": true,
+              "htmlBody": [
+                {
+                  "blobId": "cfkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa3eqjaqb",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 130,
+                  "type": "text/plain"
+                }
+              ],
+              "id": "maaaaah",
+              "inReplyTo": [
+                "kickoff-1@example.org"
+              ],
+              "keywords": {
+                "$draft": true,
+                "$hasattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "d": true
+              },
+              "messageId": [
+                "18f10f69f5ccb7ec.a9f5adc47acd9534.d78218d41b83348f@example.test"
+              ],
+              "preview": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n",
+              "receivedAt": "2026-12-14T07:51:14Z",
+              "references": [
+                "kickoff-1@example.org"
+              ],
+              "replyTo": null,
+              "sender": null,
+              "sentAt": "2026-10-20T12:00:00Z",
+              "size": 983,
+              "subject": "Re: Project kickoff",
+              "textBody": [
+                {
+                  "blobId": "cfkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa3eqjaqb",
+                  "charset": "utf-8",
+                  "cid": null,
+                  "disposition": null,
+                  "name": null,
+                  "partId": "1",
+                  "size": 130,
+                  "type": "text/plain"
+                }
+              ],
+              "threadId": "d",
+              "to": [
+                {
+                  "email": "carol@example.org",
+                  "name": "Carol"
+                }
+              ]
             }
           ],
           "notFound": [],
           "state": "state-11"
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

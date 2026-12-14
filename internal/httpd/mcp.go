@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/mikluko/jmap"
+	lj "github.com/linyows/jmapc"
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/modelcontextprotocol/go-sdk/oauthex"
@@ -160,7 +160,7 @@ type attachmentClaims struct {
 }
 
 // AttachmentLink returns a short-lived signed URL served by the bridge.
-func (b *userBackend) AttachmentLink(_ context.Context, req *mcp.CallToolRequest, acct *tools.Account, accountID jmap.ID, att mailview.Attachment) (string, error) {
+func (b *userBackend) AttachmentLink(_ context.Context, req *mcp.CallToolRequest, acct *tools.Account, accountID lj.ID, att mailview.Attachment) (string, error) {
 	base := b.s.cfg.PublicURL
 	if req != nil && req.Extra != nil && req.Extra.Header != nil {
 		base = req.Extra.Header.Get(baseHeader)
@@ -211,7 +211,7 @@ func (s *Server) attachment(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	body, err := mc.Download(r.Context(), jmap.ID(c.Account), jmap.ID(c.Blob), c.Name, c.Type)
+	body, err := mc.Download(r.Context(), lj.ID(c.Account), lj.ID(c.Blob), c.Name, c.Type)
 	if err != nil {
 		s.log.Warn("attachment download failed", "err", err)
 		http.Error(w, "download failed", http.StatusBadGateway)

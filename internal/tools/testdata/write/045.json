@@ -6,49 +6,17 @@
   "request": {
     "methodCalls": [
       [
-        "Email/get",
+        "Identity/get",
         {
           "accountId": "c",
-          "bodyProperties": [
-            "partId",
-            "blobId",
-            "size",
-            "name",
-            "type",
-            "charset",
-            "disposition",
-            "cid"
-          ],
-          "fetchHTMLBodyValues": true,
-          "fetchTextBodyValues": true,
-          "ids": [
-            "beaaaaaj"
-          ],
-          "maxBodyValueBytes": 81024,
+          "ids": null,
           "properties": [
             "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "sentAt",
-            "from",
-            "to",
-            "cc",
-            "bcc",
+            "name",
+            "email",
             "replyTo",
-            "sender",
-            "subject",
-            "messageId",
-            "inReplyTo",
-            "references",
-            "textBody",
-            "htmlBody",
-            "attachments",
-            "bodyValues",
-            "size",
-            "hasAttachment",
-            "preview"
+            "bcc",
+            "textSignature"
           ]
         },
         "fetch"
@@ -56,90 +24,27 @@
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail"
+      "urn:ietf:params:jmap:submission"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Email/get",
+        "Identity/get",
         {
           "accountId": "c",
           "list": [
             {
-              "attachments": [],
               "bcc": null,
-              "bodyValues": {
-                "0": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "Hello"
-                }
-              },
-              "cc": null,
-              "from": [
-                {
-                  "email": "alice@example.test",
-                  "name": "alice@example.test"
-                }
-              ],
-              "hasAttachment": false,
-              "htmlBody": [
-                {
-                  "blobId": "chdnlzlj1t19njsuwghqxu1gokedx3ypmrqevzi7uiube7oiqdm3yaqabg0aebi",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 5,
-                  "type": "text/plain"
-                }
-              ],
-              "id": "beaaaaaj",
-              "inReplyTo": null,
-              "keywords": {
-                "$draft": true,
-                "$hasnoattachment": true,
-                "$seen": true
-              },
-              "mailboxIds": {
-                "d": true
-              },
-              "messageId": [
-                "18f10f45a5014dc7.535f350d0afa333a.b22d6fffb2e50cbd@example.test"
-              ],
-              "preview": "Hello",
-              "receivedAt": "2026-12-14T07:48:38Z",
-              "references": null,
+              "email": "alice@example.test",
+              "id": "b",
+              "name": "alice@example.test",
               "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-20T12:00:00Z",
-              "size": 319,
-              "subject": "Draft then send",
-              "textBody": [
-                {
-                  "blobId": "chdnlzlj1t19njsuwghqxu1gokedx3ypmrqevzi7uiube7oiqdm3yaqabg0aebi",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "0",
-                  "size": 5,
-                  "type": "text/plain"
-                }
-              ],
-              "threadId": "j",
-              "to": [
-                {
-                  "email": "bob@example.test",
-                  "name": null
-                }
-              ]
+              "textSignature": ""
             }
           ],
           "notFound": [],
-          "state": "state-14"
+          "state": "state-10"
         },
         "fetch"
       ]

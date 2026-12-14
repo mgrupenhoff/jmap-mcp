@@ -6,20 +6,49 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "Email/query",
         {
           "accountId": "c",
-          "ids": null,
-          "properties": [
-            "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
+          "calculateTotal": true,
+          "filter": {
+            "inMailbox": "e"
+          },
+          "limit": 20,
+          "position": 0,
+          "sort": [
+            {
+              "property": "receivedAt",
+              "isAscending": false
+            }
           ]
         },
-        "boxes"
+        "search"
+      ],
+      [
+        "Email/get",
+        {
+          "#ids": {
+            "resultOf": "search",
+            "name": "Email/query",
+            "path": "/ids"
+          },
+          "accountId": "c",
+          "properties": [
+            "id",
+            "threadId",
+            "mailboxIds",
+            "keywords",
+            "receivedAt",
+            "from",
+            "to",
+            "subject",
+            "preview",
+            "hasAttachment",
+            "attachments",
+            "size"
+          ]
+        },
+        "fetch"
       ]
     ],
     "using": [
@@ -30,71 +59,88 @@
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "Email/query",
+        {
+          "accountId": "c",
+          "canCalculateChanges": true,
+          "ids": [
+            "beaaaaaj",
+            "baaaaaai"
+          ],
+          "position": 0,
+          "queryState": "state-15",
+          "total": 2
+        },
+        "search"
+      ],
+      [
+        "Email/get",
         {
           "accountId": "c",
           "list": [
             {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 5,
-              "unreadEmails": 5
+              "attachments": [],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": false,
+              "id": "baaaaaai",
+              "keywords": {
+                "$hasnoattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "e": true
+              },
+              "preview": "Noon?",
+              "receivedAt": "2026-12-14T07:51:14Z",
+              "size": 315,
+              "subject": "Lunch?",
+              "threadId": "i",
+              "to": [
+                {
+                  "email": "bob@example.test",
+                  "name": "Bob"
+                }
+              ]
             },
             {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 1,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 2,
-              "unreadEmails": 0
-            },
-            {
-              "id": "h",
-              "name": "Projects",
-              "parentId": null,
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "i",
-              "name": "2026",
-              "parentId": "h",
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "attachments": [],
+              "from": [
+                {
+                  "email": "alice@example.test",
+                  "name": "alice@example.test"
+                }
+              ],
+              "hasAttachment": false,
+              "id": "beaaaaaj",
+              "keywords": {
+                "$hasnoattachment": true,
+                "$seen": true
+              },
+              "mailboxIds": {
+                "e": true
+              },
+              "preview": "Hello",
+              "receivedAt": "2026-12-14T07:51:14Z",
+              "size": 318,
+              "subject": "Draft then send",
+              "threadId": "j",
+              "to": [
+                {
+                  "email": "bob@example.test",
+                  "name": null
+                }
+              ]
             }
           ],
           "notFound": [],
           "state": "state-15"
         },
-        "boxes"
+        "fetch"
       ]
     ],
     "sessionState": "state-1"

@@ -12,6 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
+	lj "github.com/linyows/jmapc"
+
 	"github.com/kOlapsis/jmap-mcp/internal/config"
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
 	"github.com/kOlapsis/jmap-mcp/internal/netguard"
@@ -143,7 +145,7 @@ func TestStaticTokenStaysOnSessionOrigin(t *testing.T) {
 	}
 }
 
-func mustSession(t *testing.T, c *jmapc.Client) *jmapc.Session {
+func mustSession(t *testing.T, c *jmapc.Client) *lj.Session {
 	t.Helper()
 	s, err := c.Session(context.Background())
 	if err != nil {

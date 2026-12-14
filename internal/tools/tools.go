@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/google/jsonschema-go/jsonschema"
-	"github.com/mikluko/jmap"
+	lj "github.com/linyows/jmapc"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapc"
@@ -33,7 +33,7 @@ type Backend interface {
 	Accounts(ctx context.Context) ([]*Account, error)
 	SetDefault(ctx context.Context, email string) error
 	// AttachmentLink makes an attachment too large to inline reachable as a URL or a local path.
-	AttachmentLink(ctx context.Context, req *mcp.CallToolRequest, acct *Account, accountID jmap.ID, att mailview.Attachment) (string, error)
+	AttachmentLink(ctx context.Context, req *mcp.CallToolRequest, acct *Account, accountID lj.ID, att mailview.Attachment) (string, error)
 }
 
 // Connector links new accounts; only the stdio mode provides one.
@@ -119,9 +119,9 @@ func (s *Server) Sync(ctx context.Context) {
 		s.opts.Logger.Warn("listing accounts", "err", err)
 		return
 	}
-	caps := map[jmap.URI]bool{}
+	caps := map[string]bool{}
 	for _, a := range accts {
-		for _, c := range []jmap.URI{jmapc.CapSubmission, jmapc.CapVacation, jmapc.CapSieve} {
+		for _, c := range []string{lj.CapabilitySubmission, lj.CapabilityVacation, lj.CapabilitySieve} {
 			if a.Client.HasCapability(ctx, c) {
 				caps[c] = true
 			}
@@ -135,13 +135,13 @@ func (s *Server) Sync(ctx context.Context) {
 			s.optional[name] = true
 		}
 	}
-	add("list_identities", caps[jmapc.CapSubmission], s.registerIdentities)
+	add("list_identities", caps[lj.CapabilitySubmission], s.registerIdentities)
 	if s.opts.ReadOnly {
 		return
 	}
-	add("send_email", caps[jmapc.CapSubmission] && s.opts.SendEnabled, s.registerSend)
-	add("vacation_response", caps[jmapc.CapVacation], s.registerVacation)
-	add("sieve_scripts", caps[jmapc.CapSieve], s.registerSieve)
+	add("send_email", caps[lj.CapabilitySubmission] && s.opts.SendEnabled, s.registerSend)
+	add("vacation_response", caps[lj.CapabilityVacation], s.registerVacation)
+	add("sieve_scripts", caps[lj.CapabilitySieve], s.registerSieve)
 }
 
 func text(v any) *mcp.CallToolResult {
@@ -341,7 +341,7 @@ func (s *Server) account(ctx context.Context, d *dialog, name string) (*Account,
 type mailContext struct {
 	acct *Account
 	c    *jmapc.Client
-	id   jmap.ID
+	id   lj.ID
 }
 
 func (s *Server) mail(ctx context.Context, d *dialog, name string) (*mailContext, *mcp.CallToolResult, error) {

@@ -6,12 +6,12 @@
   "request": {
     "methodCalls": [
       [
-        "SieveScript/get",
+        "SieveScript/set",
         {
           "accountId": "c",
-          "ids": null
+          "onSuccessDeactivateScript": true
         },
-        "scripts"
+        "set"
       ]
     ],
     "using": [
@@ -22,27 +22,13 @@
   "response": {
     "methodResponses": [
       [
-        "SieveScript/get",
+        "SieveScript/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "blobId": "cg7hinba7njedujki22tkykg7bw2pxwpwq2ah9ktzowffeztge7dmaqfaeapgai",
-              "id": "b",
-              "isActive": false,
-              "name": "vacation"
-            },
-            {
-              "blobId": "chknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuaqfaiafo",
-              "id": "c",
-              "isActive": true,
-              "name": "newsletters"
-            }
-          ],
-          "notFound": [],
-          "state": "state-2"
+          "newState": "state-2",
+          "oldState": "state-2"
         },
-        "scripts"
+        "set"
       ]
     ],
     "sessionState": "state-1"

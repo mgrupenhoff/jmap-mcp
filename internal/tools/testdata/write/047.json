@@ -6,95 +6,59 @@
   "request": {
     "methodCalls": [
       [
-        "Mailbox/get",
+        "EmailSubmission/set",
         {
           "accountId": "c",
-          "ids": null,
-          "properties": [
-            "id",
-            "name",
-            "parentId",
-            "role",
-            "totalEmails",
-            "unreadEmails"
-          ]
+          "create": {
+            "send": {
+              "emailId": "beaaaaaj",
+              "identityId": "b"
+            }
+          },
+          "onSuccessUpdateEmail": {
+            "#send": {
+              "keywords/$draft": null,
+              "mailboxIds/d": null,
+              "mailboxIds/e": true
+            }
+          }
         },
-        "boxes"
+        "submit"
       ]
     ],
     "using": [
       "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:mail"
+      "urn:ietf:params:jmap:submission"
     ]
   },
   "response": {
     "methodResponses": [
       [
-        "Mailbox/get",
+        "EmailSubmission/set",
         {
           "accountId": "c",
-          "list": [
-            {
-              "id": "a",
-              "name": "Inbox",
-              "parentId": null,
-              "role": "inbox",
-              "totalEmails": 5,
-              "unreadEmails": 5
-            },
-            {
-              "id": "b",
-              "name": "Deleted Items",
-              "parentId": null,
-              "role": "trash",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
+          "created": {
+            "send": {
               "id": "c",
-              "name": "Junk Mail",
-              "parentId": null,
-              "role": "junk",
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "d",
-              "name": "Drafts",
-              "parentId": null,
-              "role": "drafts",
-              "totalEmails": 2,
-              "unreadEmails": 0
-            },
-            {
-              "id": "e",
-              "name": "Sent Items",
-              "parentId": null,
-              "role": "sent",
-              "totalEmails": 1,
-              "unreadEmails": 0
-            },
-            {
-              "id": "h",
-              "name": "Projects",
-              "parentId": null,
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
-            },
-            {
-              "id": "i",
-              "name": "2026",
-              "parentId": "h",
-              "role": null,
-              "totalEmails": 0,
-              "unreadEmails": 0
+              "sendAt": "2026-12-14T07:51:14Z",
+              "undoStatus": "pending"
             }
-          ],
-          "notFound": [],
-          "state": "state-14"
+          },
+          "newState": "state-2"
         },
-        "boxes"
+        "submit"
+      ],
+      [
+        "Email/set",
+        {
+          "accountId": "c",
+          "newState": "state-15",
+          "oldState": "state-14",
+          "updated": {
+            "beaaaaaj": null
+          }
+        },
+        "submit"
       ]
     ],
     "sessionState": "state-1"

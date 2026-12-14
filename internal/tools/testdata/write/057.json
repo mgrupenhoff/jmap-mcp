@@ -1,44 +1,13 @@
 {
   "method": "POST",
-  "path": "/jmap/",
+  "path": "/jmap/upload/c/",
   "status": 200,
   "content_type": "application/json; charset=utf-8",
-  "request": {
-    "methodCalls": [
-      [
-        "SieveScript/get",
-        {
-          "accountId": "c",
-          "ids": null
-        },
-        "scripts"
-      ]
-    ],
-    "using": [
-      "urn:ietf:params:jmap:core",
-      "urn:ietf:params:jmap:sieve"
-    ]
-  },
+  "request_body": "cmVxdWlyZSAiZmlsZWludG8iOwppZiBoZWFkZXIgOmNvbnRhaW5zICJzdWJqZWN0IiAibmV3c2xldHRlciIgeyBmaWxlaW50byAiQXJjaGl2ZSI7IH0K",
   "response": {
-    "methodResponses": [
-      [
-        "SieveScript/get",
-        {
-          "accountId": "c",
-          "list": [
-            {
-              "blobId": "cg7hinba7njedujki22tkykg7bw2pxwpwq2ah9ktzowffeztge7dmaqfaeapgai",
-              "id": "b",
-              "isActive": true,
-              "name": "vacation"
-            }
-          ],
-          "notFound": [],
-          "state": "state-10"
-        },
-        "scripts"
-      ]
-    ],
-    "sessionState": "state-1"
+    "accountId": "c",
+    "blobId": "edknvyopkkglsxnau2kvit2bdndxgpgwcmnnqftxyistjbirpnwvuauc9t3nqbq",
+    "size": 87,
+    "type": "application/sieve"
   }
 }

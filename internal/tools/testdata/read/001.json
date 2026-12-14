@@ -180,7 +180,7 @@
       "urn:ietf:params:jmap:submission": {},
       "urn:ietf:params:jmap:vacationresponse": {},
       "urn:ietf:params:jmap:webpush-vapid": {
-        "applicationServerKey": "BMwqnD29Fw9cM8t4pXdYSHfZMGzg9_8libLIBNyaCCN4y5DNbrlFM8Ky4pfnR2pFel912bjJaWz2giESOc9hWPQ"
+        "applicationServerKey": "BDf99RF_zGlk7_oqWY1E7mbs8axp_WZrt8KuLvZLDJJ5yLwOHPUiK6tL_VtVa8uhOipqy_Nn48snoQbhhBV-n6o"
       },
       "urn:ietf:params:jmap:websocket": {
         "supportsPush": true,

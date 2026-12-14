@@ -10,45 +10,17 @@
         {
           "accountId": "c",
           "bodyProperties": [
-            "partId",
             "blobId",
-            "size",
             "name",
             "type",
-            "charset",
-            "disposition",
-            "cid"
+            "size"
           ],
-          "fetchHTMLBodyValues": true,
-          "fetchTextBodyValues": true,
           "ids": [
             "uaaaaaf"
           ],
-          "maxBodyValueBytes": 1044,
           "properties": [
             "id",
-            "threadId",
-            "mailboxIds",
-            "keywords",
-            "receivedAt",
-            "sentAt",
-            "from",
-            "to",
-            "cc",
-            "bcc",
-            "replyTo",
-            "sender",
-            "subject",
-            "messageId",
-            "inReplyTo",
-            "references",
-            "textBody",
-            "htmlBody",
-            "attachments",
-            "bodyValues",
-            "size",
-            "hasAttachment",
-            "preview"
+            "attachments"
           ]
         },
         "fetch"
@@ -70,91 +42,18 @@
               "attachments": [
                 {
                   "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": "attachment",
                   "name": "notes.txt",
-                  "partId": "2",
                   "size": 46,
                   "type": "text/plain"
                 },
                 {
                   "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya",
-                  "charset": null,
-                  "cid": null,
-                  "disposition": "attachment",
                   "name": "dot.png",
-                  "partId": "3",
                   "size": 70,
                   "type": "image/png"
                 }
               ],
-              "bcc": null,
-              "bodyValues": {
-                "1": {
-                  "isEncodingProblem": false,
-                  "isTruncated": false,
-                  "value": "See the attached notes."
-                }
-              },
-              "cc": null,
-              "from": [
-                {
-                  "email": "erin@example.org",
-                  "name": "Erin"
-                }
-              ],
-              "hasAttachment": true,
-              "htmlBody": [
-                {
-                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawiqefy",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "1",
-                  "size": 23,
-                  "type": "text/plain"
-                }
-              ],
-              "id": "uaaaaaf",
-              "inReplyTo": null,
-              "keywords": {
-                "$hasattachment": true
-              },
-              "mailboxIds": {
-                "a": true
-              },
-              "messageId": [
-                "notes-1@example.org"
-              ],
-              "preview": "See the attached notes.",
-              "receivedAt": "2026-10-08T12:00:00Z",
-              "references": null,
-              "replyTo": null,
-              "sender": null,
-              "sentAt": "2026-10-08T12:00:00Z",
-              "size": 711,
-              "subject": "Notes and picture",
-              "textBody": [
-                {
-                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawiqefy",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": null,
-                  "name": null,
-                  "partId": "1",
-                  "size": 23,
-                  "type": "text/plain"
-                }
-              ],
-              "threadId": "f",
-              "to": [
-                {
-                  "email": "alice@example.test",
-                  "name": null
-                }
-              ]
+              "id": "uaaaaaf"
             }
           ],
           "notFound": [],

@@ -151,10 +151,10 @@ type listIdentitiesInput struct {
 }
 
 func (m *mailContext) identities(ctx context.Context) ([]identity, error) {
-	if !m.c.HasCapability(ctx, jmapc.CapSubmission) {
+	if !m.c.HasCapability(ctx, lj.CapabilitySubmission) {
 		return nil, nil
 	}
-	g, err := jmapgen.Identities(ctx, m.c.JMAP(), jmapgen.IdentitiesParams{AccountID: lj.ID(m.id)})
+	g, err := jmapgen.Identities(ctx, m.c.JMAP(), jmapgen.IdentitiesParams{AccountID: m.id})
 	if err != nil {
 		return nil, err
 	}
@@ -215,7 +215,7 @@ func (s *Server) status(ctx context.Context, req *mcp.ReadResourceRequest) (*mcp
 		} else {
 			v.APIURL, v.Username = sess.APIURL, sess.Username
 			for c := range sess.Capabilities {
-				v.Capabilities = append(v.Capabilities, string(c))
+				v.Capabilities = append(v.Capabilities, c)
 			}
 			sort.Strings(v.Capabilities)
 		}

@@ -12,6 +12,8 @@ import (
 	"testing"
 	"time"
 
+	lj "github.com/linyows/jmapc"
+
 	"github.com/kOlapsis/jmap-mcp/internal/netguard"
 )
 
@@ -97,7 +99,7 @@ func TestSessionToleratesUnknownCapabilities(t *testing.T) {
 	if s.APIURL != srv.URL+"/jmap/" || !strings.Contains(s.DownloadURL, "{blobId}") {
 		t.Fatalf("relative URLs not resolved: %+v", s)
 	}
-	if id, _ := c.MailAccount(context.Background()); id != "A1" || !c.HasCapability(context.Background(), CapMail) || c.HasCapability(context.Background(), CapSieve) {
+	if id, _ := c.MailAccount(context.Background()); id != "A1" || !c.HasCapability(context.Background(), lj.CapabilityMail) || c.HasCapability(context.Background(), lj.CapabilitySieve) {
 		t.Fatalf("account %s", id)
 	}
 }

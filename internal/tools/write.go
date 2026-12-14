@@ -81,7 +81,7 @@ func (m *mailContext) patchEmails(ctx context.Context, ids []string, patch lj.Pa
 	for _, id := range ids {
 		upd[lj.ID(id)] = patch
 	}
-	res, err := jmapgen.UpdateEmails(ctx, m.c.JMAP(), jmapgen.UpdateEmailsParams{AccountID: lj.ID(m.id), Updates: upd})
+	res, err := jmapgen.UpdateEmails(ctx, m.c.JMAP(), jmapgen.UpdateEmailsParams{AccountID: m.id, Updates: upd})
 	if res == nil {
 		return nil, err
 	}
@@ -183,7 +183,7 @@ func (s *Server) createFolder(ctx context.Context, req *mcp.CallToolRequest, in 
 		mb.ParentID = &parent.ID
 		path = mailboxPaths(list)[parent.ID] + "/" + name
 	}
-	out, err := jmapgen.CreateMailbox(ctx, m.c.JMAP(), jmapgen.CreateMailboxParams{AccountID: lj.ID(m.id), Mailbox: mb})
+	out, err := jmapgen.CreateMailbox(ctx, m.c.JMAP(), jmapgen.CreateMailboxParams{AccountID: m.id, Mailbox: mb})
 	if err != nil {
 		return nil, err
 	}
@@ -245,7 +245,7 @@ func (s *Server) deleteEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	for i, id := range in.IDs {
 		ids[i] = lj.ID(id)
 	}
-	g, err := jmapgen.EmailHeadlines(ctx, m.c.JMAP(), jmapgen.EmailHeadlinesParams{AccountID: lj.ID(m.id), IDs: ids})
+	g, err := jmapgen.EmailHeadlines(ctx, m.c.JMAP(), jmapgen.EmailHeadlinesParams{AccountID: m.id, IDs: ids})
 	if err != nil {
 		return nil, err
 	}
@@ -264,7 +264,7 @@ func (s *Server) deleteEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	if res, err := confirmOrArg(ctx, d, "confirm_delete", msg, in.Confirm, "Permanent deletion"); err != nil || res != nil {
 		return res, err
 	}
-	set, err := jmapgen.DestroyEmails(ctx, m.c.JMAP(), jmapgen.DestroyEmailsParams{AccountID: lj.ID(m.id), IDs: ids})
+	set, err := jmapgen.DestroyEmails(ctx, m.c.JMAP(), jmapgen.DestroyEmailsParams{AccountID: m.id, IDs: ids})
 	if set == nil {
 		return nil, err
 	}
@@ -581,11 +581,10 @@ func (m *mailContext) upload(ctx context.Context, a attachmentInput) (lj.EmailBo
 			t = "text/plain; charset=utf-8"
 		}
 	}
-	up, err := m.c.Upload(ctx, m.id, t, strings.NewReader(string(data)))
+	blob, err := m.c.Upload(ctx, m.id, t, strings.NewReader(string(data)))
 	if err != nil {
 		return lj.EmailBodyPart{}, fmt.Errorf("uploading %s: %w", a.Name, err)
 	}
-	blob := lj.ID(up.ID)
 	return lj.EmailBodyPart{BlobID: &blob, Type: strings.Split(t, ";")[0], Name: &a.Name, Disposition: ptr("attachment")}, nil
 }
 
@@ -602,7 +601,7 @@ func (s *Server) createDraft(ctx context.Context, req *mcp.CallToolRequest, in d
 	if err := m.attach(ctx, c); err != nil {
 		return nil, err
 	}
-	set, err := jmapgen.CreateDraft(ctx, m.c.JMAP(), jmapgen.CreateDraftParams{AccountID: lj.ID(m.id), Draft: *c.email})
+	set, err := jmapgen.CreateDraft(ctx, m.c.JMAP(), jmapgen.CreateDraftParams{AccountID: m.id, Draft: *c.email})
 	if err != nil {
 		return nil, err
 	}
@@ -685,13 +684,13 @@ func (s *Server) sendEmail(ctx context.Context, req *mcp.CallToolRequest, in sen
 	var emailID, submissionID lj.ID
 	if in.DraftID != "" {
 		emailID = lj.ID(in.DraftID)
-		sub, err := jmapgen.SendDraft(ctx, m.c.JMAP(), jmapgen.SendDraftParams{AccountID: lj.ID(m.id), IdentityID: c.identity.ID, EmailID: emailID, AfterSend: after})
+		sub, err := jmapgen.SendDraft(ctx, m.c.JMAP(), jmapgen.SendDraftParams{AccountID: m.id, IdentityID: c.identity.ID, EmailID: emailID, AfterSend: after})
 		if err != nil {
 			return nil, fmt.Errorf("not sent: %w", jmapc.Err(err))
 		}
 		submissionID = sub.Created[jmapgen.SendDraftSend].ID
 	} else {
-		both, err := jmapgen.ComposeAndSend(ctx, m.c.JMAP(), jmapgen.ComposeAndSendParams{AccountID: lj.ID(m.id), Draft: *c.email, IdentityID: c.identity.ID, AfterSend: after})
+		both, err := jmapgen.ComposeAndSend(ctx, m.c.JMAP(), jmapgen.ComposeAndSendParams{AccountID: m.id, Draft: *c.email, IdentityID: c.identity.ID, AfterSend: after})
 		if err != nil {
 			return nil, fmt.Errorf("not sent: %w", jmapc.Err(err))
 		}

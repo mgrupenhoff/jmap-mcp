@@ -11,7 +11,6 @@ import (
 	"unicode/utf8"
 
 	lj "github.com/linyows/jmapc"
-	"github.com/mikluko/jmap"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/kOlapsis/jmap-mcp/internal/jmapgen"
@@ -29,7 +28,7 @@ const (
 
 // mailboxes fetches all mailboxes of the account.
 func (m *mailContext) mailboxes(ctx context.Context) ([]jmapgen.MailboxInfo, error) {
-	r, err := jmapgen.Mailboxes(ctx, m.c.JMAP(), jmapgen.MailboxesParams{AccountID: lj.ID(m.id)})
+	r, err := jmapgen.Mailboxes(ctx, m.c.JMAP(), jmapgen.MailboxesParams{AccountID: m.id})
 	if err != nil {
 		return nil, err
 	}
@@ -256,7 +255,7 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 		filter = lj.FilterOperatorOrEmailFilterCondition{FilterOperator: &lj.FilterOperator{Operator: "AND", Conditions: conds}}
 	}
 
-	r, err := jmapgen.SearchEmails(ctx, m.c.JMAP(), jmapgen.SearchEmailsParams{AccountID: lj.ID(m.id), Filter: filter,
+	r, err := jmapgen.SearchEmails(ctx, m.c.JMAP(), jmapgen.SearchEmailsParams{AccountID: m.id, Filter: filter,
 		Sort: []lj.Comparator{sortBy}, Position: lj.Int(max(in.Position, 0)), Limit: lj.UnsignedInt(clampLimit(in.Limit))})
 	if err != nil {
 		return nil, err
@@ -276,7 +275,7 @@ func (m *mailContext) summaries(ctx context.Context, ids []lj.ID, paths map[lj.I
 	if len(ids) == 0 {
 		return []mailview.Summary{}, nil
 	}
-	g, err := jmapgen.EmailSummaries(ctx, m.c.JMAP(), jmapgen.EmailSummariesParams{AccountID: lj.ID(m.id), IDs: ids})
+	g, err := jmapgen.EmailSummaries(ctx, m.c.JMAP(), jmapgen.EmailSummariesParams{AccountID: m.id, IDs: ids})
 	if err != nil {
 		return nil, err
 	}
@@ -321,7 +320,7 @@ func bodyLimit(n int) int {
 
 // fetchFull gets complete emails in the given order.
 func (m *mailContext) fetchFull(ctx context.Context, ids []lj.ID, maxChars int) ([]jmapgen.ReadEmailsFetchEmail, error) {
-	g, err := jmapgen.ReadEmails(ctx, m.c.JMAP(), jmapgen.ReadEmailsParams{AccountID: lj.ID(m.id), IDs: ids,
+	g, err := jmapgen.ReadEmails(ctx, m.c.JMAP(), jmapgen.ReadEmailsParams{AccountID: m.id, IDs: ids,
 		MaxBodyValueBytes: lj.UnsignedInt(maxChars)*4 + 1024})
 	if err != nil {
 		return nil, err
@@ -373,7 +372,7 @@ func (s *Server) getThread(ctx context.Context, req *mcp.CallToolRequest, in get
 	if err != nil || res != nil {
 		return res, err
 	}
-	t, err := jmapgen.Thread(ctx, m.c.JMAP(), jmapgen.ThreadParams{AccountID: lj.ID(m.id), ThreadID: lj.ID(in.ThreadID)})
+	t, err := jmapgen.Thread(ctx, m.c.JMAP(), jmapgen.ThreadParams{AccountID: m.id, ThreadID: lj.ID(in.ThreadID)})
 	if err != nil {
 		return nil, err
 	}
@@ -431,7 +430,7 @@ func (s *Server) getAttachment(ctx context.Context, req *mcp.CallToolRequest, in
 	if err != nil || res != nil {
 		return res, err
 	}
-	g, err := jmapgen.EmailAttachments(ctx, m.c.JMAP(), jmapgen.EmailAttachmentsParams{AccountID: lj.ID(m.id), EmailID: lj.ID(in.EmailID)})
+	g, err := jmapgen.EmailAttachments(ctx, m.c.JMAP(), jmapgen.EmailAttachmentsParams{AccountID: m.id, EmailID: lj.ID(in.EmailID)})
 	if err != nil {
 		return nil, err
 	}
@@ -457,7 +456,7 @@ func (s *Server) getAttachment(ctx context.Context, req *mcp.CallToolRequest, in
 		}
 		return text(map[string]any{"name": att.Name, "type": att.Type, "size": att.Size, "location": link}), nil
 	}
-	body, err := m.c.Download(ctx, m.id, jmap.ID(att.ID), att.Name, att.Type)
+	body, err := m.c.Download(ctx, m.id, lj.ID(att.ID), att.Name, att.Type)
 	if err != nil {
 		return nil, err
 	}
