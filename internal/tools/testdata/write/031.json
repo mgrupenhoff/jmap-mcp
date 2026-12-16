@@ -57,7 +57,7 @@
               ],
               "attachments": [
                 {
-                  "blobId": "ed3eazvl0knf0fcockeihpvgucularrlciappke97lmpahza2rqd7auc9t3nqbq",
+                  "blobId": "ed3eazvl0knf0fcockeihpvgucularrlciappke97lmpahza2rqd7axazggnsbq",
                   "name": "agenda.txt",
                   "type": "text/plain",
                   "disposition": "attachment"
@@ -82,7 +82,7 @@
           "accountId": "c",
           "created": {
             "draft": {
-              "blobId": "cbkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa2",
+              "blobId": "cbj9cc337sinlo2qnqgf7qt9khzml2f9sgtqo1bfvc37bbdv0wf1gaqaa2",
               "id": "maaaaah",
               "size": 983,
               "threadId": "d"

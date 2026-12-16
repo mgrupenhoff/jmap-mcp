@@ -6,7 +6,8 @@
       {
         "accountId": "{{accountId}}",
         "ids": "{{ids}}",
-        "properties": "@EmailSummary"
+        "properties": "@EmailSummary",
+        "bodyProperties": "{{bodyProperties}}"
       },
       "fetch"
     ]

@@ -258,11 +258,3 @@ func (m *mailContext) sieveScripts(ctx context.Context) ([]lj.SieveScript, error
 	}
 	return g.List, nil
 }
-
-func deref[T any](p *T) T {
-	var zero T
-	if p == nil {
-		return zero
-	}
-	return *p
-}

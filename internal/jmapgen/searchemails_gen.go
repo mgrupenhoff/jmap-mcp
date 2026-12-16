@@ -27,6 +27,10 @@ type SearchEmailsParams struct {
 
 	// The maximum number of ids to return.
 	Limit jmapc.UnsignedInt
+
+	// The properties to include for each EmailBodyPart returned, or null for the
+	// default set, which leaves out the headers and the sub-parts.
+	BodyProperties []string
 }
 
 // SearchEmailsFetchResponse holds the response to the Email/get call in
@@ -74,9 +78,10 @@ func SearchEmails(ctx context.Context, c *jmapc.Client, p SearchEmailsParams) (*
 				"calculateTotal": true,
 			}},
 			{Name: "Email/get", CallID: "fetch", Args: map[string]any{
-				"accountId":  p.AccountID,
-				"#ids":       jmapc.ResultReference{ResultOf: "search", Name: "Email/query", Path: "/ids"},
-				"properties": json.RawMessage(`["id","threadId","mailboxIds","keywords","receivedAt","from","to","subject","preview","hasAttachment","attachments","size"]`),
+				"accountId":      p.AccountID,
+				"#ids":           jmapc.ResultReference{ResultOf: "search", Name: "Email/query", Path: "/ids"},
+				"properties":     json.RawMessage(`["id","threadId","mailboxIds","keywords","receivedAt","from","to","subject","preview","hasAttachment","attachments","size"]`),
+				"bodyProperties": p.BodyProperties,
 			}},
 		},
 	}

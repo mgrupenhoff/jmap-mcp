@@ -476,10 +476,11 @@ provider (`internal/testenv/idp.go`) to cover the static client of both modes. T
 with `JMAP_MCP_RECORD=$PWD/internal/tools/testdata/read go test -tags integration -run TestStalwartReadTools ./internal/tools`
 (and `write` / `TestStalwartWriteTools`).
 
-The layout: `internal/jmapc` (JMAP client and discovery), `internal/mailauth` (OAuth client of the
-mail server), `internal/mailview` (compact email views), `internal/tools` (MCP tools),
-`internal/stdio` and `internal/httpd` (the two modes), `internal/store` (encrypted SQLite),
-`internal/netguard` (SSRF guard).
+The layout: `internal/jmapc` (JMAP client and discovery), `internal/jmapgen` (JMAP request files
+and generated typed client), `internal/mailauth` (OAuth client of the mail server),
+`internal/mailview` (compact email views), `internal/tools` (MCP tools), `internal/stdio` and
+`internal/httpd` (the two modes), `internal/store` (encrypted SQLite), `internal/netguard` (SSRF
+guard).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -487,13 +488,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Library | Assessment |
 |---|---|
+| [`github.com/linyows/jmapc`](https://github.com/linyows/jmapc) | Covers core, mail, submission, vacation response and Sieve scripts (RFC 9661), with session handling, blob upload/download, and a code generator that validates JMAP requests against the specifications. **Chosen.** |
+| [`github.com/mikluko/jmap`](https://github.com/mikluko/jmap) | Maintained fork of `~rockorager/go-jmap` with similar RFC coverage, including Sieve, but its upload, download and session decoding required local workarounds, and requests were assembled untyped by hand. |
 | [`git.sr.ht/~rockorager/go-jmap`](https://git.sr.ht/~rockorager/go-jmap) | Used by aerc, covers core, mail and push. Last release v0.5.3 in February 2025, no Sieve. |
-| [`github.com/mikluko/jmap`](https://github.com/mikluko/jmap) | Maintained fork of the above (v0.26.0, February 2026): same coverage, including EmailSubmission, Identity and VacationResponse, plus Sieve scripts (RFC 9661). **Chosen.** |
 | [`github.com/rhyselsmore/go-jmap`](https://github.com/rhyselsmore/go-jmap) | Recent and well designed, but announced as "not yet usable" and without EmailSubmission or Identity. |
 
-`mikluko/jmap` provides the method and object types. The transport is completed in
-`internal/jmapc` without forking: its upload sends the wrong `Content-Type`, its download hardcodes
-the name and type, and its session decoding fails on capabilities it does not know.
+The JMAP requests live as `.jmap.json` files under `internal/jmapgen/requests/`, validated against
+the JMAP specifications and compiled into typed Go functions (`internal/jmapgen/*_gen.go`) with
+`go generate`. `internal/jmapc` wraps `linyows/jmapc` with email-address discovery, a response cap
+on JSON replies, and tool-facing error formatting.
 
 ## Decisions
 

@@ -1,14 +1,52 @@
 {
   "_doc": "ReadEmails fetches complete emails with their text and HTML body values.",
   "methodCalls": [
-    ["Email/get", {
-      "accountId": "{{accountId}}",
-      "ids": "{{ids}}",
-      "properties": ["id", "threadId", "mailboxIds", "keywords", "receivedAt", "sentAt", "from", "to", "cc", "bcc", "replyTo", "sender", "subject", "messageId", "inReplyTo", "references", "textBody", "htmlBody", "attachments", "bodyValues", "size", "hasAttachment", "preview"], "bodyProperties": ["partId", "blobId", "size", "name", "type", "charset", "disposition", "cid"],
-      "fetchTextBodyValues": true,
-      "fetchHTMLBodyValues": true,
-      "maxBodyValueBytes": "{{maxBodyValueBytes}}"
-    }, "fetch"]
+    [
+      "Email/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": "{{ids}}",
+        "properties": [
+          "id",
+          "threadId",
+          "mailboxIds",
+          "keywords",
+          "receivedAt",
+          "sentAt",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "sender",
+          "subject",
+          "messageId",
+          "inReplyTo",
+          "references",
+          "textBody",
+          "htmlBody",
+          "attachments",
+          "bodyValues",
+          "size",
+          "hasAttachment",
+          "preview"
+        ],
+        "bodyProperties": [
+          "partId",
+          "blobId",
+          "size",
+          "name",
+          "type",
+          "charset",
+          "disposition",
+          "cid"
+        ],
+        "fetchTextBodyValues": true,
+        "fetchHTMLBodyValues": true,
+        "maxBodyValueBytes": "{{maxBodyValueBytes}}"
+      },
+      "fetch"
+    ]
   ],
   "_returns": "fetch"
 }

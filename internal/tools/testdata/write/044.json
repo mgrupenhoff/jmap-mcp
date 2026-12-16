@@ -86,7 +86,7 @@
               "hasAttachment": false,
               "htmlBody": [
                 {
-                  "blobId": "chqoi0n1ju9tdgytckl0egoepj09qzktw1wlmz3pj30csm07ca3roaqabg2qebi",
+                  "blobId": "cgoezzp03cfrbuszqzll1ox3a1gil03hegvvet0ku97yodohodbqsaqabg0aebi",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,
@@ -107,19 +107,19 @@
                 "d": true
               },
               "messageId": [
-                "18f10f69f6602793.ce6bb968af48b527.c50204321a82005@example.test"
+                "18f1dde764c246e9.3ab3a0b811f96957.a13ff687aeea07f5@example.test"
               ],
               "preview": "Hello",
-              "receivedAt": "2026-12-14T07:51:14Z",
+              "receivedAt": "2026-12-16T22:55:12Z",
               "references": null,
               "replyTo": null,
               "sender": null,
               "sentAt": "2026-10-20T12:00:00Z",
-              "size": 318,
+              "size": 319,
               "subject": "Draft then send",
               "textBody": [
                 {
-                  "blobId": "chqoi0n1ju9tdgytckl0egoepj09qzktw1wlmz3pj30csm07ca3roaqabg2qebi",
+                  "blobId": "cgoezzp03cfrbuszqzll1ox3a1gil03hegvvet0ku97yodohodbqsaqabg0aebi",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,

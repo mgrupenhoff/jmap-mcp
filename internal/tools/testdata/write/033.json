@@ -69,7 +69,7 @@
             {
               "attachments": [
                 {
-                  "blobId": "cjkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa1caogi",
+                  "blobId": "cjj9cc337sinlo2qnqgf7qt9khzml2f9sgtqo1bfvc37bbdv0wf1gaqaa1caogi",
                   "charset": "us-ascii",
                   "cid": null,
                   "disposition": "attachment",
@@ -102,7 +102,7 @@
               "hasAttachment": true,
               "htmlBody": [
                 {
-                  "blobId": "cfkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa3eqjaqb",
+                  "blobId": "cfj9cc337sinlo2qnqgf7qt9khzml2f9sgtqo1bfvc37bbdv0wf1gaqaa3eqjaqb",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,
@@ -125,10 +125,10 @@
                 "d": true
               },
               "messageId": [
-                "18f10f69f5ccb7ec.a9f5adc47acd9534.d78218d41b83348f@example.test"
+                "18f1dde764340e0f.7f897a39e3a8b9e5.7aedce1094c1137f@example.test"
               ],
               "preview": "See you Friday.\n\nOn Wed, 7 Oct 2026 08:00 UTC, Carol \u003ccarol@example.org\u003e wrote:\n\u003e Can we meet on Friday to start the project?\n",
-              "receivedAt": "2026-12-14T07:51:14Z",
+              "receivedAt": "2026-12-16T22:55:12Z",
               "references": [
                 "kickoff-1@example.org"
               ],
@@ -139,7 +139,7 @@
               "subject": "Re: Project kickoff",
               "textBody": [
                 {
-                  "blobId": "cfkbv9jzgswjbev2pkz3s9okmgakgs2iqfkxstywjlka0vpfpi2w1aqaa3eqjaqb",
+                  "blobId": "cfj9cc337sinlo2qnqgf7qt9khzml2f9sgtqo1bfvc37bbdv0wf1gaqaa3eqjaqb",
                   "charset": "utf-8",
                   "cid": null,
                   "disposition": null,

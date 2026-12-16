@@ -1,7 +1,16 @@
 {
   "_doc": "Thread fetches the email ids of a thread, oldest first.",
   "methodCalls": [
-    ["Thread/get", {"accountId": "{{accountId}}", "ids": ["{{threadId}}"]}, "thread"]
+    [
+      "Thread/get",
+      {
+        "accountId": "{{accountId}}",
+        "ids": [
+          "{{threadId}}"
+        ]
+      },
+      "thread"
+    ]
   ],
   "_returns": "thread"
 }

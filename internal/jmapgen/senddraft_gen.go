@@ -38,7 +38,7 @@ const SendDraftSend jmapc.ID = "send"
 // call.
 func SendDraft(ctx context.Context, c *jmapc.Client, p SendDraftParams) (*jmapc.EmailSubmissionSetResponse, error) {
 	req := &jmapc.Request{
-		Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySubmission},
+		Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail, jmapc.CapabilitySubmission},
 		MethodCalls: []jmapc.Invocation{
 			{Name: "EmailSubmission/set", CallID: "submit", Args: map[string]any{
 				"accountId": p.AccountID,

@@ -12,7 +12,7 @@ import (
 	lj "github.com/linyows/jmapc"
 )
 
-const maxResponseBytes = 32 << 20
+var maxResponseBytes int64 = 32 << 20
 
 // Client talks to one JMAP server with an already authenticated HTTP client.
 type Client struct {

@@ -17,6 +17,10 @@ type EmailSummariesParams struct {
 
 	// The ids of the records to fetch, or null to fetch all of them.
 	IDs []jmapc.ID
+
+	// The properties to include for each EmailBodyPart returned, or null for the
+	// default set, which leaves out the headers and the sub-parts.
+	BodyProperties []string
 }
 
 // EmailSummariesFetchResponse holds the response to the Email/get call in
@@ -45,9 +49,10 @@ func EmailSummaries(ctx context.Context, c *jmapc.Client, p EmailSummariesParams
 		Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail},
 		MethodCalls: []jmapc.Invocation{
 			{Name: "Email/get", CallID: "fetch", Args: map[string]any{
-				"accountId":  p.AccountID,
-				"ids":        p.IDs,
-				"properties": json.RawMessage(`["id","threadId","mailboxIds","keywords","receivedAt","from","to","subject","preview","hasAttachment","attachments","size"]`),
+				"accountId":      p.AccountID,
+				"ids":            p.IDs,
+				"properties":     json.RawMessage(`["id","threadId","mailboxIds","keywords","receivedAt","from","to","subject","preview","hasAttachment","attachments","size"]`),
+				"bodyProperties": p.BodyProperties,
 			}},
 		},
 	}

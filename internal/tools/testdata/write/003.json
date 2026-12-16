@@ -33,6 +33,9 @@
             "path": "/ids"
           },
           "accountId": "c",
+          "bodyProperties": [
+            "blobId"
+          ],
           "properties": [
             "id",
             "threadId",

@@ -28,6 +28,7 @@
     ],
     "using": [
       "urn:ietf:params:jmap:core",
+      "urn:ietf:params:jmap:mail",
       "urn:ietf:params:jmap:submission"
     ]
   },
@@ -40,7 +41,7 @@
           "created": {
             "send": {
               "id": "c",
-              "sendAt": "2026-12-14T07:51:14Z",
+              "sendAt": "2026-12-16T22:55:12Z",
               "undoStatus": "pending"
             }
           },

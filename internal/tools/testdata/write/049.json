@@ -33,6 +33,9 @@
             "path": "/ids"
           },
           "accountId": "c",
+          "bodyProperties": [
+            "blobId"
+          ],
           "properties": [
             "id",
             "threadId",
@@ -96,8 +99,8 @@
                 "e": true
               },
               "preview": "Noon?",
-              "receivedAt": "2026-12-14T07:51:14Z",
-              "size": 315,
+              "receivedAt": "2026-12-16T22:55:12Z",
+              "size": 316,
               "subject": "Lunch?",
               "threadId": "i",
               "to": [
@@ -125,8 +128,8 @@
                 "e": true
               },
               "preview": "Hello",
-              "receivedAt": "2026-12-14T07:51:14Z",
-              "size": 318,
+              "receivedAt": "2026-12-16T22:55:12Z",
+              "size": 319,
               "subject": "Draft then send",
               "threadId": "j",
               "to": [

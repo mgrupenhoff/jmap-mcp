@@ -173,6 +173,14 @@ func readOnly(title string) *mcp.ToolAnnotations {
 
 func ptr[T any](v T) *T { return &v }
 
+func deref[T any](p *T) T {
+	var zero T
+	if p == nil {
+		return zero
+	}
+	return *p
+}
+
 const mrtrVersion = "2026-07-28"
 
 var errNoElicitation = errors.New("the client cannot ask the user")

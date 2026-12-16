@@ -35,20 +35,6 @@ func (m *mailContext) mailboxes(ctx context.Context) ([]jmapgen.MailboxInfo, err
 	return r.List, nil
 }
 
-func parentID(mb jmapgen.MailboxInfo) lj.ID {
-	if mb.ParentID == nil {
-		return ""
-	}
-	return *mb.ParentID
-}
-
-func role(mb jmapgen.MailboxInfo) string {
-	if mb.Role == nil {
-		return ""
-	}
-	return *mb.Role
-}
-
 // mailboxPaths maps mailbox ids to "Parent/Child" paths.
 func mailboxPaths(list []jmapgen.MailboxInfo) map[lj.ID]string {
 	byID := make(map[lj.ID]*jmapgen.MailboxInfo, len(list))
@@ -59,7 +45,7 @@ func mailboxPaths(list []jmapgen.MailboxInfo) map[lj.ID]string {
 	for _, mb := range list {
 		parts := []string{mb.Name}
 		seen := map[lj.ID]bool{mb.ID: true}
-		for p := byID[parentID(mb)]; p != nil && !seen[p.ID]; p = byID[parentID(*p)] {
+		for p := byID[deref(mb.ParentID)]; p != nil && !seen[p.ID]; p = byID[deref(p.ParentID)] {
 			seen[p.ID] = true
 			parts = append([]string{p.Name}, parts...)
 		}
@@ -74,7 +60,7 @@ func findMailbox(list []jmapgen.MailboxInfo, ref string) (*jmapgen.MailboxInfo, 
 	paths := mailboxPaths(list)
 	for _, match := range []func(jmapgen.MailboxInfo) bool{
 		func(mb jmapgen.MailboxInfo) bool { return string(mb.ID) == ref },
-		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(role(mb), ref) },
+		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(deref(mb.Role), ref) },
 		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(paths[mb.ID], ref) },
 		func(mb jmapgen.MailboxInfo) bool { return strings.EqualFold(mb.Name, ref) },
 	} {
@@ -151,7 +137,7 @@ func (s *Server) listMailboxes(ctx context.Context, req *mcp.CallToolRequest, in
 	paths := mailboxPaths(list)
 	out := make([]mailboxView, 0, len(list))
 	for _, mb := range list {
-		out = append(out, mailboxView{ID: string(mb.ID), Path: paths[mb.ID], Role: role(mb), Total: uint64(mb.TotalEmails), Unread: uint64(mb.UnreadEmails)})
+		out = append(out, mailboxView{ID: string(mb.ID), Path: paths[mb.ID], Role: deref(mb.Role), Total: uint64(mb.TotalEmails), Unread: uint64(mb.UnreadEmails)})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Path < out[j].Path })
 	return text(map[string]any{"account": m.acct.Email, "mailboxes": out}), nil
@@ -189,9 +175,10 @@ func parseDate(s string) (*time.Time, error) {
 }
 
 var (
-	ascending  = true
-	descending = false
-	sorts      = map[string]lj.Comparator{
+	ascending             = true
+	descending            = false
+	summaryBodyProperties = []string{"blobId"}
+	sorts                 = map[string]lj.Comparator{
 		"":         {Property: "receivedAt", IsAscending: &descending},
 		"newest":   {Property: "receivedAt", IsAscending: &descending},
 		"oldest":   {Property: "receivedAt", IsAscending: &ascending},
@@ -256,7 +243,8 @@ func (s *Server) searchEmails(ctx context.Context, req *mcp.CallToolRequest, in 
 	}
 
 	r, err := jmapgen.SearchEmails(ctx, m.c.JMAP(), jmapgen.SearchEmailsParams{AccountID: m.id, Filter: filter,
-		Sort: []lj.Comparator{sortBy}, Position: lj.Int(max(in.Position, 0)), Limit: lj.UnsignedInt(clampLimit(in.Limit))})
+		Sort: []lj.Comparator{sortBy}, Position: lj.Int(max(in.Position, 0)), Limit: lj.UnsignedInt(clampLimit(in.Limit)),
+		BodyProperties: summaryBodyProperties})
 	if err != nil {
 		return nil, err
 	}
@@ -275,7 +263,7 @@ func (m *mailContext) summaries(ctx context.Context, ids []lj.ID, paths map[lj.I
 	if len(ids) == 0 {
 		return []mailview.Summary{}, nil
 	}
-	g, err := jmapgen.EmailSummaries(ctx, m.c.JMAP(), jmapgen.EmailSummariesParams{AccountID: m.id, IDs: ids})
+	g, err := jmapgen.EmailSummaries(ctx, m.c.JMAP(), jmapgen.EmailSummariesParams{AccountID: m.id, IDs: ids, BodyProperties: summaryBodyProperties})
 	if err != nil {
 		return nil, err
 	}

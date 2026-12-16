@@ -2,7 +2,9 @@ package tools
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"slices"
 	"strings"
 	"testing"
@@ -224,4 +226,250 @@ func TestServerInfoTitle(t *testing.T) {
 			}
 		})
 	}
+}
+
+// fakeJMAP serves a minimal JMAP endpoint for unit tests that inspect wire requests or server edge cases.
+func fakeJMAP(t *testing.T, onAPI func(calls [][3]json.RawMessage) [][3]any) *jmapc.Client {
+	t.Helper()
+	mux := http.NewServeMux()
+	mux.HandleFunc("/jmap/session", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{
+			"capabilities":{"urn:ietf:params:jmap:core":{},"urn:ietf:params:jmap:mail":{},"urn:ietf:params:jmap:submission":{}},
+			"accounts":{"A1":{"name":"alice@example.test","isPersonal":true}},
+			"primaryAccounts":{"urn:ietf:params:jmap:mail":"A1","urn:ietf:params:jmap:submission":"A1"},
+			"username":"alice@example.test",
+			"apiUrl":"/jmap/","downloadUrl":"/dl/{accountId}/{blobId}/{name}?type={type}","uploadUrl":"/up/{accountId}","state":"s1"
+		}`))
+	})
+	mux.HandleFunc("/up/A1", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"accountId":"A1","blobId":"B1","type":"text/plain","size":5}`))
+	})
+	mux.HandleFunc("/jmap/", func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			MethodCalls [][3]json.RawMessage `json:"methodCalls"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		var resps [][3]any
+		if onAPI != nil {
+			resps = onAPI(req.MethodCalls)
+		}
+		if resps == nil {
+			for _, c := range req.MethodCalls {
+				var name, id string
+				_ = json.Unmarshal(c[0], &name)
+				_ = json.Unmarshal(c[2], &id)
+				switch name {
+				case "Identity/get":
+					resps = append(resps, [3]any{name, map[string]any{"accountId": "A1", "state": "s1", "list": []map[string]any{
+						{"id": "I1", "name": "Alice", "email": "alice@example.test"},
+					}}, id})
+				case "Mailbox/get":
+					resps = append(resps, [3]any{name, map[string]any{"accountId": "A1", "state": "s1", "list": []map[string]any{
+						{"id": "Mdrafts", "name": "Drafts", "role": "drafts"},
+						{"id": "Msent", "name": "Sent", "role": "sent"},
+					}}, id})
+				default:
+					t.Errorf("unexpected method %s", name)
+				}
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{"methodResponses": resps, "sessionState": "s1"})
+	})
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	return &jmapc.Client{HTTP: srv.Client(), SessionURL: srv.URL + "/jmap/session"}
+}
+
+func TestEmptyBodyDraftWireRequest(t *testing.T) {
+	var created map[string]any
+	c := fakeJMAP(t, func(calls [][3]json.RawMessage) [][3]any {
+		var name, id string
+		_ = json.Unmarshal(calls[0][0], &name)
+		_ = json.Unmarshal(calls[0][2], &id)
+		if name != "Email/set" {
+			return nil
+		}
+		var args struct {
+			Create map[string]map[string]any `json:"create"`
+		}
+		if err := json.Unmarshal(calls[0][1], &args); err != nil {
+			t.Fatalf("decode Email/set args: %v", err)
+		}
+		created = args.Create["draft"]
+		return [][3]any{{name, map[string]any{
+			"accountId": "A1", "newState": "s2",
+			"created": map[string]any{"draft": map[string]any{"id": "E1", "threadId": "T1"}},
+		}, id}}
+	})
+	acct := &Account{Email: "alice@example.test", Client: c}
+	cs := connect(t, New(Options{Backend: &staticBackend{accounts: []*Account{acct}}}), nil)
+
+	t.Run("empty body without attachments", func(t *testing.T) {
+		created = nil
+		var out map[string]any
+		callJSON(t, cs, "create_draft", map[string]any{"subject": "No body"}, &out)
+		if _, ok := created["textBody"]; ok {
+			t.Errorf("textBody must be omitted for empty body, got %v", created["textBody"])
+		}
+		if _, ok := created["bodyValues"]; ok {
+			t.Errorf("bodyValues must be omitted for empty body, got %v", created["bodyValues"])
+		}
+		if _, ok := created["attachments"]; ok {
+			t.Errorf("attachments must be omitted, got %v", created["attachments"])
+		}
+		if created["subject"] != "No body" {
+			t.Errorf("subject = %v, want %q", created["subject"], "No body")
+		}
+	})
+
+	t.Run("empty body with attachment", func(t *testing.T) {
+		created = nil
+		var out map[string]any
+		callJSON(t, cs, "create_draft", map[string]any{
+			"subject":     "See attached",
+			"attachments": []map[string]any{{"name": "note.txt", "text": "hello"}},
+		}, &out)
+		if _, ok := created["textBody"]; ok {
+			t.Errorf("textBody must be omitted for empty body, got %v", created["textBody"])
+		}
+		if _, ok := created["bodyValues"]; ok {
+			t.Errorf("bodyValues must be omitted for empty body, got %v", created["bodyValues"])
+		}
+		atts, ok := created["attachments"].([]any)
+		if !ok || len(atts) != 1 {
+			t.Fatalf("attachments = %v, want 1 attachment", created["attachments"])
+		}
+	})
+
+	t.Run("non-empty body sends textBody and bodyValues.value", func(t *testing.T) {
+		created = nil
+		var out map[string]any
+		callJSON(t, cs, "create_draft", map[string]any{"subject": "Hello", "body": "hi there"}, &out)
+		bv, ok := created["bodyValues"].(map[string]any)
+		if !ok {
+			t.Fatalf("bodyValues missing: %v", created)
+		}
+		entry, ok := bv["body"].(map[string]any)
+		if !ok || entry["value"] != "hi there" {
+			t.Fatalf("bodyValues[body] = %v, want value %q", bv["body"], "hi there")
+		}
+		if _, ok := created["textBody"]; !ok {
+			t.Fatalf("textBody missing: %v", created)
+		}
+	})
+}
+
+func TestSendEmailErrorsAndMissingCreated(t *testing.T) {
+	t.Run("ComposeAndSend reports draft SetError before cascade MethodError", func(t *testing.T) {
+		c := fakeJMAP(t, func(calls [][3]json.RawMessage) [][3]any {
+			var name string
+			_ = json.Unmarshal(calls[0][0], &name)
+			if name != "Email/set" {
+				return nil
+			}
+			return [][3]any{
+				{"Email/set", map[string]any{
+					"accountId": "A1", "newState": "s2",
+					"notCreated": map[string]any{"draft": map[string]any{
+						"type": "invalidProperties", "description": "bad subject", "properties": []string{"subject"},
+					}},
+				}, "create"},
+				{"error", map[string]any{"type": "invalidResultReference"}, "submit"},
+			}
+		})
+		acct := &Account{Email: "alice@example.test", Client: c}
+		cs := connect(t, New(Options{Backend: &staticBackend{accounts: []*Account{acct}}, SendEnabled: true}), nil)
+		txt, isErr := call(t, cs, "send_email", map[string]any{
+			"to": []string{"bob@example.test"}, "subject": "Hi", "body": "test", "confirm": true,
+		})
+		if !isErr {
+			t.Fatalf("expected error, got %s", txt)
+		}
+		if !strings.Contains(txt, "invalidProperties") {
+			t.Fatalf("expected draft SetError in message, got %q", txt)
+		}
+		if idxSet, idxCascade := strings.Index(txt, "invalidProperties"), strings.Index(txt, "invalidResultReference"); idxCascade >= 0 && idxSet > idxCascade {
+			t.Fatalf("draft SetError must precede cascade error: %q", txt)
+		}
+	})
+
+	t.Run("ComposeAndSend guards nil Created entries", func(t *testing.T) {
+		for _, tc := range []struct {
+			name    string
+			created map[string]any
+			sub     map[string]any
+			want    string
+		}{
+			{
+				name:    "missing draft",
+				created: map[string]any{},
+				sub:     map[string]any{"send": map[string]any{"id": "S1"}},
+				want:    "did not create the draft",
+			},
+			{
+				name:    "missing submission",
+				created: map[string]any{"draft": map[string]any{"id": "E1"}},
+				sub:     map[string]any{},
+				want:    "did not create the submission",
+			},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				c := fakeJMAP(t, func(calls [][3]json.RawMessage) [][3]any {
+					var name string
+					_ = json.Unmarshal(calls[0][0], &name)
+					if name != "Email/set" {
+						return nil
+					}
+					return [][3]any{
+						{"Email/set", map[string]any{"accountId": "A1", "newState": "s2", "created": tc.created}, "create"},
+						{"EmailSubmission/set", map[string]any{"accountId": "A1", "newState": "s2", "created": tc.sub}, "submit"},
+					}
+				})
+				acct := &Account{Email: "alice@example.test", Client: c}
+				cs := connect(t, New(Options{Backend: &staticBackend{accounts: []*Account{acct}}, SendEnabled: true}), nil)
+				txt, isErr := call(t, cs, "send_email", map[string]any{
+					"to": []string{"bob@example.test"}, "subject": "Hi", "body": "test", "confirm": true,
+				})
+				if !isErr || !strings.Contains(txt, tc.want) {
+					t.Fatalf("got isErr=%v %q, want %q", isErr, txt, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("SendDraft guards nil Created entry", func(t *testing.T) {
+		c := fakeJMAP(t, func(calls [][3]json.RawMessage) [][3]any {
+			var name, id string
+			_ = json.Unmarshal(calls[0][0], &name)
+			_ = json.Unmarshal(calls[0][2], &id)
+			switch name {
+			case "Email/get":
+				return [][3]any{{name, map[string]any{
+					"accountId": "A1", "state": "s1",
+					"list": []map[string]any{{
+						"id": "D1", "keywords": map[string]bool{"$draft": true},
+						"from":    []map[string]any{{"email": "alice@example.test"}},
+						"to":      []map[string]any{{"email": "bob@example.test"}},
+						"subject": "Draft",
+					}},
+				}, id}}
+			case "EmailSubmission/set":
+				return [][3]any{{name, map[string]any{"accountId": "A1", "newState": "s2", "created": map[string]any{}}, id}}
+			default:
+				return nil
+			}
+		})
+		acct := &Account{Email: "alice@example.test", Client: c}
+		cs := connect(t, New(Options{Backend: &staticBackend{accounts: []*Account{acct}}, SendEnabled: true}), nil)
+		txt, isErr := call(t, cs, "send_email", map[string]any{"draft_id": "D1", "confirm": true})
+		if !isErr || !strings.Contains(txt, "did not create the submission") {
+			t.Fatalf("got isErr=%v %q, want submission error", isErr, txt)
+		}
+	})
 }

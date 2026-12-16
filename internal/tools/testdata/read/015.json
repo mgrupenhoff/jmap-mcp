@@ -33,6 +33,9 @@
             "path": "/ids"
           },
           "accountId": "c",
+          "bodyProperties": [
+            "blobId"
+          ],
           "properties": [
             "id",
             "threadId",
@@ -80,28 +83,10 @@
             {
               "attachments": [
                 {
-                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq",
-                  "charset": "utf-8",
-                  "cid": null,
-                  "disposition": "attachment",
-                  "language": null,
-                  "location": null,
-                  "name": "notes.txt",
-                  "partId": "2",
-                  "size": 46,
-                  "type": "text/plain"
+                  "blobId": "ch3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaawsaglq"
                 },
                 {
-                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya",
-                  "charset": null,
-                  "cid": null,
-                  "disposition": "attachment",
-                  "language": null,
-                  "location": null,
-                  "name": "dot.png",
-                  "partId": "3",
-                  "size": 70,
-                  "type": "image/png"
+                  "blobId": "cp3orsbd1lrpvc1uz1h2irxt0vv9du7f7dukapzudsj7yui3i2ylwaqaaxoqiya"
                 }
               ],
               "from": [

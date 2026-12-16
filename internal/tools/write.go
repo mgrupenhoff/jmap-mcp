@@ -548,8 +548,10 @@ func (s *Server) compose(ctx context.Context, d *dialog, m *mailContext, in draf
 	e.From = []lj.EmailAddress{address(id.Name, id.Email)}
 	e.ReplyTo = id.ReplyTo
 	e.To, e.Cc, e.Bcc, e.Subject, e.SentAt = to, cc, bcc, &subject, &now
-	e.TextBody = []lj.EmailBodyPart{{PartID: ptr("body"), Type: "text/plain"}}
-	e.BodyValues = map[string]lj.EmailBodyValue{"body": {Value: body}}
+	if body != "" {
+		e.TextBody = []lj.EmailBodyPart{{PartID: ptr("body"), Type: "text/plain"}}
+		e.BodyValues = map[string]lj.EmailBodyValue{"body": {Value: body}}
+	}
 	for _, a := range in.Attachments {
 		if a.Name == "" {
 			return nil, nil, errors.New("attachment name is required")
@@ -688,14 +690,26 @@ func (s *Server) sendEmail(ctx context.Context, req *mcp.CallToolRequest, in sen
 		if err != nil {
 			return nil, fmt.Errorf("not sent: %w", jmapc.Err(err))
 		}
-		submissionID = sub.Created[jmapgen.SendDraftSend].ID
+		sent := sub.Created[jmapgen.SendDraftSend]
+		if sent == nil {
+			return nil, errors.New("not sent: the server did not create the submission")
+		}
+		submissionID = sent.ID
 	} else {
 		both, err := jmapgen.ComposeAndSend(ctx, m.c.JMAP(), jmapgen.ComposeAndSendParams{AccountID: m.id, Draft: *c.email, IdentityID: c.identity.ID, AfterSend: after})
 		if err != nil {
 			return nil, fmt.Errorf("not sent: %w", jmapc.Err(err))
 		}
-		emailID = both.Create.Created[jmapgen.ComposeAndSendDraft].ID
-		submissionID = both.Submit.Created[jmapgen.ComposeAndSendSend].ID
+		draft := both.Create.Created[jmapgen.ComposeAndSendDraft]
+		if draft == nil {
+			return nil, errors.New("not sent: the server did not create the draft")
+		}
+		sent := both.Submit.Created[jmapgen.ComposeAndSendSend]
+		if sent == nil {
+			return nil, errors.New("not sent: the server did not create the submission")
+		}
+		emailID = draft.ID
+		submissionID = sent.ID
 	}
 	return text(map[string]any{"sent": true, "email_id": emailID, "submission_id": submissionID,
 		"to": mailview.Addresses(c.email.To), "subject": deref(c.email.Subject)}), nil

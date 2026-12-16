@@ -72,7 +72,7 @@ func Verify(ctx context.Context, c *jmapc.Client) error {
 		},
 		{
 			Name:  "SendDraft",
-			Using: []string{jmapc.CapabilityCore, jmapc.CapabilitySubmission},
+			Using: []string{jmapc.CapabilityCore, jmapc.CapabilityMail, jmapc.CapabilitySubmission},
 			Calls: 1,
 		},
 		{

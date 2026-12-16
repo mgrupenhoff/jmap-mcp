@@ -22,7 +22,8 @@
           "name": "Email/query",
           "path": "/ids"
         },
-        "properties": "@EmailSummary"
+        "properties": "@EmailSummary",
+        "bodyProperties": "{{bodyProperties}}"
       },
       "fetch"
     ]
